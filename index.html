@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lotus Link</title>
-<!-- Lotus Link renderer v2.0: theme-color + latar html mengikuti tema (tampilan menyatu sampai atas); model separator + animasi tombol; 12 tipe block -->
+<!-- Lotus Link renderer v2.1: + carousel, media+teks, musik, paket harga, tautan halaman, pixel (Meta/TikTok/GA); 17 tipe block -->
 <meta name="theme-color" content="#030405">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -44,6 +44,24 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:1
 .sep.thick{border-top-width:3px}
 .sep.gradient{border:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
 .sep-spacer{height:26px}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px}
+.slide{flex:0 0 85%;scroll-snap-align:center;margin:0}
+.slide img{width:100%;border-radius:14px;display:block}
+.slide figcaption{text-align:center;color:var(--muted);font-size:12px;margin-top:5px}
+.mt{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:14px}
+.mt img{width:40%;border-radius:12px}
+.mt.right{flex-direction:row-reverse}
+.mt.top{flex-direction:column;align-items:stretch}
+.mt.top img{width:100%}
+.mt-t{font-weight:800;font-size:16px}
+.mt p{color:var(--muted);margin:5px 0 0;font-size:14px;line-height:1.5}
+.pkg{background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px;margin:10px 0}
+.pkg.hl{border-color:var(--accent)}
+.pkg-n{font-weight:800;font-size:16px}
+.pkg-p{color:var(--accent);font-size:22px;font-weight:800;margin-top:2px}
+.pkg ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.6}
+.music{background:var(--surface);border-radius:16px;padding:14px;text-align:center}
+.music audio{width:100%;margin-top:10px}
 .sep-ornament{text-align:center;color:var(--accent);letter-spacing:8px;margin:14px 0;font-size:13px}
 .btnlink{position:relative;overflow:hidden}
 @keyframes btnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
@@ -112,6 +130,13 @@ function applyFont(id){
   document.documentElement.style.setProperty("--font",f.family);
 }
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function injectPixels(s){
+  const clean=v=>String(v||"").replace(/[^A-Za-z0-9_-]/g,"");
+  const mp=clean(s.metaPixel), tp=clean(s.tiktokPixel), ga=clean(s.gaId);
+  if(mp){const f=document.createElement("script");f.textContent="!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','"+mp+"');fbq('track','PageView');";document.head.appendChild(f);}
+  if(tp){const f=document.createElement("script");f.textContent="!function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=['page','track','identify','instances','debug','on','off','once','ready','alias','group','enableCookie','disableCookie'];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var i='https://analytics.tiktok.com/i18n/pixel/events.js';ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date;ttq._o=ttq._o||{};ttq._o[e]=n||{};var o=document.createElement('script');o.type='text/javascript';o.async=!0;o.src=i+'?sdkid='+e+'&lib='+t;var a=document.getElementsByTagName('script')[0];a.parentNode.insertBefore(o,a)};ttq.load('"+tp+"');ttq.page();}(window,document,'ttq');";document.head.appendChild(f);}
+  if(ga){const g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+ga;document.head.appendChild(g);const g2=document.createElement("script");g2.textContent="window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','"+ga+"');";document.head.appendChild(g2);}
+}
 function slugFromUrl(){
   const q = new URLSearchParams(location.search).get("p");
   if(q) return q.replace(/[^a-zA-Z0-9-_]/g,"");
@@ -164,6 +189,26 @@ function renderBlock(b){
     }
     case "countdown": return `<div class="block count"><div>${esc(b.title||"Hitung mundur")}</div><div class="nums" data-countdown="${esc(b.until)}">--</div></div>`;
     case "map": return `<div class="block map"><iframe src="https://www.google.com/maps?q=${encodeURIComponent(b.query||"")}&output=embed" loading="lazy" title="map"></iframe><a class="btnlink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.query||"")}" target="_blank" rel="noopener"><span class="ic">📍</span><span>Buka di Google Maps</span></a></div>`;
+    case "carousel": {
+      const slides=(b.items||[]).filter(i=>i.url&&i.url!=="https://"&&i.url!=="http://");
+      if(!slides.length) return "";
+      return `<div class="block"><div class="car">${slides.map(i=>`<figure class="slide"><img src="${esc(i.url)}" alt="${esc(i.caption||"")}" loading="lazy">${i.caption?`<figcaption>${esc(i.caption)}</figcaption>`:""}</figure>`).join("")}</div></div>`;
+    }
+    case "mediatext": {
+      const img=(b.url&&b.url!=="https://"&&b.url!=="http://")?`<img src="${esc(b.url)}" alt="" loading="lazy">`:"";
+      return `<div class="block"><div class="mt ${esc(b.layout||"left")}">${img}<div><div class="mt-t">${esc(b.title||"")}</div><p>${esc(b.text||"")}</p></div></div></div>`;
+    }
+    case "music": {
+      const id=ytId(b.url);
+      if(id) return `<div class="block video"><iframe src="https://www.youtube-nocookie.com/embed/${id}" allowfullscreen loading="lazy" title="musik"></iframe></div>`;
+      if(b.url) return `<div class="block music"><div>🎵 ${esc(b.title||"Musik")}</div><audio controls src="${esc(b.url)}" preload="none"></audio></div>`;
+      return "";
+    }
+    case "pricepackage": {
+      const cards=(b.items||[]).map(i=>`<div class="pkg ${i.highlight?"hl":""}"><div class="pkg-n">${esc(i.name)}</div><div class="pkg-p">${esc(i.price)}</div><ul>${String(i.features||"").split("\n").filter(Boolean).map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`).join("");
+      return `<div class="block">${b.title?`<div class="heading">${esc(b.title)}</div>`:""}${cards}</div>`;
+    }
+    case "pagelink": return `<div class="block"><a class="btnlink" href="?p=${encodeURIComponent(b.slug||"")}"><span class="ic">📄</span><span>${esc(b.title||"Halaman")}</span></a></div>`;
     case "html": return `<div class="block">${b.html||""}</div>`;
     default: return "";
   }
@@ -232,6 +277,7 @@ async function main(){
     if(page.theme?.radius) document.documentElement.style.setProperty("--radius",page.theme.radius+"px");
     applyFont(page.theme?.font);
     if(page.theme?.btnAnim) document.body.classList.add("anim-"+page.theme.btnAnim);
+    injectPixels(page.settings||{});
     const h=page.header||{};
     const avatar=h.avatar?`<img class="avatar" src="${esc(h.avatar)}" alt="">`:`<div class="avatar-fallback">${esc((h.name||"L").slice(0,1))}</div>`;
     const blocks=(page.blocks||[]).filter(inSchedule).map(renderBlock).join("");
