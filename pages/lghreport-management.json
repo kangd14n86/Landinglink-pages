@@ -58,7 +58,7 @@
       "icon": "revenue",
       "visible": true,
       "schedule": null,
-      "accent": true
+      "accent": false
     },
     {
       "id": "bm7v5vkl",
@@ -69,7 +69,7 @@
       "icon": "chart",
       "visible": true,
       "schedule": null,
-      "accent": true
+      "accent": false
     },
     {
       "id": "b4wmts80",
