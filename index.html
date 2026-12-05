@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lotus Link</title>
-<!-- Lotus Link renderer v1.1: layout desktop kartu + sentuhan HP -->
+<!-- Lotus Link renderer v1.2: footer custom (teks/link/sembunyi) + layout desktop kartu -->
 <meta name="theme-color" content="#030405">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,6 +50,7 @@ details.faq p{color:var(--muted);font-size:14px;line-height:1.6}
 .count .nums{font-size:26px;font-weight:800;color:var(--accent);letter-spacing:1px}
 .map iframe{width:100%;height:240px;border:0;border-radius:var(--radius)}
 .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+.footer a{color:inherit;text-decoration:underline}
 .state{text-align:center;color:var(--muted);padding:60px 20px}
 .btnlink:active{transform:scale(.99)}
 /* Desktop/tablet lebar: halaman tampil sebagai kartu di tengah latar gradasi */
@@ -160,7 +161,9 @@ async function main(){
     const h=page.header||{};
     const avatar=h.avatar?`<img class="avatar" src="${esc(h.avatar)}" alt="">`:`<div class="avatar-fallback">${esc((h.name||"L").slice(0,1))}</div>`;
     const blocks=(page.blocks||[]).filter(inSchedule).map(renderBlock).join("");
-    app.innerHTML=`<div class="header">${avatar}<div class="hname">${esc(h.name||page.title||"")}</div>${h.bio?`<div class="hbio">${esc(h.bio)}</div>`:""}</div>${blocks}<div class="footer">${esc(page.footer||"")}</div>`;
+    const footText=esc(page.footer||"");
+    const foot=page.showFooter===false?"":`<div class="footer">${page.footerUrl?`<a href="${esc(page.footerUrl)}" target="_blank" rel="noopener">${footText}</a>`:footText}</div>`;
+    app.innerHTML=`<div class="header">${avatar}<div class="hname">${esc(h.name||page.title||"")}</div>${h.bio?`<div class="hbio">${esc(h.bio)}</div>`:""}</div>${blocks}${foot}`;
     if(page.theme?.effect==="rain") startRain();
     startCountdowns();
     if(page.settings?.trackUrl){
