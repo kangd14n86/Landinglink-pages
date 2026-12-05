@@ -61,6 +61,11 @@ p.sub{text-align:center;color:var(--mut);max-width:680px;margin:0 auto 26px}
 .room.pop{border-color:rgba(212,175,55,.7)}
 .rbadge{position:absolute;top:-9px;right:14px;background:var(--gold);color:#000;font-size:10px;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:1px}
 .room h3{font-size:18px;color:#fff}
+.rimg{width:100%;height:170px;object-fit:cover;border-radius:12px;margin-bottom:12px;display:block}
+.rph{width:100%;height:170px;border-radius:12px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;font-size:40px;background:linear-gradient(135deg,#134e4a,#0f766e)}
+.gal figure{position:relative;padding:0}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));text-align:center}
 .rsize{color:var(--mut);font-size:13px}
 .rfac{list-style:none;margin:12px 0 16px;color:#d7ecdf;font-size:14px;line-height:2}
 .room .btn{width:100%;text-align:center}
@@ -115,7 +120,7 @@ footer a{color:var(--em2);text-decoration:none}
       <div><label for="tamu">Jumlah Tamu</label>
         <select id="tamu"><option>1 Tamu</option><option selected>2 Tamu</option><option>3 Tamu</option><option>4 Tamu</option><option>5+ Tamu / Rombongan</option></select></div>
       <div><label for="tipe">Tipe Kamar</label>
-        <select id="tipe"><option>Junior Room</option><option selected>Superior Room</option><option>Deluxe Room</option><option>Family Suite Room</option><option>Executive Double Room</option><option>Belum tahu — minta rekomendasi</option></select></div>
+        <select id="tipe"><option>Business King</option><option>Business Twin</option><option selected>Superior King</option><option>Superior Twin</option><option>Deluxe King</option><option>Deluxe Twin</option><option>Family King</option><option>Executive Suite</option><option>President Suite</option><option>Belum tahu — minta rekomendasi</option></select></div>
       <div style="grid-column:1/-1"><label for="nama">Nama (opsional)</label><input type="text" id="nama" placeholder="Nama pemesan"></div>
     </div>
     <button class="btn wa" id="btnBook">💬 Cek Ketersediaan via WhatsApp</button>
@@ -132,22 +137,16 @@ footer a{color:var(--em2);text-decoration:none}
   <div class="orn">✦ ✦ ✦</div><h2 class="sec">Pilihan Kamar</h2>
   <p class="sub">50 kamar nyaman untuk segala kebutuhan. Ketuk tombol untuk cek tarif & ketersediaan langsung ke resepsionis.</p>
   <div class="rooms">
-    <div class="room"><h3>Junior Room</h3><div class="rsize">±12 m² · Twin Bed · 2 tamu</div>
-      <ul class="rfac"><li>❄️ AC</li><li>📺 TV</li><li>🚿 Shower</li><li>🧴 Perlengkapan mandi</li></ul>
-      <a class="btn" href="https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20cek%20tarif%20%26%20ketersediaan%20Junior%20Room" target="_blank" rel="noopener">Cek Tarif</a></div>
-    <div class="room pop"><div class="rbadge">FAVORIT</div><h3>Superior Room</h3><div class="rsize">±19 m² · Twin / Double Bed · 2 tamu</div>
-      <ul class="rfac"><li>❄️ AC</li><li>📺 TV</li><li>☕ Pembuat kopi/teh</li><li>🚿 Shower + sandal kamar</li></ul>
-      <a class="btn" href="https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20cek%20tarif%20%26%20ketersediaan%20Superior%20Room" target="_blank" rel="noopener">Cek Tarif</a></div>
-    <div class="room"><h3>Deluxe Room</h3><div class="rsize">±22 m² · Twin / Double Bed · 2 tamu</div>
-      <ul class="rfac"><li>❄️ AC</li><li>📺 TV</li><li>🪑 Meja & kursi</li><li>🚿 Shower + sandal kamar</li></ul>
-      <a class="btn" href="https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20cek%20tarif%20%26%20ketersediaan%20Deluxe%20Room" target="_blank" rel="noopener">Cek Tarif</a></div>
-    <div class="room"><h3>Family Suite Room</h3><div class="rsize">Ruang keluarga + balkon · keluarga</div>
-      <ul class="rfac"><li>❄️ AC</li><li>🛋️ Ruang keluarga</li><li>🌿 Balkon</li><li>☕ Pembuat teh/kopi</li></ul>
-      <a class="btn" href="https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20cek%20tarif%20%26%20ketersediaan%20Family%20Suite%20Room" target="_blank" rel="noopener">Cek Tarif</a></div>
-    <div class="room"><h3>Executive Double Room</h3><div class="rsize">Fasilitas lengkap · 2 tamu</div>
-      <ul class="rfac"><li>❄️ AC</li><li>🔐 Brankas</li><li>☕ Pembuat teh/kopi</li><li>🚿 Shower + sandal kamar</li></ul>
-      <a class="btn" href="https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20cek%20tarif%20%26%20ketersediaan%20Executive%20Double%20Room" target="_blank" rel="noopener">Cek Tarif</a></div>
-  </div>
+    <div class="room"><img class="rimg" loading="lazy" src="https://lh3.googleusercontent.com/d/1ch-JPKiWuBNhws-yhLKd7u1UcWhIdfIk=w900" alt="Kamar Business King Lotus Garden Hotel Kediri"><h3>Business King</h3><div class="rsize">King Bed · 2 tamu</div><ul class="rfac"><li>❄️ AC</li><li>📺 TV</li><li>🚿 Shower</li><li>🧴 Perlengkapan mandi</li></ul><a class="btn" href="https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20cek%20tarif%20%26%20ketersediaan%20Business%20King" target="_blank" rel="noopener">Cek Tarif</a></div>
+    <div class="room"><img class="rimg" loading="lazy" src="https://lh3.googleusercontent.com/d/18GJfV2Es1DmJ62GXT4Q0Df0JU1gZuxQb=w900" alt="Kamar Business Twin Lotus Garden Hotel Kediri"><h3>Business Twin</h3><div class="rsize">Twin Bed · 2 tamu</div><ul class="rfac"><li>❄️ AC</li><li>📺 TV</li><li>🚿 Shower</li><li>🧴 Perlengkapan mandi</li></ul><a class="btn" href="https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20cek%20tarif%20%26%20ketersediaan%20Business%20Twin" target="_blank" rel="noopener">Cek Tarif</a></div>
+    <div class="room pop"><div class="rbadge">FAVORIT</div><img class="rimg" loading="lazy" src="https://lh3.googleusercontent.com/d/1ys3RnQ7luNk0_60_-d_x-iR6HVMMdWcU=w900" alt="Kamar Superior King Lotus Garden Hotel Kediri"><h3>Superior King</h3><div class="rsize">King Bed · 2 tamu · renovasi</div><ul class="rfac"><li>❄️ AC</li><li>📺 TV</li><li>☕ Pembuat kopi/teh</li><li>🚿 Shower</li></ul><a class="btn" href="https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20cek%20tarif%20%26%20ketersediaan%20Superior%20King" target="_blank" rel="noopener">Cek Tarif</a></div>
+    <div class="room"><img class="rimg" loading="lazy" src="https://lh3.googleusercontent.com/d/12v0ZkFiOG2hNAoGFc0jnZsxavfWsMKJ5=w900" alt="Kamar Superior Twin Lotus Garden Hotel Kediri"><h3>Superior Twin</h3><div class="rsize">Twin Bed · 2 tamu · renovasi</div><ul class="rfac"><li>❄️ AC</li><li>📺 TV</li><li>☕ Pembuat kopi/teh</li><li>🚿 Shower</li></ul><a class="btn" href="https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20cek%20tarif%20%26%20ketersediaan%20Superior%20Twin" target="_blank" rel="noopener">Cek Tarif</a></div>
+    <div class="room"><div class="rph">🛏️</div><h3>Deluxe King</h3><div class="rsize">King Bed · 2 tamu</div><ul class="rfac"><li>❄️ AC</li><li>📺 TV</li><li>🪑 Meja & kursi</li><li>🚿 Shower</li></ul><a class="btn" href="https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20cek%20tarif%20%26%20ketersediaan%20Deluxe%20King" target="_blank" rel="noopener">Cek Tarif</a></div>
+    <div class="room"><img class="rimg" loading="lazy" src="https://lh3.googleusercontent.com/d/1o8kfCccHl35VvqsZh4IwQtECfRr5SJH7=w900" alt="Kamar Deluxe Twin Lotus Garden Hotel Kediri"><h3>Deluxe Twin</h3><div class="rsize">Twin Bed · 2 tamu · renovasi</div><ul class="rfac"><li>❄️ AC</li><li>📺 TV</li><li>🪑 Meja & kursi</li><li>🚿 Shower</li></ul><a class="btn" href="https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20cek%20tarif%20%26%20ketersediaan%20Deluxe%20Twin" target="_blank" rel="noopener">Cek Tarif</a></div>
+    <div class="room"><img class="rimg" loading="lazy" src="https://lh3.googleusercontent.com/d/1gjG_IqcjbCnbFW_-DtcpU-_1bZdQGlbn=w900" alt="Kamar Family King Lotus Garden Hotel Kediri"><h3>Family King</h3><div class="rsize">King Bed + balkon · keluarga</div><ul class="rfac"><li>❄️ AC</li><li>🌿 Balkon</li><li>📺 TV</li><li>☕ Pembuat teh/kopi</li></ul><a class="btn" href="https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20cek%20tarif%20%26%20ketersediaan%20Family%20King" target="_blank" rel="noopener">Cek Tarif</a></div>
+    <div class="room"><img class="rimg" loading="lazy" src="https://lh3.googleusercontent.com/d/1dBQWI06tHN3XQMsxX3Tc6I6f7EwDnibG=w900" alt="Kamar Executive Suite Lotus Garden Hotel Kediri"><h3>Executive Suite</h3><div class="rsize">Ruang tamu + balkon · suite</div><ul class="rfac"><li>❄️ AC</li><li>🛋️ Ruang tamu</li><li>🌿 Balkon</li><li>🔐 Brankas</li></ul><a class="btn" href="https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20cek%20tarif%20%26%20ketersediaan%20Executive%20Suite" target="_blank" rel="noopener">Cek Tarif</a></div>
+    <div class="room"><img class="rimg" loading="lazy" src="https://lh3.googleusercontent.com/d/1bb6s4B2VzQsknosIwbxrui4KzEdnV1yM=w900" alt="Kamar President Suite Lotus Garden Hotel Kediri"><h3>President Suite</h3><div class="rsize">Suite terluas · ruang tamu + balkon</div><ul class="rfac"><li>❄️ AC</li><li>🛋️ Ruang tamu</li><li>🌿 Balkon</li><li>🔐 Brankas</li></ul><a class="btn" href="https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20cek%20tarif%20%26%20ketersediaan%20President%20Suite" target="_blank" rel="noopener">Cek Tarif</a></div>
+    </div>
 </div></section>
 
 <section id="fasilitas"><div class="wrap">
@@ -172,14 +171,7 @@ footer a{color:var(--em2);text-decoration:none}
 <section class="alt" id="galeri"><div class="wrap">
   <div class="orn">✦ ✦ ✦</div><h2 class="sec">Galeri</h2>
   <p class="sub">Sekilas suasana Lotus Garden Hotel.</p>
-  <div class="gal">
-    <figure class="g1">🛏️<figcaption>Kamar Nyaman</figcaption></figure>
-    <figure class="g2">🍽️<figcaption>Restoran</figcaption></figure>
-    <figure class="g3">🌿<figcaption>Taman Lotus</figcaption></figure>
-    <figure class="g4">☕<figcaption>Loji Café</figcaption></figure>
-    <figure class="g5">🎤<figcaption>Aula Meeting</figcaption></figure>
-    <figure class="g6">🏨<figcaption>Lobi</figcaption></figure>
-  </div>
+  <div class="gal"><figure><img loading="lazy" src="https://lh3.googleusercontent.com/d/1ys3RnQ7luNk0_60_-d_x-iR6HVMMdWcU=w1000" alt="Superior King Lotus Garden Hotel Kediri"><figcaption>Superior King</figcaption></figure><figure><img loading="lazy" src="https://lh3.googleusercontent.com/d/1wl-_7Frbk4hBuUFGpYPwD8FJgMtw5egO=w1000" alt="Executive Suite — Ruang Tamu Lotus Garden Hotel Kediri"><figcaption>Executive Suite — Ruang Tamu</figcaption></figure><figure><img loading="lazy" src="https://lh3.googleusercontent.com/d/1XMOEEqRbX_10TEFplBf3NvvI5Zmicv2G=w1000" alt="President Suite — Ruang Tamu Lotus Garden Hotel Kediri"><figcaption>President Suite — Ruang Tamu</figcaption></figure><figure><img loading="lazy" src="https://lh3.googleusercontent.com/d/1Qqm2fwtCZKv-ebEM03x8DXZyoHufJhHs=w1000" alt="Family King — Balkon Lotus Garden Hotel Kediri"><figcaption>Family King — Balkon</figcaption></figure><figure><img loading="lazy" src="https://lh3.googleusercontent.com/d/1o8kfCccHl35VvqsZh4IwQtECfRr5SJH7=w1000" alt="Deluxe Twin Lotus Garden Hotel Kediri"><figcaption>Deluxe Twin</figcaption></figure><figure><img loading="lazy" src="https://lh3.googleusercontent.com/d/1O1KZ64TZ-3ecaJugTGG0iXSK3jWkvlSO=w1000" alt="Business King Lotus Garden Hotel Kediri"><figcaption>Business King</figcaption></figure></div>
 </div></section>
 
 <section id="lokasi"><div class="wrap">
