@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lotus Link</title>
-<!-- Lotus Link renderer v1.6: gambar kosong tidak dirender; semua 12 tipe block -->
+<!-- Lotus Link renderer v1.7: gambar kosong/placeholder tidak dirender; semua 12 tipe block -->
 <meta name="theme-color" content="#030405">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -115,7 +115,7 @@ function renderBlock(b){
       const items=(b.items||[]).map(i=>`<a href="${esc(i.url)}" target="_blank" rel="noopener" title="${esc(i.label||i.icon)}">${ICONS[i.icon]||"🔗"}</a>`).join("");
       return `<div class="block socials">${items}</div>`;
     }
-    case "image": return b.url?`<div class="block"><img class="blkimg" src="${esc(b.url)}" alt="${esc(b.alt||"")}" loading="lazy"></div>`:"";
+    case "image": return (b.url&&b.url!=="https://"&&b.url!=="http://")?`<div class="block"><img class="blkimg" src="${esc(b.url)}" alt="${esc(b.alt||"")}" loading="lazy"></div>`:"";
     case "video": {
       const id=ytId(b.url);
       if(id) return `<div class="block video"><iframe src="https://www.youtube-nocookie.com/embed/${id}" allowfullscreen loading="lazy" title="video"></iframe></div>`;
