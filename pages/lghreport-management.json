@@ -2,10 +2,10 @@
   "slug": "lghreport-management",
   "title": "HOTEL MANAGEMENT REPORT",
   "theme": {
-    "id": "lotus-dark",
-    "font": "poppins",
+    "id": "contrast",
+    "font": "playfair",
     "effect": "stars",
-    "btnAnim": "pulse",
+    "btnAnim": "shine",
     "radius": 12
   },
   "header": {
@@ -93,5 +93,5 @@
     }
   ],
   "footerUrl": "",
-  "showFooter": true
+  "showFooter": false
 }
