@@ -4,8 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lotus Link</title>
-<!-- Lotus Link renderer v1.2: footer custom (teks/link/sembunyi) + layout desktop kartu -->
+<!-- Lotus Link renderer v1.3: favicon (ikut logo halaman) + PWA fullscreen + footer custom -->
 <meta name="theme-color" content="#030405">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -155,6 +161,7 @@ async function main(){
     if(!res.ok) throw new Error("notfound");
     const page=await res.json();
     document.title=page.title||page.header?.name||"Lotus Link";
+    if(page.header?.avatar){document.querySelectorAll('link[rel="icon"]').forEach(l=>{l.href=page.header.avatar;l.removeAttribute("type")})}
     const theme=THEMES[page.theme?.id]||THEMES["lotus-dark-teal"];
     for(const [k,v] of Object.entries(theme)) document.documentElement.style.setProperty(k,v);
     if(page.theme?.radius) document.documentElement.style.setProperty("--radius",page.theme.radius+"px");
