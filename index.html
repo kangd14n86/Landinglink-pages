@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lotus Link</title>
-<!-- Lotus Link renderer v2.1: + carousel, media+teks, musik, paket harga, tautan halaman, pixel (Meta/TikTok/GA); 17 tipe block -->
+<!-- Lotus Link renderer v2.2: block HTML lengkap (HTML+CSS+JavaScript), kode kustom head/body; 17 tipe block -->
 <meta name="theme-color" content="#030405">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -130,6 +130,16 @@ function applyFont(id){
   document.documentElement.style.setProperty("--font",f.family);
 }
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function injectCode(html,target){
+  if(!html||!target)return;
+  try{
+    const tpl=document.createElement("template"); tpl.innerHTML=html;
+    [...tpl.content.childNodes].forEach(n=>{
+      if(n.tagName==="SCRIPT"){const s=document.createElement("script");[...n.attributes].forEach(a=>s.setAttribute(a.name,a.value));s.textContent=n.textContent;target.appendChild(s);}
+      else target.appendChild(n.cloneNode(true));
+    });
+  }catch(err){console.warn("Lotus Link custom code:",err)}
+}
 function injectPixels(s){
   const clean=v=>String(v||"").replace(/[^A-Za-z0-9_-]/g,"");
   const mp=clean(s.metaPixel), tp=clean(s.tiktokPixel), ga=clean(s.gaId);
@@ -209,7 +219,7 @@ function renderBlock(b){
       return `<div class="block">${b.title?`<div class="heading">${esc(b.title)}</div>`:""}${cards}</div>`;
     }
     case "pagelink": return `<div class="block"><a class="btnlink" href="?p=${encodeURIComponent(b.slug||"")}"><span class="ic">📄</span><span>${esc(b.title||"Halaman")}</span></a></div>`;
-    case "html": return `<div class="block">${b.html||""}</div>`;
+    case "html": return `<div class="block custom" data-cid="${esc(b.id||"")}">${b.css?`<style>${b.css}</style>`:""}${b.html||""}</div>`;
     default: return "";
   }
 }
@@ -289,6 +299,9 @@ async function main(){
     else if(page.theme?.effect==="stars") startStars();
     else if(page.theme?.effect==="bubbles") startBubbles();
     startCountdowns();
+    injectCode(page.settings?.headCode,document.head);
+    injectCode(page.settings?.bodyCode,document.body);
+    (page.blocks||[]).filter(b=>b.type==="html"&&b.js).forEach(b=>{const el=document.querySelector('[data-cid="'+(b.id||"")+'"]');try{new Function("el",b.js)(el)}catch(err){console.warn("Lotus Link custom JS:",err)}});
     if(page.settings?.trackUrl){
       document.querySelectorAll("[data-track]").forEach(a=>a.addEventListener("click",()=>{
         navigator.sendBeacon?.(page.settings.trackUrl, JSON.stringify({page:slug,block:a.dataset.track,t:Date.now()}));
