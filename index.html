@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lotus Link</title>
-<!-- Lotus Link renderer v1.4: jarak atas logo di HP + favicon dinamis + PWA fullscreen -->
+<!-- Lotus Link renderer v1.5: block Peta + tombol Buka di Google Maps; semua 12 tipe block -->
 <meta name="theme-color" content="#030405">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -130,7 +130,7 @@ function renderBlock(b){
       return `<div class="block">${b.title?`<div class="heading">${esc(b.title)}</div>`:""}${items}</div>`;
     }
     case "countdown": return `<div class="block count"><div>${esc(b.title||"Hitung mundur")}</div><div class="nums" data-countdown="${esc(b.until)}">--</div></div>`;
-    case "map": return `<div class="block map"><iframe src="https://www.google.com/maps?q=${encodeURIComponent(b.query||"")}&output=embed" loading="lazy" title="map"></iframe></div>`;
+    case "map": return `<div class="block map"><iframe src="https://www.google.com/maps?q=${encodeURIComponent(b.query||"")}&output=embed" loading="lazy" title="map"></iframe><a class="btnlink" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.query||"")}" target="_blank" rel="noopener"><span class="ic">📍</span><span>Buka di Google Maps</span></a></div>`;
     case "html": return `<div class="block">${b.html||""}</div>`;
     default: return "";
   }
