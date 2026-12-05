@@ -223,7 +223,7 @@ footer a{color:var(--em2);text-decoration:none}
 const $=id=>document.getElementById(id);
 $("yr").textContent=new Date().getFullYear();
 const fmt=d=>d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
-const iso=d=>d.toISOString().slice(0,10);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const today=new Date(), tomorrow=new Date(Date.now()+864e5);
 $("ci").min=iso(today); $("co").min=iso(tomorrow);
 $("ci").value=iso(today); $("co").value=iso(tomorrow);
