@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lotus Link</title>
-<!-- Lotus Link renderer v1.3: favicon (ikut logo halaman) + PWA fullscreen + footer custom -->
+<!-- Lotus Link renderer v1.4: jarak atas logo di HP + favicon dinamis + PWA fullscreen -->
 <meta name="theme-color" content="#030405">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -64,9 +64,9 @@ details.faq p{color:var(--muted);font-size:14px;line-height:1.6}
   body{background:radial-gradient(1000px 600px at 50% -10%,var(--surface2) 0%,var(--bg) 60%)}
   .wrap{margin-top:36px;margin-bottom:36px;padding:36px 26px 28px;background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 }
-/* HP kecil: sentuhan lebih lega */
+/* HP kecil: sentuhan lebih lega + jarak atas aman untuk logo */
 @media(max-width:480px){
-  .wrap{padding:22px 14px 36px}
+  .wrap{padding:calc(44px + env(safe-area-inset-top,0px)) 14px 36px}
   .btnlink{padding:16px 14px}
 }
 </style>
