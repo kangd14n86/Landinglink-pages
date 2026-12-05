@@ -3,9 +3,9 @@
   "title": "HOTEL MANAGEMENT REPORT",
   "theme": {
     "id": "lotus-dark",
-    "font": "playfair",
-    "effect": "",
-    "btnAnim": "",
+    "font": "poppins",
+    "effect": "stars",
+    "btnAnim": "pulse",
     "radius": 12
   },
   "header": {
