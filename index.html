@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lotus Link</title>
-<!-- Lotus Link renderer v1.9: model separator + animasi tombol; font + efek; 12 tipe block -->
+<!-- Lotus Link renderer v2.0: theme-color + latar html mengikuti tema (tampilan menyatu sampai atas); model separator + animasi tombol; 12 tipe block -->
 <meta name="theme-color" content="#030405">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -20,7 +20,7 @@
   --bg:#030405; --surface:#0b1220; --surface2:#111c30; --text:#f1f5f9; --muted:#94a3b8;
   --accent:#2dd4bf; --accent-text:#042f2e; --radius:16px; --font:'Plus Jakarta Sans',system-ui,sans-serif;
 }
-*{box-sizing:border-box} html,body{margin:0;padding:0}
+*{box-sizing:border-box} html,body{margin:0;padding:0} html{background:var(--bg)}
 body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100dvh}
 #rain{position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0}
 .wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:28px 18px 40px}
@@ -228,6 +228,7 @@ async function main(){
     if(page.header?.avatar){document.querySelectorAll('link[rel="icon"]').forEach(l=>{l.href=page.header.avatar;l.removeAttribute("type")})}
     const theme=THEMES[page.theme?.id]||THEMES["lotus-dark-teal"];
     for(const [k,v] of Object.entries(theme)) document.documentElement.style.setProperty(k,v);
+    const tc=document.querySelector('meta[name="theme-color"]'); if(tc&&theme["--bg"]) tc.setAttribute("content",theme["--bg"]);
     if(page.theme?.radius) document.documentElement.style.setProperty("--radius",page.theme.radius+"px");
     applyFont(page.theme?.font);
     if(page.theme?.btnAnim) document.body.classList.add("anim-"+page.theme.btnAnim);
