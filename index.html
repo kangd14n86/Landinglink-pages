@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lotus Link</title>
-<!-- Lotus Link renderer v1.7: gambar kosong/placeholder tidak dirender; semua 12 tipe block -->
+<!-- Lotus Link renderer v1.8: pilihan font (Google Fonts) + efek salju/bintang/gelembung; 12 tipe block -->
 <meta name="theme-color" content="#030405">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -84,6 +84,18 @@ const THEMES = {
   "contrast": {"--bg":"#000000","--surface":"#000000","--surface2":"#1a1a1a","--text":"#ffffff","--muted":"#e5e5e5","--accent":"#facc15","--accent-text":"#000000"}
 };
 const ICONS = {chart:"📊",report:"📋",hotel:"🏨",revenue:"💰",link:"🔗",wa:"💬",ig:"📷",yt:"▶️",tt:"🎵",mail:"✉️",phone:"📞",web:"🌐",file:"📄",star:"⭐",pin:"📍"};
+const FONTS = {
+  jakarta:{family:"'Plus Jakarta Sans',system-ui,sans-serif",url:"https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"},
+  poppins:{family:"'Poppins',system-ui,sans-serif",url:"https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"},
+  inter:{family:"'Inter',system-ui,sans-serif",url:"https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"},
+  playfair:{family:"'Playfair Display',serif",url:"https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;800&display=swap"},
+  mono:{family:"'Roboto Mono',monospace",url:"https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap"}
+};
+function applyFont(id){
+  const f=FONTS[id]; if(!f) return;
+  const l=document.createElement("link"); l.rel="stylesheet"; l.href=f.url; document.head.appendChild(l);
+  document.documentElement.style.setProperty("--font",f.family);
+}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function slugFromUrl(){
   const q = new URLSearchParams(location.search).get("p");
@@ -144,6 +156,37 @@ function startRain(){
     for(const d of drops){ x.moveTo(d.x,d.y); x.lineTo(d.x-1,d.y+d.l); d.y+=d.s; if(d.y>h){d.y=-20;d.x=Math.random()*w;} }
     x.stroke(); requestAnimationFrame(loop); })();
 }
+function fxSetup(){
+  const c=document.getElementById("rain"); c.hidden=false;
+  const x=c.getContext("2d"); let w,h;
+  function rs(){w=c.width=innerWidth;h=c.height=innerHeight;}
+  rs(); addEventListener("resize",rs);
+  return {c,x,get w(){return w},get h(){return h}};
+}
+function startSnow(){
+  const {x}=fxSetup(); let flakes=[];
+  function mk(){flakes=Array.from({length:80},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.5,s:.4+Math.random()*1.1,ph:Math.random()*6.28}));}
+  mk(); addEventListener("resize",mk);
+  (function loop(){ x.clearRect(0,0,innerWidth,innerHeight); x.fillStyle="rgba(255,255,255,.85)"; x.beginPath();
+    for(const f of flakes){ f.y+=f.s; f.ph+=.01; f.x+=Math.sin(f.ph)*.4; if(f.y>innerHeight){f.y=-4;f.x=Math.random()*innerWidth;} x.moveTo(f.x+f.r,f.y); x.arc(f.x,f.y,f.r,0,6.29); }
+    x.fill(); requestAnimationFrame(loop); })();
+}
+function startStars(){
+  const {x}=fxSetup(); let stars=[];
+  function mk(){stars=Array.from({length:90},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.6+Math.random()*1.6,ph:Math.random()*6.28,sp:.01+Math.random()*.03}));}
+  mk(); addEventListener("resize",mk);
+  (function loop(){ x.clearRect(0,0,innerWidth,innerHeight);
+    for(const s of stars){ s.ph+=s.sp; const a=.25+Math.abs(Math.sin(s.ph))*.75; x.fillStyle=`rgba(255,240,180,${a})`; x.beginPath(); x.arc(s.x,s.y,s.r,0,6.29); x.fill(); }
+    requestAnimationFrame(loop); })();
+}
+function startBubbles(){
+  const {x}=fxSetup(); let bs=[];
+  function mk(){bs=Array.from({length:36},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:3+Math.random()*9,s:.5+Math.random()*1.4,ph:Math.random()*6.28}));}
+  mk(); addEventListener("resize",mk);
+  (function loop(){ x.clearRect(0,0,innerWidth,innerHeight); x.strokeStyle="rgba(125,211,252,.55)"; x.lineWidth=1.2;
+    for(const b of bs){ b.y-=b.s; b.ph+=.008; b.x+=Math.sin(b.ph)*.5; if(b.y<-12){b.y=innerHeight+12;b.x=Math.random()*innerWidth;} x.beginPath(); x.arc(b.x,b.y,b.r,0,6.29); x.stroke(); }
+    requestAnimationFrame(loop); })();
+}
 function startCountdowns(){
   document.querySelectorAll("[data-countdown]").forEach(el=>{
     const target=new Date(el.dataset.countdown).getTime();
@@ -165,6 +208,7 @@ async function main(){
     const theme=THEMES[page.theme?.id]||THEMES["lotus-dark-teal"];
     for(const [k,v] of Object.entries(theme)) document.documentElement.style.setProperty(k,v);
     if(page.theme?.radius) document.documentElement.style.setProperty("--radius",page.theme.radius+"px");
+    applyFont(page.theme?.font);
     const h=page.header||{};
     const avatar=h.avatar?`<img class="avatar" src="${esc(h.avatar)}" alt="">`:`<div class="avatar-fallback">${esc((h.name||"L").slice(0,1))}</div>`;
     const blocks=(page.blocks||[]).filter(inSchedule).map(renderBlock).join("");
@@ -172,6 +216,9 @@ async function main(){
     const foot=page.showFooter===false?"":`<div class="footer">${page.footerUrl?`<a href="${esc(page.footerUrl)}" target="_blank" rel="noopener">${footText}</a>`:footText}</div>`;
     app.innerHTML=`<div class="header">${avatar}<div class="hname">${esc(h.name||page.title||"")}</div>${h.bio?`<div class="hbio">${esc(h.bio)}</div>`:""}</div>${blocks}${foot}`;
     if(page.theme?.effect==="rain") startRain();
+    else if(page.theme?.effect==="snow") startSnow();
+    else if(page.theme?.effect==="stars") startStars();
+    else if(page.theme?.effect==="bubbles") startBubbles();
     startCountdowns();
     if(page.settings?.trackUrl){
       document.querySelectorAll("[data-track]").forEach(a=>a.addEventListener("click",()=>{
