@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lotus Link</title>
+<meta name="theme-color" content="#030405">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#030405; --surface:#0b1220; --surface2:#111c30; --text:#f1f5f9; --muted:#94a3b8;
+  --accent:#2dd4bf; --accent-text:#042f2e; --radius:16px; --font:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box} html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100dvh}
+#rain{position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0}
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:28px 18px 40px}
+.header{text-align:center;margin-bottom:22px}
+.avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);background:var(--surface2)}
+.avatar-fallback{width:88px;height:88px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;background:var(--surface2);border:2px solid var(--accent);color:var(--accent)}
+.hname{font-size:22px;font-weight:800;margin:12px 0 4px}
+.hbio{color:var(--muted);font-size:14px;line-height:1.5;white-space:pre-line}
+.block{margin:12px 0}
+.btnlink{display:flex;align-items:center;gap:12px;width:100%;padding:15px 16px;background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);color:var(--text);text-decoration:none;font-weight:700;font-size:15px;transition:.15s}
+.btnlink:hover{transform:translateY(-1px);border-color:var(--accent)}
+.btnlink .ic{font-size:20px;flex:0 0 auto}
+.btnlink .sub{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
+.btnlink.accent{background:var(--accent);color:var(--accent-text);border-color:transparent}
+.btnlink.accent .sub{color:var(--accent-text);opacity:.75}
+.txt{color:var(--text);font-size:15px;line-height:1.6;white-space:pre-line}
+.heading{font-size:17px;font-weight:800;margin:20px 0 6px}
+.sep{border:0;border-top:1px solid rgba(255,255,255,.12);margin:18px 0}
+.socials{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.socials a{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid rgba(255,255,255,.08);color:var(--text);text-decoration:none;font-size:18px}
+img.blkimg{width:100%;border-radius:var(--radius);display:block}
+.video{position:relative;padding-top:56.25%;border-radius:var(--radius);overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.price{background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:6px 16px}
+.price .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.1);font-size:14px}
+.price .row:last-child{border-bottom:0}
+.price .p{font-weight:800;color:var(--accent);white-space:nowrap}
+.price .d{color:var(--muted);font-size:12px}
+details.faq{background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:13px 16px;margin:8px 0}
+details.faq summary{cursor:pointer;font-weight:700;font-size:14px}
+details.faq p{color:var(--muted);font-size:14px;line-height:1.6}
+.count{text-align:center;background:var(--surface);border-radius:var(--radius);padding:16px;border:1px solid rgba(255,255,255,.08)}
+.count .nums{font-size:26px;font-weight:800;color:var(--accent);letter-spacing:1px}
+.map iframe{width:100%;height:240px;border:0;border-radius:var(--radius)}
+.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+.state{text-align:center;color:var(--muted);padding:60px 20px}
+</style>
+</head>
+<body>
+<canvas id="rain" hidden></canvas>
+<main class="wrap" id="app"><div class="state">Memuat…</div></main>
+<script>
+"use strict";
+const THEMES = {
+  "lotus-dark-teal": {"--bg":"#030405","--surface":"#0b1a1c","--surface2":"#123033","--text":"#ecfeff","--muted":"#8fb8b5","--accent":"#2dd4bf","--accent-text":"#042f2e"},
+  "lotus-dark": {"--bg":"#0b1220","--surface":"#111c30","--surface2":"#1e293b","--text":"#f1f5f9","--muted":"#94a3b8","--accent":"#34d399","--accent-text":"#052e22"},
+  "amoled": {"--bg":"#000000","--surface":"#0a0a0a","--surface2":"#171717","--text":"#ffffff","--muted":"#a3a3a3","--accent":"#34d399","--accent-text":"#052e22"},
+  "light": {"--bg":"#f8fafc","--surface":"#ffffff","--surface2":"#e2e8f0","--text":"#0f172a","--muted":"#64748b","--accent":"#0d9488","--accent-text":"#ffffff"},
+  "contrast": {"--bg":"#000000","--surface":"#000000","--surface2":"#1a1a1a","--text":"#ffffff","--muted":"#e5e5e5","--accent":"#facc15","--accent-text":"#000000"}
+};
+const ICONS = {chart:"📊",report:"📋",hotel:"🏨",revenue:"💰",link:"🔗",wa:"💬",ig:"📷",yt:"▶️",tt:"🎵",mail:"✉️",phone:"📞",web:"🌐",file:"📄",star:"⭐",pin:"📍"};
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function slugFromUrl(){
+  const q = new URLSearchParams(location.search).get("p");
+  if(q) return q.replace(/[^a-zA-Z0-9-_]/g,"");
+  const parts = location.pathname.split("/").filter(Boolean);
+  const last = parts[parts.length-1]||"";
+  if(last && last!=="index.html" && !last.endsWith(".html")) return last.replace(/[^a-zA-Z0-9-_]/g,"");
+  return "lghreport-management";
+}
+function inSchedule(b){
+  if(b.visible===false) return false;
+  if(!b.schedule) return true;
+  const now = Date.now();
+  if(b.schedule.from && now < new Date(b.schedule.from).getTime()) return false;
+  if(b.schedule.to && now > new Date(b.schedule.to).getTime()) return false;
+  return true;
+}
+function ytId(url){ const m=String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/); return m?m[1]:""; }
+function renderBlock(b){
+  switch(b.type){
+    case "link": {
+      const ic = ICONS[b.icon]||"🔗";
+      return `<div class="block"><a class="btnlink ${b.accent?"accent":""}" href="${esc(b.url)}" target="_blank" rel="noopener" data-track="${esc(b.id||b.title)}"><span class="ic">${ic}</span><span>${esc(b.title)}${b.subtitle?`<span class="sub">${esc(b.subtitle)}</span>`:""}</span></a></div>`;
+    }
+    case "text": return `<div class="block txt">${esc(b.text)}</div>`;
+    case "heading": return `<div class="block heading">${esc(b.text)}</div>`;
+    case "separator": return `<hr class="sep">`;
+    case "social": {
+      const items=(b.items||[]).map(i=>`<a href="${esc(i.url)}" target="_blank" rel="noopener" title="${esc(i.label||i.icon)}">${ICONS[i.icon]||"🔗"}</a>`).join("");
+      return `<div class="block socials">${items}</div>`;
+    }
+    case "image": return `<div class="block"><img class="blkimg" src="${esc(b.url)}" alt="${esc(b.alt||"")}" loading="lazy"></div>`;
+    case "video": {
+      const id=ytId(b.url);
+      if(id) return `<div class="block video"><iframe src="https://www.youtube-nocookie.com/embed/${id}" allowfullscreen loading="lazy" title="video"></iframe></div>`;
+      return `<div class="block"><a class="btnlink" href="${esc(b.url)}" target="_blank" rel="noopener"><span class="ic">▶️</span><span>${esc(b.title||"Tonton video")}</span></a></div>`;
+    }
+    case "pricelist": {
+      const rows=(b.items||[]).map(i=>`<div class="row"><span>${esc(i.name)}${i.desc?`<div class="d">${esc(i.desc)}</div>`:""}</span><span class="p">${esc(i.price)}</span></div>`).join("");
+      return `<div class="block">${b.title?`<div class="heading">${esc(b.title)}</div>`:""}<div class="price">${rows}</div></div>`;
+    }
+    case "faq": {
+      const items=(b.items||[]).map(i=>`<details class="faq"><summary>${esc(i.q)}</summary><p>${esc(i.a)}</p></details>`).join("");
+      return `<div class="block">${b.title?`<div class="heading">${esc(b.title)}</div>`:""}${items}</div>`;
+    }
+    case "countdown": return `<div class="block count"><div>${esc(b.title||"Hitung mundur")}</div><div class="nums" data-countdown="${esc(b.until)}">--</div></div>`;
+    case "map": return `<div class="block map"><iframe src="https://www.google.com/maps?q=${encodeURIComponent(b.query||"")}&output=embed" loading="lazy" title="map"></iframe></div>`;
+    case "html": return `<div class="block">${b.html||""}</div>`;
+    default: return "";
+  }
+}
+function startRain(){
+  const c=document.getElementById("rain"); c.hidden=false;
+  const x=c.getContext("2d"); let w,h,drops=[];
+  function rs(){w=c.width=innerWidth;h=c.height=innerHeight;drops=Array.from({length:70},()=>({x:Math.random()*w,y:Math.random()*h,l:10+Math.random()*14,s:2+Math.random()*3}));}
+  rs(); addEventListener("resize",rs);
+  (function loop(){ x.clearRect(0,0,w,h); x.strokeStyle="rgba(45,212,191,.5)"; x.lineWidth=1; x.beginPath();
+    for(const d of drops){ x.moveTo(d.x,d.y); x.lineTo(d.x-1,d.y+d.l); d.y+=d.s; if(d.y>h){d.y=-20;d.x=Math.random()*w;} }
+    x.stroke(); requestAnimationFrame(loop); })();
+}
+function startCountdowns(){
+  document.querySelectorAll("[data-countdown]").forEach(el=>{
+    const target=new Date(el.dataset.countdown).getTime();
+    function tick(){ let s=Math.max(0,Math.floor((target-Date.now())/1000));
+      const d=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60),ss=s%60;
+      el.textContent=`${d}h ${String(hh).padStart(2,"0")}:${String(mm).padStart(2,"0")}:${String(ss).padStart(2,"0")}`; }
+    tick(); setInterval(tick,1000);
+  });
+}
+async function main(){
+  const slug=slugFromUrl();
+  const app=document.getElementById("app");
+  try{
+    const res=await fetch(`pages/${slug}.json`,{cache:"no-cache"});
+    if(!res.ok) throw new Error("notfound");
+    const page=await res.json();
+    document.title=page.title||page.header?.name||"Lotus Link";
+    const theme=THEMES[page.theme?.id]||THEMES["lotus-dark-teal"];
+    for(const [k,v] of Object.entries(theme)) document.documentElement.style.setProperty(k,v);
+    if(page.theme?.radius) document.documentElement.style.setProperty("--radius",page.theme.radius+"px");
+    const h=page.header||{};
+    const avatar=h.avatar?`<img class="avatar" src="${esc(h.avatar)}" alt="">`:`<div class="avatar-fallback">${esc((h.name||"L").slice(0,1))}</div>`;
+    const blocks=(page.blocks||[]).filter(inSchedule).map(renderBlock).join("");
+    app.innerHTML=`<div class="header">${avatar}<div class="hname">${esc(h.name||page.title||"")}</div>${h.bio?`<div class="hbio">${esc(h.bio)}</div>`:""}</div>${blocks}<div class="footer">${esc(page.footer||"")}</div>`;
+    if(page.theme?.effect==="rain") startRain();
+    startCountdowns();
+    if(page.settings?.trackUrl){
+      document.querySelectorAll("[data-track]").forEach(a=>a.addEventListener("click",()=>{
+        navigator.sendBeacon?.(page.settings.trackUrl, JSON.stringify({page:slug,block:a.dataset.track,t:Date.now()}));
+      }));
+    }
+  }catch(e){
+    app.innerHTML=`<div class="state">Halaman “${esc(slug)}” tidak ditemukan.<br>Cek lagi tautannya ya.</div>`;
+  }
+}
+main();
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
