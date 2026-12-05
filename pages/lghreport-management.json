@@ -5,6 +5,7 @@
     "id": "lotus-dark",
     "font": "playfair",
     "effect": "",
+    "btnAnim": "",
     "radius": 12
   },
   "header": {
@@ -71,14 +72,6 @@
       "accent": true
     },
     {
-      "id": "b7gj3e1r",
-      "type": "countdown",
-      "visible": true,
-      "schedule": null,
-      "title": "Promo berakhir",
-      "until": "2026-12-06T21:52"
-    },
-    {
       "id": "b4wmts80",
       "type": "separator",
       "visible": true,
@@ -90,6 +83,13 @@
       "visible": true,
       "schedule": null,
       "query": "Lotus Garden Hotel Kediri"
+    },
+    {
+      "id": "bh56pga7",
+      "type": "separator",
+      "visible": true,
+      "schedule": null,
+      "style": "ornament"
     }
   ],
   "footerUrl": "",
