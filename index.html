@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lotus Link</title>
+<!-- Lotus Link renderer v1.1: layout desktop kartu + sentuhan HP -->
 <meta name="theme-color" content="#030405">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,6 +51,17 @@ details.faq p{color:var(--muted);font-size:14px;line-height:1.6}
 .map iframe{width:100%;height:240px;border:0;border-radius:var(--radius)}
 .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
 .state{text-align:center;color:var(--muted);padding:60px 20px}
+.btnlink:active{transform:scale(.99)}
+/* Desktop/tablet lebar: halaman tampil sebagai kartu di tengah latar gradasi */
+@media(min-width:768px){
+  body{background:radial-gradient(1000px 600px at 50% -10%,var(--surface2) 0%,var(--bg) 60%)}
+  .wrap{margin-top:36px;margin-bottom:36px;padding:36px 26px 28px;background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+}
+/* HP kecil: sentuhan lebih lega */
+@media(max-width:480px){
+  .wrap{padding:22px 14px 36px}
+  .btnlink{padding:16px 14px}
+}
 </style>
 </head>
 <body>
