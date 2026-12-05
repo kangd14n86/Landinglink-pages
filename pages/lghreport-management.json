@@ -16,7 +16,10 @@
   "footer": "Lotus Garden Hotel",
   "settings": {
     "lang": "id",
-    "trackUrl": ""
+    "trackUrl": "",
+    "metaPixel": "",
+    "tiktokPixel": "",
+    "gaId": ""
   },
   "blocks": [
     {
@@ -89,7 +92,7 @@
       "type": "separator",
       "visible": true,
       "schedule": null,
-      "style": "ornament"
+      "style": "gradient"
     }
   ],
   "footerUrl": "",
