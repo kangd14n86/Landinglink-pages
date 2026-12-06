@@ -249,6 +249,7 @@ footer a{color:var(--em2)}
 <script>
 const $=id=>document.getElementById(id);
 const U=(id,w)=>"https://lh3.googleusercontent.com/d/"+id+"=w"+(w||900);
+const FOTO=n=>"https://kangd14n86.github.io/Landinglink-pages/hotel/foto/"+n.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".html";
 const RATES={}; /* tarif resmi per tipe kamar — diisi sesudah Kangdian mengirim angka; pesan WA menyertakan estimasi bila terisi */
 const ROOMS=[
  {n:"Business King",s:"King Bed · 2 tamu",img:"1ch-JPKiWuBNhws-yhLKd7u1UcWhIdfIk",f:["AC","TV","Shower","Perlengkapan mandi"]},
@@ -278,7 +279,7 @@ const GAL=[
 $("rooms").innerHTML=ROOMS.map(r=>{
   const img=r.img?`<img loading="lazy" src="${U(r.img)}" alt="Kamar ${r.n} Lotus Garden Hotel Kediri">`:'<div class="rph">🛏️</div>';
   const fac=r.f.map(f=>`<span>${f}</span>`).join("");
-  const txt="Halo Lotus Garden Hotel, saya mau cek tarif & ketersediaan "+r.n+(RATES[r.n]?" (estimasi "+rp(RATES[r.n])+"/malam)":"")+". Mohon info tarif terbaiknya. Terima kasih 🙏"+(r.img?"\nFoto kamar: "+U(r.img,1200):"");
+  const txt="Halo Lotus Garden Hotel, saya mau cek tarif & ketersediaan "+r.n+(RATES[r.n]?" (estimasi "+rp(RATES[r.n])+"/malam)":"")+". Mohon info tarif terbaiknya. Terima kasih 🙏"+(r.img?"\nFoto kamar: "+FOTO(r.n):"");
   const wa="https://wa.me/6285702607999?text="+encodeURIComponent(txt);
   return `<div class="room">${r.pop?'<div class="rbadge">FAVORIT</div>':""}${img}<div class="rbody"><h3>${r.n}</h3><div class="rsize">${r.s}</div><div class="rfac">${fac}</div><a class="rbtn" href="${wa}" target="_blank" rel="noopener">💬 Cek Tarif</a></div></div>`;
 }).join("");
@@ -305,7 +306,7 @@ $("btnBook").addEventListener("click",()=>{
   if(RATES[tipe])lines.push("• Estimasi tarif: "+rp(RATES[tipe])+"/malam × "+malam+" malam = "+rp(RATES[tipe]*malam));
   lines.push("Mohon info ketersediaan & tarif terbaiknya. Terima kasih 🙏");
   const room=ROOMS.find(r=>r.n===tipe)||null;
-  if(room && room.img)lines.push("Foto kamar: "+U(room.img,1200));
+  if(room && room.img)lines.push("Foto kamar: "+FOTO(room.n));
   window.open("https://wa.me/6285702607999?text="+encodeURIComponent(lines.join("\n")),"_blank");
 });
 const testis=[
