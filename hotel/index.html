@@ -22,7 +22,7 @@
 {"@context":"https://schema.org","@type":"Hotel","name":"Lotus Garden Hotel by WH","telephone":"+62-354-779999","email":"reservation@lotusgardenhotel.com","address":{"@type":"PostalAddress","streetAddress":"Jl. Jaksa Agung Suprapto No.26, Mojoroto","addressLocality":"Kediri","addressRegion":"Jawa Timur","postalCode":"64112","addressCountry":"ID"},"sameAs":["https://www.instagram.com/lotusgardenhotelbywh/","https://www.facebook.com/profile.php?id=100077441682868"]}
 </script>
 <style>
-:root{--bg:#04120d;--bg2:#071c13;--card:#0a2418;--line:rgba(110,231,183,.18);--gold:#d4af37;--gold2:#f5d67b;--em:#34d399;--em2:#6ee7b7;--tx:#ecfdf5;--mut:#a7c9b8;--nav:68px}
+:root{color-scheme:dark;--bg:#04120d;--bg2:#071c13;--card:#0a2418;--line:rgba(110,231,183,.18);--gold:#d4af37;--gold2:#f5d67b;--em:#34d399;--em2:#6ee7b7;--tx:#ecfdf5;--mut:#a7c9b8;--nav:68px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:#010604;color:var(--tx);line-height:1.6}
@@ -123,10 +123,10 @@ footer a{color:var(--em2)}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 
-#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 90% at 50% 38%,#0a2a1c 0%,#04120d 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .65s ease,visibility .65s;animation:splashKill .6s ease 2.4s forwards}
+#splash{position:fixed;inset:0;z-index:100;background:#04120d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .65s ease,visibility .65s;animation:splashKill .6s ease 2.4s forwards}
 #splash.done{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes splashKill{to{opacity:0;visibility:hidden;pointer-events:none}}
-#splash .slogo{width:118px;height:118px;border-radius:50%;object-fit:cover;animation:slogoIn 1s cubic-bezier(.22,.61,.36,1) both;box-shadow:0 0 0 1px rgba(212,175,55,.5),0 18px 50px rgba(0,0,0,.55)}
+#splash .slogo{width:118px;height:118px;border-radius:50%;object-fit:cover;animation:slogoIn 1s cubic-bezier(.22,.61,.36,1) both;border:2px solid rgba(212,175,55,.75);box-shadow:0 0 0 6px rgba(212,175,55,.12),0 0 42px rgba(212,175,55,.28),0 18px 50px rgba(0,0,0,.55)}
 @keyframes slogoIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
 #splash .sname{font-family:"Playfair Display",serif;font-size:27px;font-weight:800;color:var(--gold2);letter-spacing:.5px;animation:sUp .8s ease .25s both;text-align:center;padding:0 20px}
 #splash .ssub{font-size:10px;letter-spacing:4px;color:var(--em2);font-weight:700;animation:sUp .8s ease .4s both}
@@ -137,6 +137,26 @@ footer a{color:var(--em2)}
 body:not(.loaded) .hin{opacity:0;transform:translateY(20px)}
 .hero-txt .badge{transition-delay:.05s}.hero-txt h1{transition-delay:.16s}.hero-txt .tagline{transition-delay:.27s}.chips{transition-delay:.38s}.bookcard{transition-delay:.5s}
 @media (prefers-reduced-motion: reduce){#splash{display:none}.hin{transition:none}body:not(.loaded) .hin{opacity:1;transform:none}}
+
+.selwrap{position:relative}
+.selwrap select{position:absolute;inset:0;opacity:0;pointer-events:none}
+.selbtn{width:100%;background:#062117;border:1px solid var(--line);border-radius:12px;color:#fff;padding:12px;font-size:16px;font-family:inherit;text-align:left;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.selbtn .chev{color:var(--em2);font-size:13px;margin-left:8px}
+.sheet{position:fixed;inset:0;z-index:90;display:none}
+.sheet.open{display:block}
+.sheet .dim{position:absolute;inset:0;background:rgba(0,0,0,.62);animation:fadeIn .25s ease}
+.sheet .panel{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;max-height:72dvh;overflow-y:auto;background:#07231a;border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;padding:10px 14px calc(18px + env(safe-area-inset-bottom));animation:sheetUp .32s cubic-bezier(.22,.61,.36,1)}
+@media(min-width:900px){.sheet .panel{max-width:760px}}
+@keyframes sheetUp{from{transform:translate(-50%,40px);opacity:.4}to{transform:translate(-50%,0);opacity:1}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet .grab{width:44px;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin:4px auto 12px}
+.sheet h3{font-size:16px;color:var(--gold2);margin-bottom:8px;text-align:center}
+.sheet .opt{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid rgba(110,231,183,.12);color:var(--tx);padding:15px 6px;font-size:16px;font-family:inherit;text-align:left;cursor:pointer}
+.sheet .opt:last-child{border-bottom:0}
+.sheet .opt .ck{color:var(--gold2);font-weight:800;visibility:hidden}
+.sheet .opt.sel{color:var(--gold2);font-weight:700}
+.sheet .opt.sel .ck{visibility:visible}
+.sheet .opt:active{background:rgba(110,231,183,.08)}
 </style>
 </head>
 <body>
@@ -174,9 +194,9 @@ body:not(.loaded) .hin{opacity:0;transform:translateY(20px)}
         <div><label for="ci">Check-in</label><input type="date" id="ci"></div>
         <div><label for="co">Check-out</label><input type="date" id="co"></div>
         <div><label for="tamu">Tamu</label>
-          <select id="tamu"><option>1 Tamu</option><option selected>2 Tamu</option><option>3 Tamu</option><option>4 Tamu</option><option>5+ / Rombongan</option></select></div>
+          <div class="selwrap"><button type="button" class="selbtn" data-sel="tamu"><span>2 Tamu</span><span class="chev">▾</span></button><select id="tamu"><option>1 Tamu</option><option selected>2 Tamu</option><option>3 Tamu</option><option>4 Tamu</option><option>5+ / Rombongan</option></select></div></div>
         <div><label for="tipe">Tipe Kamar</label>
-          <select id="tipe"><option>Business King</option><option>Business Twin</option><option selected>Superior King</option><option>Superior Twin</option><option>Deluxe King</option><option>Deluxe Twin</option><option>Family King</option><option>Executive Suite</option><option>President Suite</option><option>Belum tahu — minta rekomendasi</option></select></div>
+          <div class="selwrap"><button type="button" class="selbtn" data-sel="tipe"><span>Superior King</span><span class="chev">▾</span></button><select id="tipe"><option>Business King</option><option>Business Twin</option><option selected>Superior King</option><option>Superior Twin</option><option>Deluxe King</option><option>Deluxe Twin</option><option>Family King</option><option>Executive Suite</option><option>President Suite</option><option>Belum tahu — minta rekomendasi</option></select></div></div>
         <div style="grid-column:1/-1"><label for="nama">Nama (opsional)</label><input type="text" id="nama" placeholder="Nama pemesan"></div>
       </div>
       <button class="btn" id="btnBook">💬 Cek Ketersediaan via WhatsApp</button>
@@ -371,8 +391,31 @@ function splashDone(){if(splashOff)return;splashOff=true;document.body.classList
 addEventListener("load",()=>setTimeout(splashDone,950));
 setTimeout(splashDone,2300);
 const sp=document.getElementById("splash");if(sp)sp.addEventListener("click",splashDone);
+
+// custom dropdown bottom-sheet (pengganti popup abu-abu bawaan)
+const sheet=$("sheet"), sheetOpts=$("sheetOpts"), sheetTitle=$("sheetTitle");
+let sheetTarget=null;
+function openSheet(selId,title){
+  sheetTarget=$(selId); sheetTitle.textContent=title; sheetOpts.innerHTML="";
+  [...sheetTarget.options].forEach(o=>{
+    const b=document.createElement("button"); b.type="button"; b.className="opt"+(o.selected?" sel":"");
+    b.innerHTML="<span></span><span class=\"ck\">✓</span>"; b.firstChild.textContent=o.text;
+    b.addEventListener("click",()=>{sheetTarget.value=o.value||o.text;syncSelBtn(selId);closeSheet();});
+    sheetOpts.appendChild(b);
+  });
+  sheet.classList.add("open");
+}
+function closeSheet(){sheet.classList.remove("open");}
+function syncSelBtn(selId){const btn=document.querySelector('[data-sel="'+selId+'"] span');if(btn)btn.textContent=$(selId).value;}
+document.querySelectorAll(".selbtn").forEach(b=>b.addEventListener("click",()=>openSheet(b.dataset.sel, b.dataset.sel==="tamu"?"Jumlah Tamu":"Tipe Kamar")));
+$("sheetDim").addEventListener("click",closeSheet);
+addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
+<div class="sheet" id="sheet">
+  <div class="dim" id="sheetDim"></div>
+  <div class="panel"><div class="grab"></div><h3 id="sheetTitle"></h3><div id="sheetOpts"></div></div>
+</div>
 <a class="wafloat" href="#booking" aria-label="Booking via WhatsApp"><span class="tag">Booking</span>💬</a>
 </body>
 </html>
