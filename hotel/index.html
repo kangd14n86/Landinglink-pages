@@ -115,6 +115,11 @@ footer a{color:var(--em2)}
 .bottomnav a.book{color:#04120d}
 .bottomnav a.book .pill{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#04120d;border:1px solid rgba(245,214,123,.65);border-radius:999px;padding:8px 18px;font-size:12.5px;font-weight:800;letter-spacing:.2px;box-shadow:0 4px 16px rgba(212,175,55,.35);animation:pillGlow 2.6s ease-in-out infinite}
 @keyframes pillGlow{0%,100%{box-shadow:0 4px 16px rgba(212,175,55,.30)}50%{box-shadow:0 4px 22px rgba(212,175,55,.55)}}
+.wafloat{position:fixed;bottom:calc(var(--nav) + 18px);right:max(18px,calc(50% - 242px));width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:27px;z-index:45;box-shadow:0 8px 24px rgba(37,211,102,.45);animation:waPulse 2.4s ease-in-out infinite;text-decoration:none}
+@media(min-width:900px){.wafloat{right:max(18px,calc(50% - 362px))}}
+.wafloat:active{transform:scale(.93)}
+@keyframes waPulse{0%,100%{box-shadow:0 8px 24px rgba(37,211,102,.45)}50%{box-shadow:0 8px 34px rgba(37,211,102,.75)}}
+.wafloat .tag{position:absolute;right:66px;background:rgba(4,18,13,.92);border:1px solid var(--line);color:var(--tx);font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;white-space:nowrap}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 </style>
@@ -238,7 +243,7 @@ footer a{color:var(--em2)}
   <a href="#beranda" data-nav="beranda" class="on"><span class="ic">🏠</span>Beranda</a>
   <a href="#kamar" data-nav="kamar"><span class="ic">🛏️</span>Kamar</a>
   <a href="#galeri" data-nav="galeri"><span class="ic">🖼️</span>Galeri</a>
-  <a href="#booking" class="book"><span class="pill">💬 Booking</span></a>
+  <a href="#lokasi" data-nav="lokasi"><span class="ic">📍</span>Lokasi</a>
 </nav>
 
 <script>
@@ -310,7 +315,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 const navMap={beranda:"beranda",kamar:"kamar",galeri:"galeri"};
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll(".bottomnav a[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===e.target.id));}}),{rootMargin:"-40% 0px -55% 0px"});
-["beranda","kamar","galeri"].forEach(id=>{const el=$(id);if(el)io2.observe(el);});
+["beranda","kamar","galeri","lokasi"].forEach(id=>{const el=$(id);if(el)io2.observe(el);});
 
 // shimmer -> fade in when loaded
 document.querySelectorAll("img").forEach(im=>{const done=()=>im.classList.add("ld");if(im.complete&&im.naturalWidth)done();else{im.addEventListener("load",done);im.addEventListener("error",done);}});
@@ -337,5 +342,6 @@ lb.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx;if(Ma
 addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")lb.classList.remove("open");if(e.key==="ArrowRight")lbShow(li+1);if(e.key==="ArrowLeft")lbShow(li-1);});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
+<a class="wafloat" href="#booking" aria-label="Booking via WhatsApp"><span class="tag">Booking</span>💬</a>
 </body>
 </html>
