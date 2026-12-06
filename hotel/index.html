@@ -126,7 +126,7 @@ footer a{color:var(--em2)}
 #splash{position:fixed;inset:0;z-index:100;background:#04120d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .65s ease,visibility .65s;animation:splashKill .6s ease 2.4s forwards}
 #splash.done{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes splashKill{to{opacity:0;visibility:hidden;pointer-events:none}}
-#splash .slogoWrap{width:118px;height:118px;border-radius:50%;overflow:hidden;animation:slogoIn 1s cubic-bezier(.22,.61,.36,1) both;border:2px solid rgba(212,175,55,.75);box-shadow:0 0 0 6px rgba(212,175,55,.12),0 0 42px rgba(212,175,55,.28),0 18px 50px rgba(0,0,0,.55);background:#000}
+#splash .slogoWrap{width:118px;height:118px;border-radius:50%;overflow:hidden;animation:slogoIn 1s cubic-bezier(.22,.61,.36,1) both;border:2px solid rgba(212,175,55,.75);box-shadow:0 0 0 6px rgba(212,175,55,.12),0 0 42px rgba(212,175,55,.28),0 18px 50px rgba(0,0,0,.55);background:#04120d}
 #splash .slogoWrap img{width:100%;height:100%;object-fit:cover;transform:scale(2.12);display:block}
 @keyframes slogoIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
 #splash .sname{font-family:"Playfair Display",serif;font-size:27px;font-weight:800;color:var(--gold2);letter-spacing:.5px;animation:sUp .8s ease .25s both;text-align:center;padding:0 20px}
@@ -158,6 +158,18 @@ body:not(.loaded) .hin{opacity:0;transform:translateY(20px)}
 .sheet .opt.sel{color:var(--gold2);font-weight:700}
 .sheet .opt.sel .ck{visibility:visible}
 .sheet .opt:active{background:rgba(110,231,183,.08)}
+.calhead{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 10px}
+.calhead .cm{font-family:"Playfair Display",serif;font-size:17px;font-weight:800;color:var(--gold2)}
+.calnav{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#0a2418;color:var(--em2);font-size:18px;cursor:pointer}
+.calnav:disabled{opacity:.3}
+.caldow,.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.caldow span{text-align:center;font-size:11px;font-weight:700;color:var(--mut);padding:4px 0}
+.calday{height:42px;border-radius:12px;border:1px solid transparent;background:none;color:var(--tx);font-size:15px;font-family:inherit;cursor:pointer}
+.calday:active{background:rgba(110,231,183,.1)}
+.calday.dis{color:rgba(167,201,184,.3);pointer-events:none}
+.calday.today{border-color:rgba(110,231,183,.5)}
+.calday.sel{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#04120d;font-weight:800}
+.calnote{text-align:center;font-size:12px;color:var(--mut);padding:10px 0 2px}
 </style>
 </head>
 <body>
@@ -196,8 +208,8 @@ body:not(.loaded) .hin{opacity:0;transform:translateY(20px)}
     <div class="bookcard hin" id="booking">
       <h2>📅 Booking Langsung via WhatsApp</h2>
       <div class="bgrid">
-        <div><label for="ci">Check-in</label><input type="date" id="ci"></div>
-        <div><label for="co">Check-out</label><input type="date" id="co"></div>
+        <div><label for="ci">Check-in</label><button type="button" class="selbtn datebtn" data-date="ci"><span id="ciLbl">—</span><span class="chev">▾</span></button><input type="hidden" id="ci"></div>
+        <div><label for="co">Check-out</label><button type="button" class="selbtn datebtn" data-date="co"><span id="coLbl">—</span><span class="chev">▾</span></button><input type="hidden" id="co"></div>
         <div><label for="tamu">Tamu</label>
           <div class="selwrap"><button type="button" class="selbtn" data-sel="tamu"><span>2 Tamu</span><span class="chev">▾</span></button><select id="tamu"><option>1 Tamu</option><option selected>2 Tamu</option><option>3 Tamu</option><option>4 Tamu</option><option>5+ / Rombongan</option></select></div></div>
         <div><label for="tipe">Tipe Kamar</label>
@@ -412,9 +424,52 @@ function openSheet(selId,title){
 }
 function closeSheet(){sheet.classList.remove("open");}
 function syncSelBtn(selId){const btn=document.querySelector('[data-sel="'+selId+'"] span');if(btn)btn.textContent=$(selId).value;}
-document.querySelectorAll(".selbtn").forEach(b=>b.addEventListener("click",()=>openSheet(b.dataset.sel, b.dataset.sel==="tamu"?"Jumlah Tamu":"Tipe Kamar")));
+document.querySelectorAll(".selbtn[data-sel]").forEach(b=>b.addEventListener("click",()=>openSheet(b.dataset.sel, b.dataset.sel==="tamu"?"Jumlah Tamu":"Tipe Kamar")));
 $("sheetDim").addEventListener("click",closeSheet);
 addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
+// kalender bottom-sheet kustom (pengganti date picker bawaan)
+const BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+const HARI=["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+let calTarget=null, calView=null;
+function syncDateLbl(){const f=id=>{const d=new Date($(id).value);$(id+"Lbl").textContent=isNaN(d)?"—":d.toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short",year:"numeric"});};f("ci");f("co");}
+function openCal(id){
+  calTarget=id;
+  const cur=new Date($(id).value); calView=isNaN(cur)?new Date():new Date(cur.getFullYear(),cur.getMonth(),1);
+  sheetTitle.textContent=id==="ci"?"Pilih Tanggal Check-in":"Pilih Tanggal Check-out";
+  renderCal(); sheet.classList.add("open");
+}
+function renderCal(){
+  let minD;
+  if(calTarget==="ci"){minD=new Date(today.getFullYear(),today.getMonth(),today.getDate());}
+  else{const c=new Date($("ci").value);minD=new Date(c.getFullYear(),c.getMonth(),c.getDate()+1);}
+  const sel=new Date($(calTarget).value);
+  const y=calView.getFullYear(), m=calView.getMonth();
+  const first=new Date(y,m,1).getDay(), days=new Date(y,m+1,0).getDate();
+  const canPrev=new Date(y,m,1)>new Date(minD.getFullYear(),minD.getMonth(),1);
+  let h='<div class="calhead"><button type="button" class="calnav" id="calPrev"'+(canPrev?"":" disabled")+'>‹</button><span class="cm">'+BULAN[m]+" "+y+'</span><button type="button" class="calnav" id="calNext">›</button></div>';
+  h+='<div class="caldow">'+HARI.map(x=>"<span>"+x+"</span>").join("")+'</div><div class="calgrid">';
+  for(let i=0;i<first;i++)h+="<span></span>";
+  for(let d=1;d<=days;d++){
+    const dt=new Date(y,m,d);
+    const dis=dt<minD;
+    const isSel=!isNaN(sel)&&dt.getTime()===new Date(sel.getFullYear(),sel.getMonth(),sel.getDate()).getTime();
+    const isToday=dt.getTime()===new Date(today.getFullYear(),today.getMonth(),today.getDate()).getTime();
+    h+='<button type="button" class="calday'+(dis?" dis":"")+(isSel?" sel":"")+(isToday?" today":"")+'" data-d="'+iso(dt)+'">'+d+"</button>";
+  }
+  h+="</div>";
+  if(calTarget==="co"){const ciD=new Date($("ci").value);if(!isNaN(ciD))h+='<div class="calnote">Check-in: '+fmt(ciD)+"</div>";}
+  sheetOpts.innerHTML=h;
+  const pv=$("calPrev"), nx=$("calNext");
+  if(pv)pv.addEventListener("click",()=>{calView=new Date(y,m-1,1);renderCal();});
+  if(nx)nx.addEventListener("click",()=>{calView=new Date(y,m+1,1);renderCal();});
+  sheetOpts.querySelectorAll(".calday:not(.dis)").forEach(b=>b.addEventListener("click",()=>{
+    $(calTarget).value=b.dataset.d;
+    $(calTarget).dispatchEvent(new Event("change"));
+    syncDateLbl(); closeSheet();
+  }));
+}
+document.querySelectorAll(".datebtn").forEach(b=>b.addEventListener("click",()=>openCal(b.dataset.date)));
+syncDateLbl();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 <a class="wafloat" href="#booking" aria-label="Booking via WhatsApp"><span class="tag">Booking</span>💬</a>
