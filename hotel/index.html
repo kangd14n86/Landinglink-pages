@@ -35,8 +35,10 @@ a{color:inherit;text-decoration:none}
 .topbar .logo small{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:9px;letter-spacing:2px;color:var(--em2)}
 .topbar .call{margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
 .hero{position:relative;min-height:78dvh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,13,.25),rgba(4,18,13,.55) 55%,var(--bg) 96%)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 20s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.14) translateY(-2%)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,13,.25),rgba(4,18,13,.55) 55%,var(--bg) 96%);animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:1}50%{opacity:.82}}
 .hero-in{position:relative;padding:20px 18px 8px}
 .badge{display:inline-block;background:rgba(4,18,13,.65);border:1px solid rgba(212,175,55,.5);color:var(--gold2);font-size:10px;letter-spacing:2.5px;font-weight:700;padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px)}
 h1{font-family:"Playfair Display",serif;font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.12;margin:14px 0 8px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
@@ -48,18 +50,36 @@ h1{font-family:"Playfair Display",serif;font-size:clamp(30px,8vw,44px);font-weig
 .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .bgrid label{font-size:11px;color:var(--mut);font-weight:700;letter-spacing:.5px;text-transform:uppercase;display:block;margin-bottom:5px}
 .bgrid input,.bgrid select{width:100%;background:#062117;border:1px solid var(--line);border-radius:12px;color:#fff;padding:12px;font-size:16px;font-family:inherit}
-.btn{display:block;width:100%;background:#22c55e;color:#04120d;font-weight:800;padding:15px;border-radius:16px;border:0;cursor:pointer;font-size:16px;text-align:center;margin-top:14px}
+.btn{display:block;width:100%;background:#22c55e;color:#04120d;font-weight:800;padding:15px;border-radius:16px;border:0;cursor:pointer;font-size:16px;text-align:center;margin-top:14px;animation:btnPulse 2.4s ease-in-out infinite;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+@keyframes btnPulse{0%,100%{box-shadow:0 0 0 rgba(34,197,94,0)}50%{box-shadow:0 0 20px rgba(34,197,94,.5)}}
 .bnote{font-size:12px;color:var(--mut);text-align:center;margin-top:10px}
 section{padding:34px 0 8px;scroll-margin-top:64px}
 .sechead{display:flex;align-items:baseline;gap:10px;padding:0 18px;margin-bottom:14px}
 .sechead h2{font-family:"Playfair Display",serif;font-size:23px;color:var(--gold2)}
+.sechead h2::before{content:"✦ ";color:rgba(212,175,55,.65);font-size:16px}
+.dots{display:flex;justify-content:center;gap:6px;padding:2px 0 6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .3s;cursor:pointer}
+.dots i.on{background:var(--em2);width:20px;border-radius:99px}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:76dvh;border-radius:16px;object-fit:contain}
+.lb .cap{color:#fff;font-weight:700;margin-top:14px;text-align:center}
+.lb .x{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.12);color:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:19px;cursor:pointer}
+.lb .navb{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+.lb .prev{left:10px}.lb .next{right:10px}
+.lb .cnt{color:var(--mut);font-size:13px;margin-top:6px}
 .sechead .more{margin-left:auto;font-size:13px;color:var(--em2);font-weight:700}
 .about{color:#d7ecdf;font-size:15px}
 .hscroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 16px;scrollbar-width:none}
 .hscroll::-webkit-scrollbar{display:none}
-.room{flex:0 0 82%;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;position:relative}
+.room{flex:0 0 82%;scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;position:relative;transition:transform .25s ease}
+.room:active{transform:scale(.975)}
+.rbtn{transition:transform .15s}.rbtn:active{transform:scale(.96)}
 @media(min-width:900px){.room{flex-basis:46%}}
-.room img{width:100%;height:200px;object-fit:cover;display:block}
+.room img{width:100%;height:200px;object-fit:cover;display:block;background:linear-gradient(100deg,#0a2418 40%,#123524 50%,#0a2418 60%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;opacity:0;transition:opacity .5s}
+.room img.ld{opacity:1;animation:none}
+@keyframes shimmer{to{background-position:-200% 0}}
 .rph{width:100%;height:200px;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(135deg,#134e4a,#0f766e)}
 .rbody{padding:16px}
 .rbadge{position:absolute;top:12px;left:12px;background:var(--gold);color:#000;font-size:10px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:1px}
@@ -73,7 +93,9 @@ section{padding:34px 0 8px;scroll-margin-top:64px}
 .fac .ic{font-size:24px;display:block;margin-bottom:6px}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 18px}
 .gal figure{position:relative;border-radius:18px;overflow:hidden;height:150px}
-.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;background:linear-gradient(100deg,#0a2418 40%,#123524 50%,#0a2418 60%);background-size:200% 100%;animation:shimmer 1.4s linear infinite;opacity:0;transition:opacity .5s}
+.gal img.ld{opacity:1;animation:none}
+.gal figure{cursor:zoom-in;transition:transform .2s}.gal figure:active{transform:scale(.97)}
 .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-size:12px;font-weight:700;text-align:center}
 .locinfo{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:0 18px}
 .locinfo li{margin:6px 0 6px 18px;color:#d7ecdf;font-size:14px}
@@ -140,6 +162,7 @@ footer a{color:var(--em2)}
   <section id="kamar" class="reveal">
     <div class="sechead"><h2>Pilihan Kamar</h2><span class="more">Geser ›</span></div>
     <div class="hscroll" id="rooms"></div>
+    <div class="dots" id="roomDots"></div>
   </section>
 
   <section id="fasilitas" class="reveal">
@@ -196,6 +219,15 @@ footer a{color:var(--em2)}
     📸 <a href="https://www.instagram.com/lotusgardenhotelbywh/" target="_blank" rel="noopener">@lotusgardenhotelbywh</a> · <a href="https://www.facebook.com/profile.php?id=100077441682868" target="_blank" rel="noopener">Facebook</a></p>
     <p style="margin-top:10px">© <span id="yr"></span> Lotus Garden Hotel by WH</p>
   </footer>
+</div>
+
+<div class="lb" id="lb">
+  <button class="x" id="lbX" aria-label="Tutup">✕</button>
+  <button class="navb prev" id="lbP" aria-label="Sebelumnya">‹</button>
+  <img id="lbImg" alt="">
+  <div class="cap" id="lbCap"></div>
+  <div class="cnt" id="lbCnt"></div>
+  <button class="navb next" id="lbN" aria-label="Berikutnya">›</button>
 </div>
 
 <nav class="bottomnav">
@@ -275,6 +307,30 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 const navMap={beranda:"beranda",kamar:"kamar",galeri:"galeri"};
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll(".bottomnav a[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===e.target.id));}}),{rootMargin:"-40% 0px -55% 0px"});
 ["beranda","kamar","galeri"].forEach(id=>{const el=$(id);if(el)io2.observe(el);});
+
+// shimmer -> fade in when loaded
+document.querySelectorAll("img").forEach(im=>{const done=()=>im.classList.add("ld");if(im.complete&&im.naturalWidth)done();else{im.addEventListener("load",done);im.addEventListener("error",done);}});
+// stagger reveal for cards
+const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io3.unobserve(e.target);}}),{threshold:.1});
+document.querySelectorAll(".room,.fac,.gal figure").forEach((el,i)=>{el.classList.add("reveal");el.style.transitionDelay=(i%6*70)+"ms";io3.observe(el);});
+// parallax hero (transform only, rAF-throttled)
+let ticking=false;
+addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{const y=scrollY;const hi=document.querySelector(".hero-in");if(hi&&y<900)hi.style.transform="translateY("+(y*.18)+"px)";ticking=false;});}},{passive:true});
+// room carousel dots
+const hs=$("rooms"), dotsWrap=$("roomDots");
+ROOMS.forEach((_,i)=>{const d=document.createElement("i");if(i===0)d.className="on";d.addEventListener("click",()=>{const card=hs.children[i];if(card)hs.scrollTo({left:card.offsetLeft-18,behavior:"smooth"});});dotsWrap.appendChild(d);});
+hs.addEventListener("scroll",()=>{const w=hs.children[0]?hs.children[0].offsetWidth+14:1;const idx=Math.round(hs.scrollLeft/w);[...dotsWrap.children].forEach((d,i)=>d.classList.toggle("on",i===idx));},{passive:true});
+// lightbox
+const lb=$("lb"), lbImg=$("lbImg"), lbCap=$("lbCap"), lbCnt=$("lbCnt"); let li=0;
+function lbShow(i){li=(i+GAL.length)%GAL.length;lbImg.src=U(GAL[li][0],1600);lbImg.alt=GAL[li][1];lbCap.textContent=GAL[li][1];lbCnt.textContent=(li+1)+" / "+GAL.length;}
+document.querySelectorAll(".gal figure").forEach((f,i)=>f.addEventListener("click",()=>{lbShow(i);lb.classList.add("open");}));
+$("lbX").addEventListener("click",()=>lb.classList.remove("open"));
+$("lbP").addEventListener("click",()=>lbShow(li-1));
+$("lbN").addEventListener("click",()=>lbShow(li+1));
+lb.addEventListener("click",e=>{if(e.target===lb)lb.classList.remove("open");});
+let tx=0; lb.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+lb.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)lbShow(li+(dx<0?1:-1));},{passive:true});
+addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")lb.classList.remove("open");if(e.key==="ArrowRight")lbShow(li+1);if(e.key==="ArrowLeft")lbShow(li-1);});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
