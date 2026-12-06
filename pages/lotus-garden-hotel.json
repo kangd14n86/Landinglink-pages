@@ -1,0 +1,222 @@
+{
+  "slug": "lotus-garden-hotel",
+  "title": "Lotus Garden Hotel by WH",
+  "theme": {
+    "id": "lotus-dark",
+    "font": "playfair",
+    "effect": "stars",
+    "btnAnim": "shine",
+    "radius": 12
+  },
+  "header": {
+    "avatar": "",
+    "name": "LOTUS GARDEN HOTEL",
+    "bio": "By Waringin Hospitality · Kediri"
+  },
+  "footer": "Lotus Garden Hotel by WH — Kediri",
+  "footerUrl": "https://kangd14n86.github.io/Landinglink-pages/hotel/",
+  "showFooter": true,
+  "settings": {
+    "lang": "id",
+    "trackUrl": "",
+    "metaPixel": "",
+    "tiktokPixel": "",
+    "gaId": "",
+    "headCode": "",
+    "bodyCode": ""
+  },
+  "blocks": [
+    {
+      "id": "bh000001",
+      "type": "heading",
+      "text": "BOOKING & KONTAK",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000002",
+      "type": "link",
+      "title": "Booking via WhatsApp",
+      "subtitle": "Konfirmasi cepat dari resepsionis",
+      "url": "https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20booking%20kamar.%20Mohon%20info%20ketersediaan%20%26%20tarif%20terbaiknya.%20Terima%20kasih%20%F0%9F%99%8F",
+      "icon": "whatsapp",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000003",
+      "type": "link",
+      "title": "Telepon 0354-779999",
+      "subtitle": "Resepsionis 24 jam",
+      "url": "tel:+62354779999",
+      "icon": "phone",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000004",
+      "type": "link",
+      "title": "Web Hotel (Booking + Galeri)",
+      "subtitle": "Form booking, foto kamar & galeri",
+      "url": "https://kangd14n86.github.io/Landinglink-pages/hotel/",
+      "icon": "hotel",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000005",
+      "type": "separator",
+      "style": "ornament",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000006",
+      "type": "heading",
+      "text": "PILIHAN KAMAR",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000007",
+      "type": "link",
+      "title": "Business King",
+      "subtitle": "King Bed · 2 tamu",
+      "url": "https://kangd14n86.github.io/Landinglink-pages/hotel/foto/business-king.html",
+      "icon": "hotel",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000008",
+      "type": "link",
+      "title": "Business Twin",
+      "subtitle": "Twin Bed · 2 tamu",
+      "url": "https://kangd14n86.github.io/Landinglink-pages/hotel/foto/business-twin.html",
+      "icon": "hotel",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000009",
+      "type": "link",
+      "title": "Superior King",
+      "subtitle": "King Bed · 2 tamu · renovasi",
+      "url": "https://kangd14n86.github.io/Landinglink-pages/hotel/foto/superior-king.html",
+      "icon": "hotel",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000010",
+      "type": "link",
+      "title": "Superior Twin",
+      "subtitle": "Twin Bed · 2 tamu · renovasi",
+      "url": "https://kangd14n86.github.io/Landinglink-pages/hotel/foto/superior-twin.html",
+      "icon": "hotel",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000011",
+      "type": "link",
+      "title": "Deluxe Twin",
+      "subtitle": "Twin Bed · 2 tamu · renovasi",
+      "url": "https://kangd14n86.github.io/Landinglink-pages/hotel/foto/deluxe-twin.html",
+      "icon": "hotel",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000012",
+      "type": "link",
+      "title": "Family King",
+      "subtitle": "King Bed + balkon · keluarga",
+      "url": "https://kangd14n86.github.io/Landinglink-pages/hotel/foto/family-king.html",
+      "icon": "hotel",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000013",
+      "type": "link",
+      "title": "Executive Suite",
+      "subtitle": "Ruang tamu + balkon · suite",
+      "url": "https://kangd14n86.github.io/Landinglink-pages/hotel/foto/executive-suite.html",
+      "icon": "hotel",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000014",
+      "type": "link",
+      "title": "President Suite",
+      "subtitle": "Suite terluas · ruang tamu + balkon",
+      "url": "https://kangd14n86.github.io/Landinglink-pages/hotel/foto/president-suite.html",
+      "icon": "hotel",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000015",
+      "type": "link",
+      "title": "Deluxe King",
+      "subtitle": "King Bed · 2 tamu",
+      "url": "https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20cek%20tarif%20%26%20ketersediaan%20Deluxe%20King.%20Mohon%20info%20tarif%20terbaiknya.%20Terima%20kasih%20%F0%9F%99%8F",
+      "icon": "hotel",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000016",
+      "type": "separator",
+      "style": "ornament",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000017",
+      "type": "heading",
+      "text": "LOKASI & SOSIAL MEDIA",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000018",
+      "type": "link",
+      "title": "Buka di Google Maps",
+      "subtitle": "Jl. Jaksa Agung Suprapto No.26, Kediri",
+      "url": "https://www.google.com/maps/search/?api=1&query=Lotus+Garden+Hotel+Kediri",
+      "icon": "map",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000019",
+      "type": "link",
+      "title": "Instagram @lotusgardenhotelbywh",
+      "subtitle": "",
+      "url": "https://www.instagram.com/lotusgardenhotelbywh/",
+      "icon": "instagram",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000020",
+      "type": "link",
+      "title": "Facebook Lotus Garden Hotel",
+      "subtitle": "",
+      "url": "https://www.facebook.com/profile.php?id=100077441682868",
+      "icon": "facebook",
+      "visible": true,
+      "schedule": null
+    },
+    {
+      "id": "bh000021",
+      "type": "text",
+      "text": "Check-in mulai 14.00 · Check-out 12.00 · Sarapan 06.00–10.00",
+      "visible": true,
+      "schedule": null
+    }
+  ]
+}
