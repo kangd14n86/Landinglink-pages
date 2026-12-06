@@ -122,9 +122,30 @@ footer a{color:var(--em2)}
 .wafloat .tag{position:absolute;right:66px;background:rgba(4,18,13,.92);border:1px solid var(--line);color:var(--tx);font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;white-space:nowrap}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
+
+#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 90% at 50% 38%,#0a2a1c 0%,#04120d 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .65s ease,visibility .65s;animation:splashKill .6s ease 2.4s forwards}
+#splash.done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes splashKill{to{opacity:0;visibility:hidden;pointer-events:none}}
+#splash .slogo{width:118px;height:118px;border-radius:50%;object-fit:cover;animation:slogoIn 1s cubic-bezier(.22,.61,.36,1) both;box-shadow:0 0 0 1px rgba(212,175,55,.5),0 18px 50px rgba(0,0,0,.55)}
+@keyframes slogoIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+#splash .sname{font-family:"Playfair Display",serif;font-size:27px;font-weight:800;color:var(--gold2);letter-spacing:.5px;animation:sUp .8s ease .25s both;text-align:center;padding:0 20px}
+#splash .ssub{font-size:10px;letter-spacing:4px;color:var(--em2);font-weight:700;animation:sUp .8s ease .4s both}
+#splash .sline{width:150px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);background-size:200% 100%;animation:sUp .8s ease .5s both,sShine 1.4s linear .5s infinite}
+@keyframes sUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sShine{from{background-position:200% 0}to{background-position:-100% 0}}
+.hin{transition:opacity .75s ease,transform .75s cubic-bezier(.22,.61,.36,1)}
+body:not(.loaded) .hin{opacity:0;transform:translateY(20px)}
+.hero-txt .badge{transition-delay:.05s}.hero-txt h1{transition-delay:.16s}.hero-txt .tagline{transition-delay:.27s}.chips{transition-delay:.38s}.bookcard{transition-delay:.5s}
+@media (prefers-reduced-motion: reduce){#splash{display:none}.hin{transition:none}body:not(.loaded) .hin{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true">
+  <img class="slogo" src="icon-512%20logo%20Lotus.png" alt="">
+  <div class="sname">Lotus Garden Hotel</div>
+  <div class="ssub">BY WARINGIN HOSPITALITY · KEDIRI</div>
+  <div class="sline"></div>
+</div>
 <div class="app">
   <div class="topbar">
     <div class="logo">Lotus Garden Hotel<small>BY WARINGIN HOSPITALITY · KEDIRI</small></div>
@@ -136,18 +157,18 @@ footer a{color:var(--em2)}
     <div class="shade"></div>
     <div class="hero-in">
       <div class="hero-txt">
-      <span class="badge">✦ PUSAT KOTA KEDIRI ✦</span>
-      <h1>Selamat Datang di<br>Lotus Garden Hotel</h1>
-      <p class="tagline">Pengalaman menginap yang hangat berakar budaya lokal — nyaman untuk liburan maupun perjalanan bisnis.</p>
+      <span class="badge hin">✦ PUSAT KOTA KEDIRI ✦</span>
+      <h1 class="hin">Selamat Datang di<br>Lotus Garden Hotel</h1>
+      <p class="tagline hin">Pengalaman menginap yang hangat berakar budaya lokal — nyaman untuk liburan maupun perjalanan bisnis.</p>
       </div>
-      <div class="chips">
+      <div class="chips hin">
         <span class="chip">⭐ 4,3 Rating Tamu</span>
         <span class="chip">🛏️ 50 Kamar</span>
         <span class="chip">🕐 24 Tahun</span>
         <span class="chip">🛎️ Resepsionis 24 Jam</span>
       </div>
     </div>
-    <div class="bookcard" id="booking">
+    <div class="bookcard hin" id="booking">
       <h2>📅 Booking Langsung via WhatsApp</h2>
       <div class="bgrid">
         <div><label for="ci">Check-in</label><input type="date" id="ci"></div>
@@ -343,6 +364,13 @@ lb.addEventListener("click",e=>{if(e.target===lb)lb.classList.remove("open");});
 let tx=0; lb.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
 lb.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)lbShow(li+(dx<0?1:-1));},{passive:true});
 addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")lb.classList.remove("open");if(e.key==="ArrowRight")lbShow(li+1);if(e.key==="ArrowLeft")lbShow(li-1);});
+
+// splash + hero choreography
+let splashOff=false;
+function splashDone(){if(splashOff)return;splashOff=true;document.body.classList.add("loaded");const s=document.getElementById("splash");if(s){s.classList.add("done");setTimeout(()=>s.remove(),750);}}
+addEventListener("load",()=>setTimeout(splashDone,950));
+setTimeout(splashDone,2300);
+const sp=document.getElementById("splash");if(sp)sp.addEventListener("click",splashDone);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 <a class="wafloat" href="#booking" aria-label="Booking via WhatsApp"><span class="tag">Booking</span>💬</a>
