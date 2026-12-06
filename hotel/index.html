@@ -278,8 +278,7 @@ const GAL=[
 $("rooms").innerHTML=ROOMS.map(r=>{
   const img=r.img?`<img loading="lazy" src="${U(r.img)}" alt="Kamar ${r.n} Lotus Garden Hotel Kediri">`:'<div class="rph">🛏️</div>';
   const fac=r.f.map(f=>`<span>${f}</span>`).join("");
-  const wa="https://wa.me/6285702607999?text="+encodeURIComponent("Halo Lotus Garden Hotel, saya mau cek tarif & ketersediaan "+r.n);
-  return `<div class="room">${r.pop?'<div class="rbadge">FAVORIT</div>':""}${img}<div class="rbody"><h3>${r.n}</h3><div class="rsize">${r.s}</div><div class="rfac">${fac}</div><a class="rbtn" href="${wa}" target="_blank" rel="noopener">Cek Tarif</a></div></div>`;
+  return `<div class="room">${r.pop?'<div class="rbadge">FAVORIT</div>':""}${img}<div class="rbody"><h3>${r.n}</h3><div class="rsize">${r.s}</div><div class="rfac">${fac}</div><button class="rbtn" data-share="${ROOMS.indexOf(r)}">📸 Cek Tarif + Foto</button></div></div>`;
 }).join("");
 $("gal").innerHTML=GAL.map(g=>`<figure><img loading="lazy" src="${U(g[0],1000)}" alt="${g[1]} Lotus Garden Hotel Kediri"><figcaption>${g[1]}</figcaption></figure>`).join("");
 $("yr").textContent=new Date().getFullYear();
@@ -290,6 +289,32 @@ $("ci").min=iso(today); $("co").min=iso(tomorrow);
 $("ci").value=iso(today); $("co").value=iso(tomorrow);
 $("ci").addEventListener("change",()=>{const d=new Date($("ci").value);if(!isNaN(d)){const n=new Date(d.getTime()+864e5);$("co").min=iso(n);if($("co").value<iso(n))$("co").value=iso(n);}});
 const rp=n=>"Rp"+Number(n).toLocaleString("id-ID");
+
+async function shareToWA(text, room){
+  const waUrl="https://wa.me/6285702607999?text="+encodeURIComponent(text);
+  if(room && room.img && navigator.canShare){
+    try{
+      const res=await fetch(U(room.img,1200));
+      if(res.ok){
+        const blob=await res.blob();
+        const file=new File([blob], room.n.replace(/[^a-z0-9]+/gi,"-")+".jpg", {type:blob.type||"image/jpeg"});
+        if(navigator.canShare({files:[file]})){
+          await navigator.share({files:[file], text:text, title:"Lotus Garden Hotel — "+room.n});
+          return;
+        }
+      }
+    }catch(e){ if(e && e.name==="AbortError") return; }
+  }
+  const extra=(room && room.img)?"\nFoto kamar: "+U(room.img,1200):"";
+  window.open("https://wa.me/6285702607999?text="+encodeURIComponent(text+extra),"_blank");
+}
+document.querySelectorAll("[data-share]").forEach(b=>b.addEventListener("click",()=>{
+  const r=ROOMS[Number(b.dataset.share)];
+  const lines=["Halo Lotus Garden Hotel, saya mau cek tarif & ketersediaan "+r.n+" (foto terlampir)."];
+  if(RATES[r.n])lines.push("Estimasi tarif: "+rp(RATES[r.n])+"/malam");
+  lines.push("Mohon info tarif terbaiknya. Terima kasih 🙏");
+  shareToWA(lines.join("\n"), r);
+}));
 $("btnBook").addEventListener("click",()=>{
   const ci=new Date($("ci").value), co=new Date($("co").value);
   if(isNaN(ci)||isNaN(co)||co<=ci){$("bnote").textContent="⚠️ Tanggal check-out harus sesudah check-in ya.";$("bnote").style.color="#fca5a5";return;}
@@ -302,7 +327,8 @@ $("btnBook").addEventListener("click",()=>{
   lines.push("• Tipe kamar: "+tipe);
   if(RATES[tipe])lines.push("• Estimasi tarif: "+rp(RATES[tipe])+"/malam × "+malam+" malam = "+rp(RATES[tipe]*malam));
   lines.push("Mohon info ketersediaan & tarif terbaiknya. Terima kasih 🙏");
-  window.open("https://wa.me/6285702607999?text="+encodeURIComponent(lines.join("\n")),"_blank");
+  const room=ROOMS.find(r=>r.n===tipe)||null;
+  shareToWA(lines.join("\n"), room);
 });
 const testis=[
   {q:"\"Kamarnya bersih, staff ramah, sarapannya enak. Pasti balik lagi!\"",w:"— Tamu dari Surabaya"},
