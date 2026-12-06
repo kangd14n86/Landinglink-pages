@@ -2,9 +2,9 @@
   "slug": "lotus-garden-hotel",
   "title": "Lotus Garden Hotel by WH",
   "theme": {
-    "id": "lotus-dark",
+    "id": "contrast",
     "font": "playfair",
-    "effect": "stars",
+    "effect": "rain",
     "btnAnim": "shine",
     "radius": 12
   },
@@ -39,7 +39,7 @@
       "title": "Booking via WhatsApp",
       "subtitle": "Konfirmasi cepat dari resepsionis",
       "url": "https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20booking%20kamar.%20Mohon%20info%20ketersediaan%20%26%20tarif%20terbaiknya.%20Terima%20kasih%20%F0%9F%99%8F",
-      "icon": "whatsapp",
+      "icon": "wa",
       "visible": true,
       "schedule": null
     },
@@ -128,6 +128,16 @@
       "schedule": null
     },
     {
+      "id": "bh000015",
+      "type": "link",
+      "title": "Deluxe King",
+      "subtitle": "King Bed · 2 tamu",
+      "url": "https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20cek%20tarif%20%26%20ketersediaan%20Deluxe%20King.%20Mohon%20info%20tarif%20terbaiknya.%20Terima%20kasih%20%F0%9F%99%8F",
+      "icon": "hotel",
+      "visible": true,
+      "schedule": null
+    },
+    {
       "id": "bh000012",
       "type": "link",
       "title": "Family King",
@@ -158,16 +168,6 @@
       "schedule": null
     },
     {
-      "id": "bh000015",
-      "type": "link",
-      "title": "Deluxe King",
-      "subtitle": "King Bed · 2 tamu",
-      "url": "https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20mau%20cek%20tarif%20%26%20ketersediaan%20Deluxe%20King.%20Mohon%20info%20tarif%20terbaiknya.%20Terima%20kasih%20%F0%9F%99%8F",
-      "icon": "hotel",
-      "visible": true,
-      "schedule": null
-    },
-    {
       "id": "bh000016",
       "type": "separator",
       "style": "ornament",
@@ -187,7 +187,7 @@
       "title": "Buka di Google Maps",
       "subtitle": "Jl. Jaksa Agung Suprapto No.26, Kediri",
       "url": "https://www.google.com/maps/search/?api=1&query=Lotus+Garden+Hotel+Kediri",
-      "icon": "map",
+      "icon": "pin",
       "visible": true,
       "schedule": null
     },
@@ -197,7 +197,7 @@
       "title": "Instagram @lotusgardenhotelbywh",
       "subtitle": "",
       "url": "https://www.instagram.com/lotusgardenhotelbywh/",
-      "icon": "instagram",
+      "icon": "ig",
       "visible": true,
       "schedule": null
     },
@@ -207,7 +207,7 @@
       "title": "Facebook Lotus Garden Hotel",
       "subtitle": "",
       "url": "https://www.facebook.com/profile.php?id=100077441682868",
-      "icon": "facebook",
+      "icon": "web",
       "visible": true,
       "schedule": null
     },
