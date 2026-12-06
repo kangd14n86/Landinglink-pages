@@ -126,7 +126,8 @@ footer a{color:var(--em2)}
 #splash{position:fixed;inset:0;z-index:100;background:#04120d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .65s ease,visibility .65s;animation:splashKill .6s ease 2.4s forwards}
 #splash.done{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes splashKill{to{opacity:0;visibility:hidden;pointer-events:none}}
-#splash .slogo{width:118px;height:118px;border-radius:50%;object-fit:cover;animation:slogoIn 1s cubic-bezier(.22,.61,.36,1) both;border:2px solid rgba(212,175,55,.75);box-shadow:0 0 0 6px rgba(212,175,55,.12),0 0 42px rgba(212,175,55,.28),0 18px 50px rgba(0,0,0,.55)}
+#splash .slogoWrap{width:118px;height:118px;border-radius:50%;overflow:hidden;animation:slogoIn 1s cubic-bezier(.22,.61,.36,1) both;border:2px solid rgba(212,175,55,.75);box-shadow:0 0 0 6px rgba(212,175,55,.12),0 0 42px rgba(212,175,55,.28),0 18px 50px rgba(0,0,0,.55);background:#000}
+#splash .slogoWrap img{width:100%;height:100%;object-fit:cover;transform:scale(1.42);display:block}
 @keyframes slogoIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
 #splash .sname{font-family:"Playfair Display",serif;font-size:27px;font-weight:800;color:var(--gold2);letter-spacing:.5px;animation:sUp .8s ease .25s both;text-align:center;padding:0 20px}
 #splash .ssub{font-size:10px;letter-spacing:4px;color:var(--em2);font-weight:700;animation:sUp .8s ease .4s both}
@@ -161,10 +162,14 @@ body:not(.loaded) .hin{opacity:0;transform:translateY(20px)}
 </head>
 <body>
 <div id="splash" aria-hidden="true">
-  <img class="slogo" src="icon-512%20logo%20Lotus.png" alt="">
+  <div class="slogoWrap"><img src="icon-512%20logo%20Lotus.png" alt=""></div>
   <div class="sname">Lotus Garden Hotel</div>
   <div class="ssub">BY WARINGIN HOSPITALITY · KEDIRI</div>
   <div class="sline"></div>
+</div>
+<div class="sheet" id="sheet">
+  <div class="dim" id="sheetDim"></div>
+  <div class="panel"><div class="grab"></div><h3 id="sheetTitle"></h3><div id="sheetOpts"></div></div>
 </div>
 <div class="app">
   <div class="topbar">
@@ -412,10 +417,6 @@ $("sheetDim").addEventListener("click",closeSheet);
 addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet();});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
-<div class="sheet" id="sheet">
-  <div class="dim" id="sheetDim"></div>
-  <div class="panel"><div class="grab"></div><h3 id="sheetTitle"></h3><div id="sheetOpts"></div></div>
-</div>
 <a class="wafloat" href="#booking" aria-label="Booking via WhatsApp"><span class="tag">Booking</span>💬</a>
 </body>
 </html>
