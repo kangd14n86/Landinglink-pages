@@ -20,7 +20,7 @@
   --bg:#030405; --surface:#0b1220; --surface2:#111c30; --text:#f1f5f9; --muted:#94a3b8;
   --accent:#2dd4bf; --accent-text:#042f2e; --radius:16px; --font:'Plus Jakarta Sans',system-ui,sans-serif;
 }
-*{box-sizing:border-box} html,body{margin:0;padding:0} html{background:var(--bg)}
+*{box-sizing:border-box} html,body{margin:0;padding-top:env(safe-area-inset-top,0px);padding:0} html{background:var(--bg)}
 body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100dvh}
 #rain{position:fixed;inset:0;pointer-events:none;opacity:.35;z-index:0}
 .wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:28px 18px 40px}
