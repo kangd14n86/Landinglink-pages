@@ -17,8 +17,8 @@
   --ink:#1e2420; --muted:#5f6b64; --line:#e6ddcb;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{max-width:100%}
 .wrap{max-width:760px;margin:0 auto;padding:0 18px}
@@ -26,15 +26,15 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:var(--green)}
 
 /* ---------- Sticky nav ---------- */
 .topnav{position:sticky;top:0;z-index:50;background:rgba(14,42,33,.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,168,106,.45)}
-.topnav .wrap{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px}
+.topnav .wrap{display:flex;align-items:center;gap:10px 16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
 .brand{font-family:"Playfair Display",serif;font-weight:800;font-size:18px;color:var(--gold-2);line-height:1.1;white-space:nowrap}
-.brand small{display:block;font-family:system-ui,sans-serif;font-size:8.5px;letter-spacing:1.6px;color:#9fd8bb;font-weight:700}
+.brand small{display:block;font-family:system-ui,sans-serif;font-size:8px;letter-spacing:.9px;color:#9fd8bb;font-weight:700;white-space:nowrap}
 .topnav nav{margin-left:auto;display:flex;gap:14px}
 .topnav nav a{color:#d8e2d9;font-size:13px;font-weight:700;padding:6px 2px;border-bottom:2px solid transparent;transition:color .25s,border-color .25s}
 .topnav nav a:hover,.topnav nav a.on{color:var(--gold-2);border-bottom-color:var(--gold)}
 .topnav .call{flex-shrink:0;background:var(--gold);color:#1e2a21;font-weight:800;font-size:12.5px;padding:8px 12px;border-radius:999px;white-space:nowrap;transition:transform .15s}
 .topnav .call:active{transform:scale(.96)}
-@media(max-width:560px){.topnav nav a:nth-child(3){display:none}.brand{font-size:16px}}
+@media(max-width:560px){.topnav nav a:nth-child(3){display:none}.brand{font-size:15px}.topnav .call{display:none}.topnav nav{gap:10px}}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;min-height:82dvh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--dark)}
