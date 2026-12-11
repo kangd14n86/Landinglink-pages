@@ -6,6 +6,9 @@
 <title>Room Service — Lotus Garden Hotel Kediri</title>
 <meta name="description" content="Room Service Lotus Garden Hotel Kediri — Bed Menu, Menu Fox Restaurant, Laundry Package. Pesan lewat telepon Ext. 516 atau WhatsApp Fox Steak House.">
 <link rel="icon" href="../icon-512.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0e2a21">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -533,6 +536,9 @@
 
   updateEstimate();
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("./sw.js").catch(function(){}); }); }
 </script>
 </body>
 </html>
