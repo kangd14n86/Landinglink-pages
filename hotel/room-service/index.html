@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Room Service — Lotus Garden Hotel Kediri</title>
+<meta name="description" content="Room Service Lotus Garden Hotel Kediri — Bed Menu, Menu Fox Restaurant, Laundry Package. Pesan lewat telepon Ext. 516 atau WhatsApp Fox Steak House.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0e2a21; --green-2:#14382c; --green-3:#1d4d3a;
+    --gold:#c9a86a; --gold-2:#e3c98f; --cream:#faf6ef; --paper:#fffdf8;
+    --ink:#1e2420; --muted:#5f6b64; --line:#e6ddcb; --red:#8a2f2f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--cream);line-height:1.55;
+    padding-bottom:76px; /* ruang untuk nav bawah */}
+  img{max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px}
+  h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
+
+  /* ---------- Top bar ---------- */
+  .topbar{background:var(--green);color:#fff;text-align:center;padding:10px 12px;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+  .topbar b{color:var(--gold-2);font-weight:700}
+
+  /* ---------- Hero ---------- */
+  .hero{background:linear-gradient(160deg,var(--green) 0%,var(--green-2) 55%,var(--green-3) 100%);
+    color:#fff;padding:44px 0 38px;text-align:center;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;left:50%;bottom:-70px;transform:translateX(-50%);
+    width:340px;height:140px;border:1px solid rgba(201,168,106,.45);border-radius:50%}
+  .hero .kicker{color:var(--gold-2);letter-spacing:.28em;font-size:11px;text-transform:uppercase}
+  .hero h1{font-size:clamp(30px,8vw,52px);line-height:1.12;margin:10px 0 6px}
+  .hero h1 em{color:var(--gold-2);font-style:normal}
+  .hero p{color:#d8e2d9;max-width:560px;margin:0 auto;font-size:15px}
+  .hero .cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px;position:relative;z-index:1}
+  .btn{display:inline-block;padding:13px 20px;border-radius:999px;font-weight:700;font-size:15px;
+    text-decoration:none;border:1px solid transparent;cursor:pointer;text-align:center}
+  .btn-gold{background:var(--gold);color:#241a05}
+  .btn-gold:hover{background:var(--gold-2)}
+  .btn-outline{border-color:rgba(255,255,255,.65);color:#fff;background:transparent}
+  .btn-outline:hover{background:rgba(255,255,255,.12)}
+  .btn-green{background:var(--green);color:#fff;width:100%}
+  .btn-green:disabled{opacity:.45;cursor:not-allowed}
+  .btn-wa{background:#1f7a4d;color:#fff;width:100%;font-size:16px;padding:15px 20px}
+
+  /* ---------- Cara pesan ---------- */
+  .steps{display:grid;grid-template-columns:1fr;gap:10px;margin:-18px auto 0;position:relative;z-index:2}
+  @media(min-width:640px){.steps{grid-template-columns:1fr 1fr 1fr}}
+  .step{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;
+    box-shadow:0 4px 18px rgba(14,42,33,.08)}
+  .step .num{width:30px;height:30px;border-radius:50%;background:var(--green);color:var(--gold-2);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin-bottom:8px}
+  .step h3{font-size:16px;margin-bottom:4px}
+  .step p{font-size:14px;color:var(--muted)}
+  .step a{font-weight:700;color:var(--green)}
+
+  /* ---------- Sections ---------- */
+  section{padding:34px 0 6px}
+  .sec-head{text-align:center;margin-bottom:18px}
+  .sec-head .eyebrow{color:#8a6d2f;letter-spacing:.24em;font-size:11px;text-transform:uppercase;font-weight:700}
+  .sec-head h2{font-size:clamp(24px,6vw,34px);color:var(--green);margin:6px 0}
+  .sec-head p{color:var(--muted);font-size:14px;max-width:560px;margin:0 auto}
+  .note{background:#f3ead2;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+    font-size:13px;color:#5c4d22;margin:16px 0}
+  .note b{color:var(--green)}
+
+  /* ---------- Menu items ---------- */
+  .subhead{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);
+    border-bottom:2px solid var(--gold);padding-bottom:6px;margin:22px 0 12px;font-weight:700}
+  .menu-list{display:grid;gap:10px}
+  .dish{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+    display:flex;gap:12px;align-items:flex-start}
+  .dish .info{flex:1;min-width:0}
+  .dish h3{font-size:17px;color:var(--green)}
+  .dish p{font-size:13.5px;color:var(--muted);margin-top:2px}
+  .dish .price{font-weight:800;color:var(--green);white-space:nowrap;font-size:15px;text-align:right}
+  .dish .price small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+  .add-btn{margin-top:8px;background:var(--green);color:#fff;border:0;border-radius:999px;
+    padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .add-btn.added{background:var(--gold);color:#241a05}
+
+  /* ---------- Kategori menu lengkap ---------- */
+  .cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(min-width:640px){.cat-grid{grid-template-columns:1fr 1fr 1fr}}
+  .cat{background:var(--green);color:#fff;border-radius:14px;padding:16px;min-height:118px;
+    display:flex;flex-direction:column;justify-content:space-between}
+  .cat.cover{background:linear-gradient(150deg,var(--green),var(--green-3))}
+  .cat h3{font-size:15px;line-height:1.3}
+  .cat .sub{font-size:12.5px;color:#cfe0d2;margin-top:4px}
+  .cat .meta{margin-top:10px;font-size:13px;color:var(--gold-2);font-weight:700}
+  .cat .meta small{display:block;color:#cfe0d2;font-weight:600;font-size:12px}
+  .cat-note{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+
+  /* ---------- Laundry & promo ---------- */
+  .duo{display:grid;gap:14px}
+  @media(min-width:640px){.duo{grid-template-columns:1.2fr 1fr}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card.dark{background:var(--green);color:#fff;border-color:var(--green)}
+  .card.dark h3{color:#fff}
+  .card.dark p,.card.dark li{color:#d8e2d9}
+  .card h3{font-size:20px;color:var(--green);margin-bottom:6px}
+  .card p{font-size:14px;color:var(--muted)}
+  .big-price{font-size:30px;font-weight:800;color:var(--green);margin:8px 0 2px}
+  .big-price small{font-size:14px;font-weight:600;color:var(--muted)}
+  .check-list{list-style:none;margin-top:12px}
+  .check-list li{padding:7px 0 7px 28px;position:relative;font-size:15px;border-top:1px solid var(--line)}
+  .check-list li::before{content:"✓";position:absolute;left:2px;top:7px;color:var(--green);font-weight:800}
+  .card.dark .check-list li{border-top-color:rgba(255,255,255,.18)}
+  .card.dark .check-list li::before{color:var(--gold-2)}
+  .promo-badge{display:inline-block;background:var(--gold);color:#241a05;font-size:11px;font-weight:800;
+    letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:5px 10px;margin-bottom:10px}
+
+  /* ---------- Form pesan ---------- */
+  .order-box{background:var(--paper);border:2px solid var(--gold);border-radius:18px;padding:20px}
+  .order-box h3{font-size:20px;color:var(--green);margin-bottom:4px}
+  .order-box>p{font-size:14px;color:var(--muted);margin-bottom:16px}
+  label{display:block;font-weight:700;font-size:13px;margin:14px 0 6px;color:var(--green)}
+  input[type="text"],input[type="tel"],textarea,select{width:100%;padding:12px 14px;font-size:16px;
+    border:1px solid #cfc8b4;border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  textarea{min-height:84px;resize:vertical}
+  .pick-list{display:grid;gap:8px}
+  .pick{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;background:#fff;font-size:14px;cursor:pointer}
+  .pick input{width:18px;height:18px;accent-color:var(--green);flex-shrink:0}
+  .pick .nm{flex:1;min-width:0}
+  .pick .pr{font-weight:700;color:var(--green);white-space:nowrap}
+  .qty{display:flex;align-items:center;gap:8px}
+  .qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--cream);
+    font-size:16px;font-weight:700;cursor:pointer;line-height:1}
+  .qty span{min-width:18px;text-align:center;font-weight:700}
+  .qty-wrap{display:flex;gap:8px;align-items:center}
+  .estimate{background:var(--cream);border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;
+    margin-top:16px;font-size:14px}
+  .estimate .row{display:flex;justify-content:space-between;padding:2px 0}
+  .estimate .total{font-weight:800;font-size:16px;color:var(--green);border-top:1px solid var(--line);
+    margin-top:6px;padding-top:8px}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+
+  /* ---------- Kontak / info hotel ---------- */
+  .info-grid{display:grid;gap:10px}
+  @media(min-width:640px){.info-grid{grid-template-columns:1fr 1fr}}
+  .info-item{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .info-item h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#8a6d2f;margin-bottom:6px}
+  .info-item p,.info-item a{font-size:15px}
+  .info-item a{font-weight:700;color:var(--green);text-decoration:none;word-break:break-word}
+  .room-types{font-size:14px;color:var(--muted);margin-top:10px}
+  .video-link{display:inline-block;margin-top:8px;font-weight:700;color:var(--green)}
+
+  footer{background:var(--green);color:#cfe0d2;text-align:center;padding:26px 16px 20px;font-size:13px}
+  footer b{color:var(--gold-2)}
+  footer a{color:#fff;font-weight:700}
+
+  /* ---------- Nav bawah ---------- */
+  .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(14,42,33,.97);
+    backdrop-filter:blur(6px);border-top:1px solid rgba(201,168,106,.5)}
+  .bottomnav .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0}
+  .bottomnav a{color:#d8e2d9;text-decoration:none;text-align:center;font-size:12px;font-weight:700;
+    padding:12px 4px 13px}
+  .bottomnav a span{display:block;font-size:17px;line-height:1.1}
+  .bottomnav a:active,.bottomnav a:hover{color:var(--gold-2)}
+</style>
+</head>
+<body>
+
+<div class="topbar">Lotus Garden Hotel &nbsp;·&nbsp; <b>Kediri</b> &nbsp;·&nbsp; By Waringin Hospitality</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Fox Steak House &nbsp;·&nbsp; Room Service</div>
+    <h1>Room Service<br><em>— At Your Doorstep</em></h1>
+    <p>Makanan, camilan, dan minuman favorit — diantar langsung ke kamar Anda. Pesan lewat telepon atau WhatsApp, kami antar dengan hangat.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#pesan">Pesan Sekarang</a>
+      <a class="btn btn-outline" href="https://wa.me/6282232278497?text=Halo%20Fox%20Steak%20House%2C%20saya%20mau%20pesan%20Room%20Service." target="_blank" rel="noopener">WhatsApp Fox Steak House</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Cara pesan -->
+  <div class="steps" aria-label="Cara pesan">
+    <div class="step">
+      <div class="num">1</div>
+      <h3>Telepon Ext. 516</h3>
+      <p>Dari telepon kamar, tekan <b>Ext. 516</b> untuk pesan langsung ke Room Service.</p>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <h3>WhatsApp Fox Steak House</h3>
+      <p><a href="https://wa.me/6282232278497" target="_blank" rel="noopener">0822-3227-8497</a> — kirim pesanan + nomor kamar Anda.</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <h3>Diantar ke Kamar</h3>
+      <p>Pesanan disiapkan di Fox Restaurant dan diantar ke pintu kamar Anda.</p>
+    </div>
+  </div>
+
+  <!-- ============ BED MENU ============ -->
+  <section id="bed-menu">
+    <div class="sec-head">
+      <div class="eyebrow">Bed Menu</div>
+      <h2>Menu Favorit di Kamar</h2>
+      <p>Menu pilihan yang bisa dipesan dari kamar — tersedia di Fox Restaurant dan Room Service.</p>
+    </div>
+
+    <h3 class="subhead">Food</h3>
+    <div class="menu-list">
+      <article class="dish"><div class="info"><h3>Soup Buntut</h3><p>Sop iga, kentang dan sayuran.</p><button class="add-btn" data-name="Soup Buntut" data-price="55000">+ Tambah ke Pesanan</button></div><div class="price">Rp 55.000<small>+ pajak 10%</small></div></article>
+      <article class="dish"><div class="info"><h3>Udang Gandum</h3><p>Udang goreng dengan gandum.</p><button class="add-btn" data-name="Udang Gandum" data-price="44000">+ Tambah ke Pesanan</button></div><div class="price">Rp 44.000<small>+ pajak 10%</small></div></article>
+      <article class="dish"><div class="info"><h3>John Dory Fish Steak</h3><p>Ikan dori renyah, sayuran, kentang, saus pilihan.</p><button class="add-btn" data-name="John Dory Fish Steak" data-price="48000">+ Tambah ke Pesanan</button></div><div class="price">Rp 48.000<small>+ pajak 10%</small></div></article>
+      <article class="dish"><div class="info"><h3>Chicken Crispy</h3><p>Ayam krispi, sayuran, kentang, saus pilihan.</p><button class="add-btn" data-name="Chicken Crispy" data-price="55000">+ Tambah ke Pesanan</button></div><div class="price">Rp 55.000<small>+ pajak 10%</small></div></article>
+      <article class="dish"><div class="info"><h3>Sapi Lada Hitam</h3><p>Tenderloin sapi goreng, saus lada hitam.</p><button class="add-btn" data-name="Sapi Lada Hitam" data-price="66000">+ Tambah ke Pesanan</button></div><div class="price">Rp 66.000<small>+ pajak 10%</small></div></article>
+    </div>
+
+    <h3 class="subhead">Snack</h3>
+    <div class="menu-list">
+      <article class="dish"><div class="info"><h3>Resoles</h3><p>Risol isi mayonaise, telur rebus dan saus.</p><button class="add-btn" data-name="Resoles" data-price="22000">+ Tambah ke Pesanan</button></div><div class="price">Rp 22.000<small>+ pajak 10%</small></div></article>
+      <article class="dish"><div class="info"><h3>Lumpia Lotus</h3><p>Lumpia isi rebung dan ayam.</p><button class="add-btn" data-name="Lumpia Lotus" data-price="22000">+ Tambah ke Pesanan</button></div><div class="price">Rp 22.000<small>+ pajak 10%</small></div></article>
+      <article class="dish"><div class="info"><h3>Roll Cake</h3><p>Vanilla roll cake isi selai strawberry, hiasan cokelat.</p><button class="add-btn" data-name="Roll Cake" data-price="22000">+ Tambah ke Pesanan</button></div><div class="price">Rp 22.000<small>+ pajak 10%</small></div></article>
+      <article class="dish"><div class="info"><h3>Proll Tape</h3><p>Fermentasi singkong padat dan lembut, keju dan kismis.</p><button class="add-btn" data-name="Proll Tape" data-price="22000">+ Tambah ke Pesanan</button></div><div class="price">Rp 22.000<small>+ pajak 10%</small></div></article>
+      <article class="dish"><div class="info"><h3>Banana Split</h3><p>Pisang bakar manis, 2 scoop es krim.</p><button class="add-btn" data-name="Banana Split" data-price="32000">+ Tambah ke Pesanan</button></div><div class="price">Rp 32.000<small>+ pajak 10%</small></div></article>
+    </div>
+
+    <h3 class="subhead">Beverages</h3>
+    <div class="menu-list">
+      <article class="dish"><div class="info"><h3>Lychee Tea</h3><button class="add-btn" data-name="Lychee Tea" data-price="24000">+ Tambah ke Pesanan</button></div><div class="price">Rp 24.000<small>+ pajak 10%</small></div></article>
+      <article class="dish"><div class="info"><h3>Lime Squash</h3><button class="add-btn" data-name="Lime Squash" data-price="26000">+ Tambah ke Pesanan</button></div><div class="price">Rp 26.000<small>+ pajak 10%</small></div></article>
+      <article class="dish"><div class="info"><h3>Choco Oreo</h3><button class="add-btn" data-name="Choco Oreo" data-price="26000">+ Tambah ke Pesanan</button></div><div class="price">Rp 26.000<small>+ pajak 10%</small></div></article>
+      <article class="dish"><div class="info"><h3>Orange Float</h3><button class="add-btn" data-name="Orange Float" data-price="26000">+ Tambah ke Pesanan</button></div><div class="price">Rp 26.000<small>+ pajak 10%</small></div></article>
+      <article class="dish"><div class="info"><h3>Strawberry Float</h3><button class="add-btn" data-name="Strawberry Float" data-price="26000">+ Tambah ke Pesanan</button></div><div class="price">Rp 26.000<small>+ pajak 10%</small></div></article>
+    </div>
+
+    <div class="note"><b>Catatan:</b> Semua harga dalam Rupiah dan dikenakan pajak pemerintah 10%. Menu di atas tersedia di <b>Fox Restaurant</b> dan <b>Room Service</b>.</div>
+  </section>
+
+  <!-- ============ MENU LENGKAP ============ -->
+  <section id="menu-lengkap">
+    <div class="sec-head">
+      <div class="eyebrow">Fox Restaurant</div>
+      <h2>Menu Lengkap</h2>
+      <p>Seluruh menu Fox Restaurant — dari camilan, salad, hidangan khas Nusantara, steak, pasta, sampai minuman segar. Daftar item per kategori menyusul dari dapur Fox.</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat cover"><div><h3>Menu Book</h3><div class="sub">Buku menu Fox Restaurant</div></div><div class="meta">Lihat sampul menu<small>Fox Restaurant</small></div></div>
+      <div class="cat cover"><div><h3>#OURCHOICE</h3><div class="sub">Pilihan rekomendasi dari kami</div></div><div class="meta">Rekomendasi chef<small>Fox Restaurant</small></div></div>
+      <div class="cat"><div><h3>Snack n Bites</h3></div><div class="meta">9 item<small>Rp 22.000 – Rp 30.000</small></div></div>
+      <div class="cat"><div><h3>Salad n Soup</h3></div><div class="meta">14 item<small>Rp 29.700 – Rp 72.000</small></div></div>
+      <div class="cat"><div><h3>Cita Rasa Khatulistiwa</h3><div class="sub">Fried Rice / Chicken / Fish</div></div><div class="meta">10 item<small>Rp 10.000 – Rp 86.000</small></div></div>
+      <div class="cat"><div><h3>Cita Rasa Khatulistiwa</h3><div class="sub">Noodles &amp; Vegetables</div></div><div class="meta">8 item<small>Rp 20.000 – Rp 48.000</small></div></div>
+      <div class="cat"><div><h3>From The Kitchen</h3><div class="sub">Steak</div></div><div class="meta">9 item<small>Rp 48.000 – Rp 154.000</small></div></div>
+      <div class="cat"><div><h3>Pasta, Burger &amp; Sandwich</h3></div><div class="meta">5 item<small>Rp 37.000 – Rp 49.000</small></div></div>
+      <div class="cat"><div><h3>Desserts</h3></div><div class="meta">6 item<small>Rp 25.000 – Rp 28.000</small></div></div>
+      <div class="cat"><div><h3>Beverages — Tea / Caffeine</h3></div><div class="meta">11 item<small>Rp 16.000 – Rp 28.000</small></div></div>
+      <div class="cat"><div><h3>Beverages — Fox Refreshment</h3><div class="sub">Milkshakes &amp; Smoothies</div></div><div class="meta">15 item<small>Rp 17.000 – Rp 28.000</small></div></div>
+      <div class="cat"><div><h3>Beverages — Fresh Juice / Squash</h3></div><div class="meta">6 item<small>Rp 15.000 – Rp 26.000</small></div></div>
+    </div>
+    <p class="cat-note">All prices are in Rupiah and subject to 10% Government Tax. Untuk memesan item dari menu lengkap, tulis nama itemnya di form pesanan di bawah atau hubungi Ext. 516.</p>
+  </section>
+
+  <!-- ============ LAUNDRY + PROMO ============ -->
+  <section id="laundry">
+    <div class="sec-head">
+      <div class="eyebrow">Layanan Kamar</div>
+      <h2>Laundry &amp; Promo</h2>
+    </div>
+    <div class="duo">
+      <div class="card">
+        <h3>Laundry Package</h3>
+        <div class="big-price">Rp 50.000 <small>Nett / paket</small></div>
+        <p>Paket laundry praktis selama menginap. Hubungi Front Office di <a href="https://wa.me/6285702607999" target="_blank" rel="noopener">0857-0260-7999</a> untuk penjemputan.</p>
+        <ul class="check-list">
+          <li>Kemeja — 1 pcs</li>
+          <li>Celana / Rok — 1 pcs</li>
+          <li>Kaos Dalam — 1 pcs</li>
+          <li>Celana Dalam — 1 pcs</li>
+        </ul>
+      </div>
+      <div class="card dark">
+        <span class="promo-badge">Promo Terbaru</span>
+        <h3>Ada Promo Baru?</h3>
+        <p>Promo terbaru hotel diumumkan berkala. Untuk promo yang sedang berlaku hari ini, silakan hubungi Front Office — kami informasikan penawaran terbaik untuk Anda.</p>
+        <p style="margin-top:14px"><a class="btn btn-gold" href="https://wa.me/6285702607999?text=Halo%2C%20saya%20mau%20tanya%20promo%20terbaru%20Lotus%20Garden%20Hotel." target="_blank" rel="noopener">Tanya Promo — Front Office</a></p>
+        <p style="margin-top:10px;font-size:13px">Front Office WhatsApp: 0857-0260-7999</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FORM PESAN ============ -->
+  <section id="pesan">
+    <div class="sec-head">
+      <div class="eyebrow">Order Now</div>
+      <h2>Pesan Cepat via WhatsApp</h2>
+      <p>Isi nomor kamar, pilih menu, lalu kirim — pesanan Anda langsung masuk ke WhatsApp Fox Steak House.</p>
+    </div>
+    <div class="order-box">
+      <h3>Form Pesanan Room Service</h3>
+      <p>Pesan Anda dikirim ke Fox Steak House — <b>0822-3227-8497</b>. Atau telepon <b>Ext. 516</b> dari kamar.</p>
+
+      <label for="room">Nomor Kamar *</label>
+      <input type="text" id="room" inputmode="numeric" placeholder="Contoh: 205" autocomplete="off">
+
+      <label for="guestName">Nama Tamu (opsional)</label>
+      <input type="text" id="guestName" placeholder="Nama Anda" autocomplete="off">
+
+      <label>Pilih Menu Bed Menu</label>
+      <div class="pick-list" id="pickList"><!-- diisi JS dari data Bed Menu --></div>
+
+      <label for="notes">Pesanan Lain / Catatan</label>
+      <textarea id="notes" placeholder="Contoh: 1 Nasi Goreng dari menu lengkap, tanpa cabai. Antar jam 19.00."></textarea>
+
+      <div class="estimate" id="estimate" aria-live="polite">
+        <div class="row"><span>Subtotal</span><span id="estSub">Rp 0</span></div>
+        <div class="row"><span>Pajak pemerintah 10%</span><span id="estTax">Rp 0</span></div>
+        <div class="row total"><span>Estimasi Total</span><span id="estTotal">Rp 0</span></div>
+        <div class="row"><span style="color:var(--muted);font-size:12px">Harga di atas adalah estimasi; konfirmasi akhir dari Fox Steak House.</span></div>
+      </div>
+
+      <div style="margin-top:16px">
+        <button class="btn btn-wa" id="sendWa" type="button">Kirim Pesanan via WhatsApp</button>
+      </div>
+      <p class="hint">Tombol di atas membuka WhatsApp ke 0822-3227-8497 dengan teks pesanan + nomor kamar Anda. Belum ada pesanan yang terkirim sebelum Anda menekan Kirim di WhatsApp.</p>
+    </div>
+  </section>
+
+  <!-- ============ KONTAK / INFO HOTEL ============ -->
+  <section id="kontak">
+    <div class="sec-head">
+      <div class="eyebrow">Lotus Garden Hotel</div>
+      <h2>Kontak &amp; Informasi Hotel</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-item">
+        <h3>Alamat</h3>
+        <p>Jl. Jaksa Agung Suprapto No.26, Mojoroto, Kec. Mojoroto, Kota Kediri, Jawa Timur 64112</p>
+      </div>
+      <div class="info-item">
+        <h3>Telepon &amp; WhatsApp</h3>
+        <p>Telp: <a href="tel:+62354779999">(0354) 779999</a><br>
+        Room Service: Ext. 516<br>
+        Front Office (WA): <a href="https://wa.me/6285702607999" target="_blank" rel="noopener">0857-0260-7999</a><br>
+        Fox Steak House (WA): <a href="https://wa.me/6282232278497" target="_blank" rel="noopener">0822-3227-8497</a></p>
+      </div>
+      <div class="info-item">
+        <h3>Reservasi Kamar</h3>
+        <p>Tipe kamar: Business, Superior, Deluxe, Family, Executive Room.</p>
+        <p style="margin-top:10px"><a class="btn btn-gold" href="https://booking.waringinhospitality.com/offers?hotel=LGHK&amp;checkin" target="_blank" rel="noopener">Book Now</a></p>
+      </div>
+      <div class="info-item">
+        <h3>Safety Briefing Hotel</h3>
+        <p>Tonton video keselamatan selama menginap di Lotus Garden Hotel.</p>
+        <a class="video-link" href="https://www.youtube.com/watch?v=3YlJhd042jo" target="_blank" rel="noopener">▶ Safety Briefing Lotus Garden Hotel — YouTube</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <b>Lotus Garden Hotel Kediri</b><br>
+  Jl. Jaksa Agung Suprapto No.26, Mojoroto, Kediri — Telp (0354) 779999<br>
+  © 2026 Lotus Garden Hotel Kediri. All rights reserved.
+</footer>
+
+<nav class="bottomnav" aria-label="Navigasi utama">
+  <div class="wrap">
+    <a href="#bed-menu"><span>🍽</span>Bed Menu</a>
+    <a href="#menu-lengkap"><span>📖</span>Menu Lengkap</a>
+    <a href="#laundry"><span>👕</span>Laundry</a>
+    <a href="#kontak"><span>☎</span>Kontak</a>
+  </div>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  // Data Bed Menu — HARUS sama dengan salinan lama (COPY-LAMA-20261211.md)
+  var ITEMS = [
+    {name:"Soup Buntut", price:55000, cat:"Food"},
+    {name:"Udang Gandum", price:44000, cat:"Food"},
+    {name:"John Dory Fish Steak", price:48000, cat:"Food"},
+    {name:"Chicken Crispy", price:55000, cat:"Food"},
+    {name:"Sapi Lada Hitam", price:66000, cat:"Food"},
+    {name:"Resoles", price:22000, cat:"Snack"},
+    {name:"Lumpia Lotus", price:22000, cat:"Snack"},
+    {name:"Roll Cake", price:22000, cat:"Snack"},
+    {name:"Proll Tape", price:22000, cat:"Snack"},
+    {name:"Banana Split", price:32000, cat:"Snack"},
+    {name:"Lychee Tea", price:24000, cat:"Beverages"},
+    {name:"Lime Squash", price:26000, cat:"Beverages"},
+    {name:"Choco Oreo", price:26000, cat:"Beverages"},
+    {name:"Orange Float", price:26000, cat:"Beverages"},
+    {name:"Strawberry Float", price:26000, cat:"Beverages"}
+  ];
+  var qty = {}; // name -> jumlah
+  var fmt = function(n){ return "Rp " + n.toLocaleString("id-ID"); };
+
+  // Bangun daftar pilih di form
+  var pickList = document.getElementById("pickList");
+  var currentCat = "";
+  ITEMS.forEach(function(it){
+    if(it.cat !== currentCat){
+      currentCat = it.cat;
+      var h = document.createElement("div");
+      h.style.cssText = "font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a6d2f;font-weight:800;margin-top:6px";
+      h.textContent = currentCat;
+      pickList.appendChild(h);
+    }
+    var row = document.createElement("div");
+    row.className = "pick";
+    row.innerHTML =
+      '<input type="checkbox" data-name="'+it.name+'" data-price="'+it.price+'" aria-label="'+it.name+'">' +
+      '<span class="nm">'+it.name+'</span>' +
+      '<span class="pr">'+fmt(it.price)+'</span>' +
+      '<span class="qty-wrap" style="display:none">' +
+        '<span class="qty"><button type="button" data-act="minus" aria-label="Kurangi">−</button>' +
+        '<span class="qval">1</span>' +
+        '<button type="button" data-act="plus" aria-label="Tambah">+</button></span>' +
+      '</span>';
+    pickList.appendChild(row);
+  });
+
+  function updateEstimate(){
+    var sub = 0;
+    Object.keys(qty).forEach(function(name){
+      var it = ITEMS.filter(function(x){return x.name===name;})[0];
+      if(it) sub += it.price * qty[name];
+    });
+    var tax = Math.round(sub * 0.10);
+    document.getElementById("estSub").textContent = fmt(sub);
+    document.getElementById("estTax").textContent = fmt(tax);
+    document.getElementById("estTotal").textContent = fmt(sub + tax);
+  }
+
+  function syncPick(name){
+    var boxes = pickList.querySelectorAll('input[type="checkbox"][data-name="'+name+'"]');
+    boxes.forEach(function(box){
+      var row = box.closest(".pick");
+      var wrap = row.querySelector(".qty-wrap");
+      if(qty[name]){
+        box.checked = true;
+        wrap.style.display = "flex";
+        row.querySelector(".qval").textContent = qty[name];
+      } else {
+        box.checked = false;
+        wrap.style.display = "none";
+        row.querySelector(".qval").textContent = "1";
+      }
+    });
+    var btn = document.querySelector('.add-btn[data-name="'+name+'"]');
+    if(btn){
+      if(qty[name]){ btn.classList.add("added"); btn.textContent = "✓ Ditambahkan ("+qty[name]+")"; }
+      else { btn.classList.remove("added"); btn.textContent = "+ Tambah ke Pesanan"; }
+    }
+    updateEstimate();
+  }
+
+  // Tombol "+ Tambah" di kartu menu
+  document.querySelectorAll(".add-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var name = btn.getAttribute("data-name");
+      qty[name] = (qty[name] || 0) + 1;
+      syncPick(name);
+      var form = document.getElementById("pesan");
+      if(form && !qty[name]) form.scrollIntoView({behavior:"smooth"});
+    });
+  });
+
+  // Checkbox + qty di form
+  pickList.addEventListener("change", function(e){
+    var box = e.target.closest('input[type="checkbox"]');
+    if(!box) return;
+    var name = box.getAttribute("data-name");
+    if(box.checked){ qty[name] = qty[name] || 1; } else { delete qty[name]; }
+    syncPick(name);
+  });
+  pickList.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-act]");
+    if(!b) return;
+    var row = b.closest(".pick");
+    var name = row.querySelector('input[type="checkbox"]').getAttribute("data-name");
+    if(b.getAttribute("data-act")==="plus"){ qty[name] = (qty[name]||1) + 1; }
+    else { qty[name] = (qty[name]||1) - 1; if(qty[name]<=0) delete qty[name]; }
+    syncPick(name);
+  });
+
+  // Kirim via WhatsApp ke Fox Steak House 6282232278497
+  document.getElementById("sendWa").addEventListener("click", function(){
+    var room = document.getElementById("room").value.trim();
+    var guest = document.getElementById("guestName").value.trim();
+    var notes = document.getElementById("notes").value.trim();
+    if(!room){
+      alert("Mohon isi Nomor Kamar dulu.");
+      document.getElementById("room").focus();
+      return;
+    }
+    var lines = ["Halo Fox Steak House, saya mau pesan Room Service.", "", "Nomor Kamar: " + room];
+    if(guest) lines.push("Nama: " + guest);
+    var names = Object.keys(qty);
+    if(names.length){
+      lines.push("", "Pesanan:");
+      var sub = 0;
+      names.forEach(function(name){
+        var it = ITEMS.filter(function(x){return x.name===name;})[0];
+        lines.push("- " + name + " x" + qty[name] + " — " + fmt(it.price * qty[name]));
+        sub += it.price * qty[name];
+      });
+      var tax = Math.round(sub * 0.10);
+      lines.push("", "Subtotal: " + fmt(sub));
+      lines.push("Pajak 10%: " + fmt(tax));
+      lines.push("Estimasi Total: " + fmt(sub + tax));
+    }
+    if(notes){ lines.push("", "Catatan / pesanan lain:"); lines.push(notes); }
+    if(!names.length && !notes){
+      alert("Pilih minimal satu menu, atau tulis pesanan Anda di kolom catatan.");
+      return;
+    }
+    lines.push("", "Terima kasih.");
+    var url = "https://wa.me/6282232278497?text=" + encodeURIComponent(lines.join("\n"));
+    window.open(url, "_blank");
+  });
+
+  updateEstimate();
+})();
+</script>
+</body>
+</html>
