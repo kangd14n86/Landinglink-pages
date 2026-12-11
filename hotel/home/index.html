@@ -37,14 +37,14 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:var(--green)}
 @media(max-width:560px){.topnav nav a:nth-child(3){display:none}.brand{font-size:15px}.topnav .call{display:none}.topnav nav{gap:10px}}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;min-height:82dvh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--dark)}
+.hero{position:relative;min-height:64dvh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--dark)}
 .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;animation:kenburns 24s ease-in-out infinite alternate;will-change:transform}
 @keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.15) translateY(-2%)}}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,13,.30),rgba(4,18,13,.68) 55%,rgba(4,18,13,.96) 98%)}
-.hero-in{position:relative;padding:26px 18px 30px;max-width:760px;margin:0 auto;width:100%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,13,.48),rgba(4,18,13,.74) 55%,rgba(4,18,13,.97) 98%)}
+.hero-in{position:relative;padding:18px 18px 24px;max-width:760px;margin:0 auto;width:100%}
 .hero .logo-card{display:block;width:fit-content;margin:0 auto 16px;background:#fff;border-radius:20px;padding:10px;box-shadow:0 10px 28px rgba(0,0,0,.5);border:1px solid rgba(201,168,106,.65)}
 .hero .logo-card img{display:block;width:110px;height:auto}
-.hero h1{color:#fff;font-size:clamp(32px,8.5vw,52px);line-height:1.1;margin:0 0 10px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.hero h1{color:#fff;font-weight:800;font-size:clamp(30px,8vw,52px);line-height:1.08;margin:0 0 10px;text-shadow:0 2px 12px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.8)}
 .hero h1 em{color:var(--gold-2);font-style:normal}
 .hero p{color:#eef7f0;font-size:16.5px;max-width:520px;text-shadow:0 1px 4px rgba(0,0,0,.8)}
 .cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
@@ -63,7 +63,7 @@ body.loaded .hin{opacity:1;transform:none}
 /* ---------- Stats ---------- */
 .stats{background:var(--green);color:#eef7f0}
 .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:22px;padding-bottom:22px;text-align:center}
-.stat b{display:block;font-family:"Playfair Display",serif;font-size:clamp(24px,6vw,34px);color:var(--gold-2);line-height:1.1}
+.stat b{display:block;font-family:"Playfair Display",serif;font-size:clamp(30px,8vw,44px);color:var(--gold-2);line-height:1.1}
 .stat>span{font-size:12px;color:#b9d6c6;font-weight:700;letter-spacing:.4px}
 @media(max-width:520px){.stats .wrap{grid-template-columns:repeat(2,1fr);gap:16px 8px}}
 
@@ -177,10 +177,10 @@ footer a{color:#9fd8bb}
 
 <div class="stats reveal">
   <div class="wrap">
-    <div class="stat"><b><span class="count" data-count="50" data-decimals="0">0</span></b><span>Kamar</span></div>
-    <div class="stat"><b><span class="count" data-count="4.3" data-decimals="1">0</span>★</b><span>Rating Tamu</span></div>
-    <div class="stat"><b><span class="count" data-count="24" data-decimals="0">0</span></b><span>Tahun Melayani</span></div>
-    <div class="stat"><b><span class="count" data-count="24" data-decimals="0">0</span> Jam</b><span>Resepsionis</span></div>
+    <div class="stat"><b><span class="count">50</span></b><span>Kamar</span></div>
+    <div class="stat"><b><span class="count">4,3</span>★</b><span>Rating Tamu</span></div>
+    <div class="stat"><b><span class="count">24</span></b><span>Tahun Melayani</span></div>
+    <div class="stat"><b><span class="count">24</span> Jam</b><span>Resepsionis</span></div>
   </div>
 </div>
 
@@ -244,7 +244,7 @@ footer a{color:#9fd8bb}
       <figure><img loading="lazy" src="https://lh3.googleusercontent.com/d/1ZrDYoHI2lbOYXQEwo-O1-J3V-UWWSf1w=w1000" alt="Tampak depan Lotus Garden Hotel Kediri"><figcaption>Tampak Depan Hotel</figcaption></figure>
       <figure><img loading="lazy" src="https://lh3.googleusercontent.com/d/1b0kuik6MMFMIChIgfCsmYNWQPD7C9qAN=w1000" alt="Lobi Lotus Garden Hotel Kediri"><figcaption>Lobi</figcaption></figure>
       <figure><img loading="lazy" src="https://lh3.googleusercontent.com/d/1NwMSu13xD4wLt08EUiMjmtZ82LRaOtdO=w1000" alt="Ballroom Lotus Garden Hotel Kediri"><figcaption>Ballroom</figcaption></figure>
-      <figure><img loading="lazy" src="https://lh3.googleusercontent.com/d/16TpPA-Ek4gX247D2fn0G7-6mA9lZ9RUS=w1000" alt="Kolam ikan dan taman Lotus Garden Hotel Kediri"><figcaption>Kolam Ikan &amp; Taman</figcaption></figure>
+      <figure><img loading="lazy" src="https://lh3.googleusercontent.com/d/16TpPA-Ek4gX247D2fn0G7-6mA9lZ9RUS=w1000" alt="Ruang meeting Lotus Garden Hotel Kediri"><figcaption>Ruang Meeting</figcaption></figure>
       <figure><img loading="lazy" src="https://lh3.googleusercontent.com/d/1ch-JPKiWuBNhws-yhLKd7u1UcWhIdfIk=w1000" alt="Business Room Lotus Garden Hotel Kediri"><figcaption>Business Room</figcaption></figure>
       <figure><img loading="lazy" src="https://lh3.googleusercontent.com/d/1ys3RnQ7luNk0_60_-d_x-iR6HVMMdWcU=w1000" alt="Superior Room Lotus Garden Hotel Kediri"><figcaption>Superior Room</figcaption></figure>
       <figure><img loading="lazy" src="https://lh3.googleusercontent.com/d/1o8kfCccHl35VvqsZh4IwQtECfRr5SJH7=w1000" alt="Deluxe Room Lotus Garden Hotel Kediri"><figcaption>Deluxe Room</figcaption></figure>
@@ -291,6 +291,7 @@ footer a{color:#9fd8bb}
       </ul>
     </div>
     <div class="map"><iframe title="Peta Lotus Garden Hotel Kediri" loading="lazy" src="https://www.google.com/maps?q=Lotus+Garden+Hotel+Kediri&amp;output=embed"></iframe></div>
+    <p style="margin-top:10px"><a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Lotus+Garden+Hotel+Kediri" target="_blank" rel="noopener" style="padding:12px 18px;font-size:14px">📍 Buka di Google Maps</a></p>
   </section>
 
 </main>
@@ -299,7 +300,6 @@ footer a{color:#9fd8bb}
   <b>Lotus Garden Hotel</b>
   <p style="margin-top:8px">Jl. Jaksa Agung Suprapto No.26, Mojoroto, Kediri 64112<br>
   ☎️ <a href="tel:+62354779999">0354-779999</a> · 💬 <a href="https://wa.me/6285702607999" target="_blank" rel="noopener">0857-0260-7999</a></p>
-  <p style="margin-top:8px">© 2026 Lotus Garden Hotel Kediri. All rights reserved.</p>
 </footer>
 
 <a class="wafloat" href="https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener" aria-label="WhatsApp Front Office">💬</a>
@@ -339,31 +339,7 @@ footer a{color:#9fd8bb}
     io2.observe(el);
   });
 
-  /* Count-up stats */
-  function countUp(el){
-    var target = parseFloat(el.getAttribute("data-count"));
-    var dec = parseInt(el.getAttribute("data-decimals") || "0", 10);
-    var dur = 1400, start = null;
-    function step(ts){
-      if(!start) start = ts;
-      var p = Math.min((ts - start) / dur, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = (target * eased).toFixed(dec).replace(".", ",");
-      if(p < 1) requestAnimationFrame(step);
-      else el.textContent = target.toFixed(dec).replace(".", ",");
-    }
-    requestAnimationFrame(step);
-  }
-  var io3 = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting){
-        e.target.querySelectorAll(".count").forEach(countUp);
-        io3.unobserve(e.target);
-      }
-    });
-  }, {threshold:.4});
-  var stats = document.querySelector(".stats");
-  if(stats) io3.observe(stats);
+  /* Statistik: angka final langsung tampil (tanpa count-up dari 0) */
 
   /* Image fade-in */
   document.querySelectorAll("img").forEach(function(im){
