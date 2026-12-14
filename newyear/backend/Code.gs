@@ -57,11 +57,11 @@ function doPost(e) {
     if (!checkPin_(req.dept, req.pin)) return json_({ ok: false, error: 'PIN salah' });
     if (req.action === 'login') return json_({ ok: true });
     if (req.action === 'list') return json_({ ok: true, rows: listRows_(req.year) });
-    if (req.action === 'add' || req.action === 'update') {
+    if (req.action === 'add' || req.action === 'update' || req.action === 'delete') {
       var lock = LockService.getScriptLock();
       lock.waitLock(15000);
       try {
-        var row = req.action === 'add' ? addRow_(req.data, req.year) : updateRow_(req.row, req.data, req.year);
+        var row = req.action === 'add' ? addRow_(req.data, req.year) : req.action === 'delete' ? deleteRow_(req.row, req.year) : updateRow_(req.row, req.data, req.year);
         return json_({ ok: true, row: row });
       } finally {
         lock.releaseLock();
@@ -160,4 +160,15 @@ function updateRow_(row, d, year) {
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function deleteRow_(row, year) {
+  row = Number(row);
+  if (!(row >= FIRST_ROW && row <= LAST_ROW)) throw new Error('Baris tidak valid');
+  var sh = sheet_(year);
+  sh.getRange(row, 2).clearContent();
+  sh.getRange(row, 4, 1, 8).clearContent();
+  sh.getRange(row, 13, 1, 2).clearContent();
+  SpreadsheetApp.flush();
+  return row;
 }

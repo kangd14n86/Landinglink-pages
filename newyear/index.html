@@ -67,6 +67,7 @@ border-radius:13px;padding:14px 18px;font-size:15px;font-weight:800;letter-spaci
 .btn-navy{background:var(--navy);color:#fff}
 .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
 .btn-sm{padding:8px 13px;font-size:13px;border-radius:10px}
+.btn-danger{background:#fff;border:1.5px solid #e5b4ae;color:var(--red)}
 .btn-wa{background:#25d366;color:#06351a;text-decoration:none}
 .btn:disabled{opacity:.55;cursor:wait}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
@@ -194,6 +195,8 @@ padding:12px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px
         <button class="btn btn-gold" id="btnSave">💾 Simpan Reservasi</button>
         <div style="height:10px"></div>
         <button class="btn btn-ghost" id="btnCancelEdit" style="width:100%;display:none">Batal Edit</button>
+        <div style="height:10px"></div>
+        <button class="btn btn-danger" id="btnDelete" style="width:100%;display:none">🗑 Hapus Reservasi Ini</button>
       </div>
     </section>
 
@@ -266,6 +269,9 @@ function demoApi(action, p){
     if (i < 0) throw new Error("Data tidak ditemukan");
     rows[i] = Object.assign({row:p.row}, p.data); save(); return {ok:true};
   }
+  if (action === "delete"){
+    rows = rows.filter(r => r.row !== p.row); save(); return {ok:true};
+  }
   throw new Error("Aksi tidak dikenal");
 }
 
@@ -280,6 +286,8 @@ function stats(){
     tentativePax: sum(data.filter(r=>r.status==="TENTATIVE"&&r.venue!=="HAMPERS"), r=>r.pax),
     cancelPax: sum(data.filter(r=>r.status==="CANCEL"&&r.venue!=="HAMPERS"), r=>r.pax),
     sisa: capTotal - sum(confVenue, r=>r.pax),
+    hampersQty: sum(conf.filter(r=>r.venue==="HAMPERS"), r=>r.pax),
+    hampersGross: sum(conf.filter(r=>r.venue==="HAMPERS"), r=>r.pax*r.price),
     gross: sum(conf, r=>r.pax*r.price),
     nett: sum(conf, r=>r.pax*r.price)/1.21,
     venueUsed: v => sum(conf.filter(r=>r.venue===v), r=>r.pax),
@@ -293,7 +301,8 @@ function render(){
   $("kpis").innerHTML = [
     ["TOTAL CONFIRM", s.confirmPax+" Pax","green"],["TENTATIVE", s.tentativePax+" Pax","amber"],
     ["CANCEL", s.cancelPax+" Pax","red"],["SISA KAPASITAS", s.sisa+" Pax",""],
-    ["GROSS", rp(s.gross),""],["NETT", rp(s.nett),""]
+    ["🎁 HAMPERS TERJUAL", s.hampersQty+" hampers","green"],["GROSS HAMPERS", rp(s.hampersGross),""],
+    ["GROSS TOTAL", rp(s.gross),""],["NETT TOTAL", rp(s.nett),""]
   ].map(([l,v,c])=>`<div class="kpi ${c}"><div class="label">${l}</div><div class="value">${v}</div></div>`).join("");
 
   $("venues").innerHTML = Object.entries(VENUES).map(([v,cap])=>{
@@ -327,6 +336,7 @@ function rsvCard(r){
     <div class="actions">
       ${wa ? `<a class="btn btn-sm btn-wa" target="_blank" rel="noopener" href="https://wa.me/${wa}">💬 WhatsApp</a>`:""}
       <button class="btn btn-sm btn-ghost" onclick="editRow(${r.row})">✏️ Edit</button>
+      <button class="btn btn-sm btn-danger" onclick="deleteRow(${r.row})">🗑 Hapus</button>
     </div></div>`;
 }
 function renderList(){
@@ -385,7 +395,7 @@ function resetForm(){
   ["inCustomer","inPhone","inPax","inPrice","inPic","inReceipt","inNote"].forEach(id=>$(id).value="");
   $("inVenue").value="FOX"; $("inStatus").value="CONFIRM"; $("inPayment").value="BELUM BAYAR";
   if (session && ["FO","FB","SALES"].includes(session.dept)) $("inDept").value = session.dept;
-  $("btnCancelEdit").style.display="none"; updateFormHints();
+  $("btnCancelEdit").style.display="none"; $("btnDelete").style.display="none"; updateFormHints();
 }
 window.editRow = function(row){
   const r = data.find(x=>x.row===row); if (!r) return;
@@ -394,9 +404,16 @@ window.editRow = function(row){
   $("inStatus").value=r.status; $("inPax").value=r.pax||""; $("inPrice").value=r.price||"";
   $("inPic").value=r.pic||""; $("inDept").value=r.dept||"FO"; $("inPayment").value=r.payment||"BELUM BAYAR";
   $("inReceipt").value=r.receipt||""; $("inNote").value=r.note||"";
-  $("btnCancelEdit").style.display="block"; updateFormHints(); showView("form");
+  $("btnCancelEdit").style.display="block"; $("btnDelete").style.display="block"; updateFormHints(); showView("form");
 };
 $("btnCancelEdit").onclick = () => { resetForm(); showView("list"); };
+window.deleteRow = async function(row){
+  const r = data.find(x=>x.row===row);
+  if (!confirm("Hapus reservasi " + (r?r.customer:"") + "? Data di spreadsheet ikut terhapus.")) return;
+  try { await api("delete", {row}); toast("🗑 Reservasi terhapus"); resetForm(); await load(); showView("list"); }
+  catch(e){ toast("❌ " + e.message); }
+};
+$("btnDelete").onclick = () => { const row = Number($("inRow").value)||0; if (row) deleteRow(row); };
 
 $("btnSave").onclick = async () => {
   const payload = {
