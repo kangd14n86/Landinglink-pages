@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Lotus Garden Hotel Kediri — Pesan Kamar Langsung</title>
+<meta name="description" content="Pesan kamar Lotus Garden Hotel by WH Kediri langsung dari web resmi hotel. Cek ketersediaan & harga real-time di sistem booking resmi, atau hubungi WhatsApp hotel.">
+<link rel="icon" type="image/svg+xml" href="../hotel/favicon.svg">
+<link rel="apple-touch-icon" href="../hotel/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Booking Lotus Garden Hotel Kediri">
+<meta property="og:description" content="Pesan kamar langsung dari web resmi Lotus Garden Hotel by WH, Kediri. Cek ketersediaan & harga real-time.">
+<meta property="og:image" content="https://lh3.googleusercontent.com/d/1ZrDYoHI2lbOYXQEwo-O1-J3V-UWWSf1w=w1400">
+<meta property="og:url" content="https://kangd14n86.github.io/Landinglink-pages/booking/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Hotel",
+  "name": "Lotus Garden Hotel by WH",
+  "description": "Hotel 50 kamar di Mojoroto, Kediri. Pesan kamar langsung melalui sistem booking resmi hotel.",
+  "image": "https://lh3.googleusercontent.com/d/1ZrDYoHI2lbOYXQEwo-O1-J3V-UWWSf1w=w1400",
+  "telephone": "+62-354-779999",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jl. Jaksa Agung Suprapto No. 26, Mojoroto",
+    "addressLocality": "Kediri",
+    "addressRegion": "Jawa Timur",
+    "postalCode": "64112",
+    "addressCountry": "ID"
+  },
+  "checkinTime": "14:00",
+  "checkoutTime": "12:00",
+  "numberOfRooms": 50,
+  "sameAs": ["https://www.instagram.com/lotusgardenhotelbywh/"]
+}
+</script>
+<style>
+  :root{
+    --navy:#00274D; --navy2:#003a73; --gold:#C9A227; --gold-dark:#8a6d14;
+    --ink:#1a2332; --muted:#5b6575; --bg:#f7f5f0; --card:#ffffff; --line:#e6e1d5;
+    --wa:#128C4A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  h1,h2,h3{font-family:'Playfair Display',Georgia,serif;color:var(--navy)}
+  a{color:var(--navy2)}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+  /* Top bar */
+  .topbar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,39,77,.35)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+  .brand{font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;color:#fff;line-height:1.2}
+  .brand small{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .top-wa{background:var(--wa);color:#fff;text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 14px;border-radius:999px;white-space:nowrap}
+  .top-wa:hover{background:#0e7a3e}
+
+  /* Hero */
+  .hero{position:relative;color:#fff;background:var(--navy)}
+  .hero-img{width:100%;height:340px;object-fit:cover;opacity:.92}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,39,77,.25) 0%,rgba(0,39,77,.55) 55%,rgba(0,39,77,.92) 100%)}
+  .hero-body{position:absolute;left:0;right:0;bottom:0;padding-bottom:64px}
+  .hero h1{color:#fff;font-size:2rem;line-height:1.15;margin-bottom:6px}
+  .hero .addr{color:#e8edf5;font-size:.92rem;margin-bottom:12px}
+  .ratings{display:flex;flex-wrap:wrap;gap:8px}
+  .rating{background:rgba(255,255,255,.96);color:var(--ink);border-radius:10px;padding:6px 12px;font-size:.82rem;font-weight:600}
+  .rating b{color:var(--navy);font-size:.95rem}
+  .rating span{color:var(--muted);font-weight:500}
+  @media(min-width:720px){.hero-img{height:430px}.hero h1{font-size:2.7rem}}
+
+  /* Booking form */
+  .book-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 34px rgba(0,39,77,.16);padding:20px;margin-top:-46px;position:relative;z-index:5}
+  .book-card h2{font-size:1.35rem;margin-bottom:4px}
+  .book-card .sub{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field label{display:block;font-size:.8rem;font-weight:700;color:var(--navy);margin-bottom:5px;letter-spacing:.02em}
+  .field input,.field select{width:100%;padding:12px;border:1.5px solid #c9d2de;border-radius:10px;font:inherit;font-size:1rem;color:var(--ink);background:#fff;color-scheme:light}
+  .field input::placeholder{color:#6b7280}
+  .field input:focus,.field select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+  .nights{grid-column:1/-1;font-size:.88rem;color:var(--muted)}
+  .nights b{color:var(--navy)}
+  .btn-cek{grid-column:1/-1;background:var(--gold);color:#1d1602;border:none;border-radius:12px;padding:15px;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;letter-spacing:.01em}
+  .btn-cek:hover{background:#b8931f}
+  .btn-cek:active{transform:translateY(1px)}
+  .form-note{grid-column:1/-1;font-size:.82rem;color:var(--muted);text-align:center}
+  @media(min-width:820px){.form-grid{grid-template-columns:1.3fr 1.3fr .8fr .8fr}.nights{grid-column:auto;align-self:end;padding-bottom:12px}}
+
+  /* Sections */
+  section{padding:38px 0 6px}
+  .sec-head{margin-bottom:18px}
+  .sec-head h2{font-size:1.6rem;margin-bottom:4px}
+  .sec-head p{color:var(--muted);font-size:.95rem;max-width:640px}
+  .gold-rule{width:56px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:12px}
+
+  /* Room cards */
+  .rooms{display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:640px){.rooms{grid-template-columns:1fr 1fr}}
+  @media(min-width:1024px){.rooms{grid-template-columns:1fr 1fr 1fr}}
+  .room{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 16px rgba(0,39,77,.07)}
+  .room-photo{position:relative}
+  .room-photo img{width:100%;height:200px;object-fit:cover}
+  .tag{position:absolute;top:10px;left:10px;background:var(--navy);color:#fff;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.03em}
+  .tag.gold{background:var(--gold);color:#1d1602}
+  .room-placeholder{height:200px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;text-align:center;padding:16px}
+  .room-placeholder .rp-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700}
+  .room-placeholder .rp-sub{font-size:.8rem;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+  .room-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .room-body h3{font-size:1.18rem}
+  .bed{font-size:.9rem;color:var(--muted);font-weight:600}
+  .fac{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .fac li{list-style:none;font-size:.78rem;background:#f1ede1;color:#4d4430;border-radius:999px;padding:3px 10px;font-weight:600}
+  .room-foot{margin-top:auto;padding-top:10px}
+  .btn-pesan{width:100%;background:var(--navy);color:#fff;border:none;border-radius:10px;padding:12px;font:inherit;font-weight:800;font-size:.98rem;cursor:pointer}
+  .btn-pesan:hover{background:var(--navy2)}
+  .room-note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:8px}
+
+  /* President suite */
+  .president{background:var(--navy);border-radius:18px;overflow:hidden;color:#fff;display:grid;grid-template-columns:1fr;margin-top:18px}
+  .president img{width:100%;height:230px;object-fit:cover}
+  .president-body{padding:22px}
+  .president-body h3{color:#fff;font-size:1.45rem;margin-bottom:6px}
+  .president-body p{color:#dbe4f0;font-size:.94rem;margin-bottom:16px}
+  .btn-wa{display:inline-block;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:11px}
+  .btn-wa:hover{background:#0e7a3e}
+  @media(min-width:820px){.president{grid-template-columns:1.1fr 1fr}.president img{height:100%;min-height:280px}}
+
+  /* Why direct */
+  .why{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:820px){.why{grid-template-columns:1fr 1fr 1fr}}
+  .why-item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .why-item .ic{width:42px;height:42px;border-radius:12px;background:#f4ecd2;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .why-item h3{font-size:1.05rem;margin-bottom:6px}
+  .why-item p{font-size:.92rem;color:var(--muted)}
+
+  /* Info */
+  .info{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:820px){.info{grid-template-columns:1.2fr 1fr}}
+  .info h3{font-size:1.15rem;margin-bottom:10px}
+  .info ul{list-style:none;display:grid;gap:9px;font-size:.95rem}
+  .info li b{color:var(--navy)}
+  .info a{font-weight:700;text-decoration:none}
+  .info a:hover{text-decoration:underline}
+
+  footer{background:var(--navy);color:#cdd9e8;margin-top:44px;padding:28px 0 96px;font-size:.88rem}
+  footer .fname{font-family:'Playfair Display',serif;color:#fff;font-size:1.1rem;font-weight:700;margin-bottom:4px}
+  footer a{color:var(--gold)}
+
+  /* Floating WA */
+  .wa-float{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:.92rem;padding:13px 18px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.28);display:flex;align-items:center;gap:8px}
+  .wa-float:hover{background:#0e7a3e}
+  .wa-float svg{width:20px;height:20px;fill:#fff;flex:none}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">Lotus Garden Hotel<small>by WH &bull; Kediri</small></div>
+    <a class="top-wa" href="https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20ingin%20bertanya%20tentang%20reservasi%20kamar." target="_blank" rel="noopener">WhatsApp Hotel</a>
+  </div>
+</header>
+
+<div class="hero">
+  <img class="hero-img" src="https://lh3.googleusercontent.com/d/1ZrDYoHI2lbOYXQEwo-O1-J3V-UWWSf1w=w1400" alt="Lotus Garden Hotel by WH, Kediri">
+  <div class="hero-shade"></div>
+  <div class="hero-body">
+    <div class="wrap">
+      <h1>Lotus Garden Hotel by WH</h1>
+      <p class="addr">Jl. Jaksa Agung Suprapto No. 26, Mojoroto, Kediri &bull; 50 kamar</p>
+      <div class="ratings">
+        <div class="rating"><b>8,4/10</b> Traveloka <span>&bull; 5.176 ulasan</span></div>
+        <div class="rating"><b>8,7/10</b> Agoda <span>&bull; 1.284 ulasan</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="book-card" id="pesan">
+    <h2>Pesan Kamar</h2>
+    <p class="sub">Pilih tanggal dan jumlah tamu, lalu lanjut ke sistem booking resmi hotel untuk melihat ketersediaan dan harga.</p>
+    <form class="form-grid" id="formBooking" novalidate>
+      <div class="field">
+        <label for="checkin">Tanggal Check-in</label>
+        <input type="date" id="checkin" name="checkin" required>
+      </div>
+      <div class="field">
+        <label for="checkout">Tanggal Check-out</label>
+        <input type="date" id="checkout" name="checkout" required>
+      </div>
+      <div class="field">
+        <label for="adults">Dewasa</label>
+        <select id="adults" name="adults">
+          <option value="1">1 tamu</option>
+          <option value="2" selected>2 tamu</option>
+          <option value="3">3 tamu</option>
+          <option value="4">4 tamu</option>
+          <option value="5">5 tamu</option>
+          <option value="6">6 tamu</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="children">Anak</label>
+        <select id="children" name="children">
+          <option value="0" selected>Tanpa anak</option>
+          <option value="1">1 anak</option>
+          <option value="2">2 anak</option>
+          <option value="3">3 anak</option>
+          <option value="4">4 anak</option>
+        </select>
+      </div>
+      <p class="nights" id="nightsInfo"></p>
+      <button type="submit" class="btn-cek">Cek Ketersediaan &amp; Harga</button>
+      <p class="form-note">Anda akan diarahkan ke sistem booking resmi Lotus Garden Hotel dengan tanggal dan jumlah tamu yang sudah terisi.</p>
+    </form>
+  </div>
+
+  <section id="kamar">
+    <div class="sec-head">
+      <div class="gold-rule"></div>
+      <h2>Pilihan Kamar</h2>
+      <p>Delapan tipe kamar yang dapat dipesan online. Harga dan ketersediaan real-time tampil di sistem booking resmi setelah Anda memilih tanggal.</p>
+    </div>
+
+    <div class="rooms">
+      <article class="room">
+        <div class="room-photo">
+          <img src="https://lh3.googleusercontent.com/d/18GJfV2Es1DmJ62GXT4Q0Df0JU1gZuxQb=w800" alt="Business Twin Room Lotus Garden Hotel" loading="lazy">
+        </div>
+        <div class="room-body">
+          <h3>Business Twin</h3>
+          <p class="bed">2 tempat tidur single</p>
+          <ul class="fac"><li>AC</li><li>TV</li><li>Shower</li><li>Perlengkapan mandi</li></ul>
+          <div class="room-foot"><button type="button" class="btn-pesan">Pesan Business Twin</button></div>
+        </div>
+      </article>
+
+      <article class="room">
+        <div class="room-photo">
+          <img src="https://lh3.googleusercontent.com/d/1ch-JPKiWuBNhws-yhLKd7u1UcWhIdfIk=w800" alt="Business Double Room Lotus Garden Hotel" loading="lazy">
+        </div>
+        <div class="room-body">
+          <h3>Business Double</h3>
+          <p class="bed">1 tempat tidur double</p>
+          <ul class="fac"><li>AC</li><li>TV</li><li>Shower</li><li>Perlengkapan mandi</li></ul>
+          <div class="room-foot"><button type="button" class="btn-pesan">Pesan Business Double</button></div>
+        </div>
+      </article>
+
+      <article class="room">
+        <div class="room-photo">
+          <img src="https://lh3.googleusercontent.com/d/12v0ZkFiOG2hNAoGFc0jnZsxavfWsMKJ5=w800" alt="Superior Twin Room Lotus Garden Hotel" loading="lazy">
+          <span class="tag gold">Baru direnovasi</span>
+        </div>
+        <div class="room-body">
+          <h3>Superior Twin</h3>
+          <p class="bed">2 tempat tidur single</p>
+          <ul class="fac"><li>AC</li><li>TV</li><li>Shower</li><li>Perlengkapan mandi</li><li>Kopi &amp; teh</li></ul>
+          <div class="room-foot"><button type="button" class="btn-pesan">Pesan Superior Twin</button></div>
+        </div>
+      </article>
+
+      <article class="room">
+        <div class="room-photo">
+          <img src="https://lh3.googleusercontent.com/d/1ys3RnQ7luNk0_60_-d_x-iR6HVMMdWcU=w800" alt="Superior Double Room Lotus Garden Hotel" loading="lazy">
+          <span class="tag gold">Baru direnovasi &bull; Populer</span>
+        </div>
+        <div class="room-body">
+          <h3>Superior Double</h3>
+          <p class="bed">1 tempat tidur double</p>
+          <ul class="fac"><li>AC</li><li>TV</li><li>Shower</li><li>Perlengkapan mandi</li><li>Kopi &amp; teh</li></ul>
+          <div class="room-foot"><button type="button" class="btn-pesan">Pesan Superior Double</button></div>
+        </div>
+      </article>
+
+      <article class="room">
+        <div class="room-photo">
+          <img src="https://lh3.googleusercontent.com/d/1o8kfCccHl35VvqsZh4IwQtECfRr5SJH7=w800" alt="Deluxe Twin Room Lotus Garden Hotel" loading="lazy">
+          <span class="tag gold">Baru direnovasi</span>
+        </div>
+        <div class="room-body">
+          <h3>Deluxe Twin</h3>
+          <p class="bed">2 tempat tidur single</p>
+          <ul class="fac"><li>AC</li><li>TV</li><li>Shower</li><li>Perlengkapan mandi</li><li>Meja &amp; kursi</li></ul>
+          <div class="room-foot"><button type="button" class="btn-pesan">Pesan Deluxe Twin</button></div>
+        </div>
+      </article>
+
+      <article class="room">
+        <div class="room-photo">
+          <div class="room-placeholder" role="img" aria-label="Deluxe Double Room Lotus Garden Hotel">
+            <span class="rp-sub">Lotus Garden Hotel</span>
+            <span class="rp-name">Deluxe Double</span>
+          </div>
+        </div>
+        <div class="room-body">
+          <h3>Deluxe Double</h3>
+          <p class="bed">1 tempat tidur double</p>
+          <ul class="fac"><li>AC</li><li>TV</li><li>Shower</li><li>Perlengkapan mandi</li><li>Meja &amp; kursi</li></ul>
+          <div class="room-foot"><button type="button" class="btn-pesan">Pesan Deluxe Double</button></div>
+        </div>
+      </article>
+
+      <article class="room">
+        <div class="room-photo">
+          <img src="https://lh3.googleusercontent.com/d/1gjG_IqcjbCnbFW_-DtcpU-_1bZdQGlbn=w800" alt="Family Suite Double Lotus Garden Hotel" loading="lazy">
+          <span class="tag">Balkon</span>
+        </div>
+        <div class="room-body">
+          <h3>Family Suite Double</h3>
+          <p class="bed">1 tempat tidur double &bull; balkon</p>
+          <ul class="fac"><li>AC</li><li>TV</li><li>Shower</li><li>Perlengkapan mandi</li><li>Balkon</li></ul>
+          <div class="room-foot"><button type="button" class="btn-pesan">Pesan Family Suite</button></div>
+        </div>
+      </article>
+
+      <article class="room">
+        <div class="room-photo">
+          <img src="https://lh3.googleusercontent.com/d/1dBQWI06tHN3XQMsxX3Tc6I6f7EwDnibG=w800" alt="Executive Double Room Lotus Garden Hotel" loading="lazy">
+          <span class="tag">Ruang tamu &amp; balkon</span>
+        </div>
+        <div class="room-body">
+          <h3>Executive Double</h3>
+          <p class="bed">1 tempat tidur double &bull; ruang tamu</p>
+          <ul class="fac"><li>AC</li><li>TV</li><li>Shower</li><li>Perlengkapan mandi</li><li>Ruang tamu</li><li>Balkon</li><li>Brankas</li></ul>
+          <div class="room-foot"><button type="button" class="btn-pesan">Pesan Executive Double</button></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="president">
+      <img src="https://lh3.googleusercontent.com/d/1bb6s4B2VzQsknosIwbxrui4KzEdnV1yM=w1000" alt="President Suite Lotus Garden Hotel" loading="lazy">
+      <div class="president-body">
+        <h3>President Suite</h3>
+        <p>Tipe kamar terluas kami tidak dijual online. Untuk reservasi President Suite, hubungi langsung tim hotel melalui WhatsApp — tanggal dan jumlah tamu dari formulir di atas akan ikut terkirim.</p>
+        <a class="btn-wa" id="btnPresident" href="https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20ingin%20reservasi%20President%20Suite.%20Mohon%20info%20ketersediaan%20dan%20harganya.%20Terima%20kasih." target="_blank" rel="noopener">Reservasi via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="kenapa">
+    <div class="sec-head">
+      <div class="gold-rule"></div>
+      <h2>Kenapa Booking Langsung</h2>
+      <p>Pesan melalui halaman ini berarti Anda terhubung langsung ke sistem resmi hotel.</p>
+    </div>
+    <div class="why">
+      <div class="why-item">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a6d14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Real-time dari sistem resmi</h3>
+        <p>Harga dan ketersediaan kamar yang Anda lihat berasal langsung dari sistem booking resmi Lotus Garden Hotel, bukan perkiraan.</p>
+      </div>
+      <div class="why-item">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a6d14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h3>Konfirmasi langsung</h3>
+        <p>Reservasi Anda tercatat dan terkonfirmasi langsung oleh sistem booking resmi hotel begitu pembayaran selesai.</p>
+      </div>
+      <div class="why-item">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8a6d14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+        <h3>Dibantu WhatsApp hotel</h3>
+        <p>Ada pertanyaan soal kamar, acara, atau kebutuhan khusus? Tim hotel siap membantu lewat WhatsApp dan telepon.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="info">
+    <div class="sec-head">
+      <div class="gold-rule"></div>
+      <h2>Info Hotel</h2>
+    </div>
+    <div class="info">
+      <div>
+        <h3>Lotus Garden Hotel by WH</h3>
+        <ul>
+          <li><b>Alamat:</b> Jl. Jaksa Agung Suprapto No. 26, Mojoroto, Kediri, Jawa Timur 64112</li>
+          <li><b>Telepon:</b> <a href="tel:+62354779999">0354-779999</a></li>
+          <li><b>WhatsApp:</b> <a href="https://wa.me/6285702607999" target="_blank" rel="noopener">0857-0260-7999</a></li>
+          <li><b>Instagram:</b> <a href="https://www.instagram.com/lotusgardenhotelbywh/" target="_blank" rel="noopener">@lotusgardenhotelbywh</a></li>
+          <li><b>Lokasi:</b> <a href="https://www.google.com/maps/search/?api=1&amp;query=Lotus+Garden+Hotel+Kediri" target="_blank" rel="noopener">Buka di Google Maps</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Jam Layanan</h3>
+        <ul>
+          <li><b>Check-in:</b> mulai 14.00 WIB</li>
+          <li><b>Check-out:</b> sampai 12.00 WIB</li>
+          <li><b>Sarapan:</b> 06.00–10.00 WIB</li>
+          <li><b>Resepsionis:</b> 24 jam</li>
+        </ul>
+      </div>
+    </div>
+    <p style="font-size:.8rem;color:var(--muted);margin-top:14px">Skor ulasan Traveloka dan Agoda di bagian atas halaman diperiksa pada 11 Desember 2026 dan dapat berubah mengikuti ulasan terbaru.</p>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p class="fname">Lotus Garden Hotel by WH</p>
+    <p>Jl. Jaksa Agung Suprapto No. 26, Mojoroto, Kediri 64112 &bull; <a href="tel:+62354779999">0354-779999</a></p>
+    <p style="margin-top:8px">&copy; <span id="year">2026</span> Lotus Garden Hotel by WH. Pemesanan online diproses melalui sistem booking resmi hotel.</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6285702607999?text=Halo%20Lotus%20Garden%20Hotel%2C%20saya%20ingin%20bertanya%20tentang%20reservasi%20kamar." target="_blank" rel="noopener" aria-label="Chat WhatsApp Lotus Garden Hotel">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.11 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.47 1.33 4.98L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.47 0 9.93-4.45 9.93-9.93C21.98 6.45 17.52 2 12.04 2"/></svg>
+  WhatsApp
+</a>
+
+<script>
+(function(){
+  var ENGINE = 'https://booking.waringinhospitality.com/en/offers?hotel=LGHK';
+  var ci = document.getElementById('checkin');
+  var co = document.getElementById('checkout');
+  var adults = document.getElementById('adults');
+  var children = document.getElementById('children');
+  var nightsInfo = document.getElementById('nightsInfo');
+  var btnPresident = document.getElementById('btnPresident');
+
+  function fmt(d){
+    return d.getFullYear() + '-' +
+      String(d.getMonth()+1).padStart(2,'0') + '-' +
+      String(d.getDate()).padStart(2,'0');
+  }
+  function parse(v){
+    var p = v.split('-').map(Number);
+    return new Date(p[0], p[1]-1, p[2]);
+  }
+  function addDays(d, n){
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    x.setDate(x.getDate() + n);
+    return x;
+  }
+  function today(){
+    var n = new Date();
+    return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  }
+
+  function validate(){
+    var t = today();
+    var dIn = ci.value ? parse(ci.value) : t;
+    if (isNaN(dIn) || dIn < t) dIn = t;
+    var dOut = co.value ? parse(co.value) : addDays(dIn, 1);
+    if (isNaN(dOut) || dOut <= dIn) dOut = addDays(dIn, 1);
+    ci.value = fmt(dIn);
+    co.value = fmt(dOut);
+    ci.min = fmt(t);
+    co.min = fmt(addDays(dIn, 1));
+    var nights = Math.round((dOut - dIn) / 86400000);
+    nightsInfo.innerHTML = 'Durasi menginap: <b>' + nights + ' malam</b>';
+    updatePresident(dIn, dOut);
+    return { dIn: dIn, dOut: dOut };
+  }
+
+  function updatePresident(dIn, dOut){
+    var a = adults.value, c = Number(children.value);
+    var text = 'Halo Lotus Garden Hotel, saya ingin reservasi President Suite untuk check-in ' +
+      fmt(dIn) + ' dan check-out ' + fmt(dOut) + ' (' + a + ' dewasa' +
+      (c > 0 ? ', ' + c + ' anak' : '') +
+      '). Mohon info ketersediaan dan harganya. Terima kasih.';
+    btnPresident.href = 'https://wa.me/6285702607999?text=' + encodeURIComponent(text);
+  }
+
+  function bookingUrl(){
+    var v = validate();
+    return ENGINE +
+      '&checkin=' + fmt(v.dIn) +
+      '&checkout=' + fmt(v.dOut) +
+      '&adults=' + encodeURIComponent(adults.value) +
+      '&children=' + encodeURIComponent(children.value);
+  }
+
+  // Default: check-in hari ini, check-out besok (waktu lokal pengunjung)
+  var t0 = today();
+  ci.value = fmt(t0);
+  co.value = fmt(addDays(t0, 1));
+  validate();
+
+  [ci, co, adults, children].forEach(function(el){
+    el.addEventListener('change', validate);
+  });
+
+  document.getElementById('formBooking').addEventListener('submit', function(e){
+    e.preventDefault();
+    window.location.href = bookingUrl();
+  });
+
+  document.querySelectorAll('.btn-pesan').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      window.location.href = bookingUrl();
+    });
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
