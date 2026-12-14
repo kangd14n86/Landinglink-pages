@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2040">
+<title>New Year Reservation 2026–2027 — Lotus Garden Hotel</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--navy:#0f2040;--navy2:#1b3260;--gold:#c9a227;--cream:#fff6de;--bg:#eef1f7;--card:#fff;
+--ink:#16233c;--muted:#5a6b84;--green:#1f7a4d;--greenbg:#ddf0e4;--amber:#8a6400;--amberbg:#fff3c4;
+--red:#a93226;--redbg:#fadbd8;--line:#d5dce8;--radius:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:18px 16px 14px;
+position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(15,32,64,.35)}
+header h1{margin:0;font-size:19px;color:var(--gold);letter-spacing:.3px}
+header p{margin:3px 0 0;font-size:12.5px;opacity:.88}
+#demoBar{display:none;background:var(--amberbg);color:var(--amber);font-size:12.5px;font-weight:600;
+padding:8px 16px;text-align:center}
+main{max-width:980px;margin:0 auto;padding:14px 14px 96px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(15,32,64,.06)}
+h2{font-size:15px;margin:0 0 12px;color:var(--navy)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(3,1fr)}}
+.kpi{background:var(--cream);border:1px solid #ead9a0;border-radius:14px;padding:12px;text-align:center}
+.kpi .label{font-size:10.5px;font-weight:700;letter-spacing:.6px;color:var(--muted)}
+.kpi .value{font-size:21px;font-weight:800;color:var(--navy);margin-top:3px}
+.kpi.green .value{color:var(--green)} .kpi.red .value{color:var(--red)} .kpi.amber .value{color:var(--amber)}
+.venue{margin-bottom:12px}.venue:last-child{margin-bottom:0}
+.venue .row{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px}
+.venue .name{font-weight:700}.venue .info{color:var(--muted)}
+.bar{height:12px;background:#e8edf5;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#e3c558);border-radius:99px;transition:width .4s}
+.bar.green>i{background:linear-gradient(90deg,var(--green),#35a86b)}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;
+font-size:15px;background:#fff;color:var(--ink);font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;cursor:pointer;
+border-radius:12px;padding:13px 18px;font-size:15px;font-weight:700;font-family:inherit}
+.btn-gold{background:var(--gold);color:var(--navy);width:100%}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.btn-sm{padding:8px 13px;font-size:13px;border-radius:10px}
+.btn-wa{background:#25d366;color:#06351a;text-decoration:none}
+.btn:disabled{opacity:.55;cursor:wait}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:none;padding:9px 2px 8px;font-size:11.5px;font-weight:700;
+color:var(--muted);cursor:pointer;font-family:inherit}
+nav button .ic{display:block;font-size:20px;margin-bottom:2px}
+nav button.active{color:var(--navy)} nav button.active .ic{transform:scale(1.12)}
+.view{display:none}.view.active{display:block}
+.rsv{border:1px solid var(--line);border-left:6px solid var(--line);border-radius:14px;
+padding:13px 14px;margin-bottom:10px;background:#fff}
+.rsv.CONFIRM{border-left-color:var(--green);background:#f4fbf6}
+.rsv.TENTATIVE{border-left-color:var(--gold);background:#fffdf2}
+.rsv.CANCEL{border-left-color:var(--red);background:#fdf4f3;opacity:.75}
+.rsv .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.rsv .cust{font-weight:800;font-size:15.5px}
+.rsv .meta{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+.rsv .amt{font-weight:800;color:var(--navy);white-space:nowrap}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.4px;padding:3px 9px;border-radius:99px}
+.badge.CONFIRM{background:var(--greenbg);color:var(--green)}
+.badge.TENTATIVE{background:var(--amberbg);color:var(--amber)}
+.badge.CANCEL{background:var(--redbg);color:var(--red)}
+.badge.venue-b{background:#e8edf5;color:var(--navy)}
+.rsv .actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.filters .full{grid-column:1/-1}
+.empty{text-align:center;color:var(--muted);padding:34px 10px;font-size:14px}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:92px;z-index:50;
+background:var(--navy);color:#fff;padding:12px 20px;border-radius:99px;font-size:14px;font-weight:600;
+opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#login{max-width:420px;margin:6vh auto 0}
+.warn{background:var(--amberbg);color:var(--amber);border-radius:12px;padding:11px 13px;
+font-size:13px;font-weight:600;margin-top:12px;display:none}
+.amount-preview{background:var(--cream);border:1px dashed var(--gold);border-radius:12px;
+padding:12px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px;font-size:16px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.topbar h2{margin:0}
+.small{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎆 NEW YEAR RESERVATION 2026–2027</h1>
+  <p>Lotus Garden Hotel • Kamis, 31 Desember 2026 <span id="whoami"></span></p>
+</header>
+<div id="demoBar">MODE DEMO — data contoh tersimpan di perangkat ini saja. Isi GAS_URL di index.html untuk terhubung ke spreadsheet.</div>
+
+<main>
+  <!-- LOGIN -->
+  <section id="login" class="card">
+    <h2>🔐 Masuk Tim Reservasi</h2>
+    <label>Departemen</label>
+    <select id="loginDept">
+      <option>FO</option><option>FB</option><option>SALES</option><option>FOX</option>
+    </select>
+    <label>PIN Departemen</label>
+    <input id="loginPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••">
+    <div style="height:16px"></div>
+    <button class="btn btn-gold" id="btnLogin">Masuk</button>
+    <p class="small" style="text-align:center;margin-top:12px">PIN diatur owner di backend. Sesi tersimpan di perangkat ini.</p>
+  </section>
+
+  <div id="app" style="display:none">
+    <!-- DASHBOARD -->
+    <section class="view" id="view-dashboard">
+      <div class="card"><h2>📊 Ringkasan</h2><div class="kpis" id="kpis"></div></div>
+      <div class="card"><h2>🏨 Kapasitas Venue</h2><div id="venues"></div></div>
+      <div class="card"><h2>🎯 Budget Departemen</h2><div id="budgets"></div>
+        <p class="small">Target total <span id="budgetTarget"></span> pax (FO 5% • FB 50% • SALES 45%)</p></div>
+      <button class="btn btn-ghost" id="btnRefresh" style="width:100%">↻ Muat Ulang Data</button>
+      <div style="height:10px"></div>
+      <button class="btn btn-ghost" id="btnInstall" style="width:100%;display:none">📲 Install Aplikasi</button>
+      <div style="height:10px"></div>
+      <button class="btn btn-ghost" id="btnLogout" style="width:100%">Keluar</button>
+    </section>
+
+    <!-- LIST -->
+    <section class="view" id="view-list">
+      <div class="topbar"><h2>📋 Reservasi</h2><span class="small" id="listCount"></span></div>
+      <div class="filters">
+        <input class="full" id="fSearch" type="search" placeholder="🔎 Cari customer / PIC / WA…">
+        <select id="fVenue"><option value="">Semua Venue</option><option>FOX</option><option>BALL ROOM</option>
+          <option>VIP</option><option>TERATAI</option><option>HAMPERS</option></select>
+        <select id="fStatus"><option value="">Semua Status</option><option>CONFIRM</option>
+          <option>TENTATIVE</option><option>CANCEL</option></select>
+      </div>
+      <div id="list"></div>
+    </section>
+
+    <!-- FORM -->
+    <section class="view" id="view-form">
+      <div class="card">
+        <h2 id="formTitle">➕ Reservasi Baru</h2>
+        <input type="hidden" id="inRow">
+        <label>Venue</label>
+        <select id="inVenue"><option>FOX</option><option>BALL ROOM</option><option>VIP</option>
+          <option>TERATAI</option><option>HAMPERS</option></select>
+        <p class="small" id="venueHint"></p>
+        <label>Customer *</label>
+        <input id="inCustomer" placeholder="Nama customer / perusahaan">
+        <div class="grid2">
+          <div><label>No. Telp / WA</label><input id="inPhone" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+          <div><label>Status</label><select id="inStatus"><option>CONFIRM</option>
+            <option>TENTATIVE</option><option>CANCEL</option></select></div>
+          <div><label id="paxLabel">Pax</label><input id="inPax" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+          <div><label id="priceLabel">Price / Pax (Rp)</label><input id="inPrice" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+          <div><label>PIC Hotel</label><input id="inPic" placeholder="Nama PIC"></div>
+          <div><label>Departemen</label><select id="inDept"><option>FO</option><option>FB</option><option>SALES</option></select></div>
+          <div><label>Payment</label><select id="inPayment"><option>BELUM BAYAR</option><option>DP</option><option>LUNAS</option></select></div>
+          <div><label>Receipt By</label><input id="inReceipt" placeholder="Diterima oleh"></div>
+        </div>
+        <label>Keterangan</label>
+        <textarea id="inNote" rows="2" placeholder="Catatan tambahan…"></textarea>
+        <div class="warn" id="capWarn"></div>
+        <div class="amount-preview" id="amountPreview">Amount: Rp0</div>
+        <div style="height:14px"></div>
+        <button class="btn btn-gold" id="btnSave">💾 Simpan Reservasi</button>
+        <div style="height:10px"></div>
+        <button class="btn btn-ghost" id="btnCancelEdit" style="width:100%;display:none">Batal Edit</button>
+      </div>
+    </section>
+
+    <!-- HAMPERS -->
+    <section class="view" id="view-hampers">
+      <div class="card"><h2>🎁 Laporan Hampers</h2><div class="kpis" id="hampersKpis"></div></div>
+      <div class="topbar"><h2>Daftar Transaksi Hampers</h2><span class="small" id="hampersCount"></span></div>
+      <div id="hampersList"></div>
+    </section>
+  </div>
+</main>
+
+<nav id="bottomNav" style="display:none">
+  <button data-view="dashboard" class="active"><span class="ic">📊</span>Dashboard</button>
+  <button data-view="list"><span class="ic">📋</span>Reservasi</button>
+  <button data-view="form"><span class="ic">➕</span>Baru</button>
+  <button data-view="hampers"><span class="ic">🎁</span>Hampers</button>
+</nav>
+<div id="toast"></div>
+
+<script>
+/* ================= KONFIGURASI =================
+   Tempel URL Web App Google Apps Script di sini.
+   Selama masih "GANTI_...", aplikasi berjalan MODE DEMO. */
+const GAS_URL = "GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT";
+const BUDGET_TARGET = 3500;
+const VENUES = {"FOX":60,"BALL ROOM":150,"VIP":50,"TERATAI":50};
+const DEMO = GAS_URL.indexOf("GANTI") === 0;
+
+/* ================= STATE ================= */
+let session = JSON.parse(localStorage.getItem("nyr_session") || "null");
+let data = [];
+const $ = id => document.getElementById(id);
+const rp = n => "Rp" + Math.round(Number(n)||0).toLocaleString("id-ID");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 2600); }
+
+/* ================= API ================= */
+async function api(action, payload){
+  if (DEMO) return demoApi(action, payload || {});
+  const res = await fetch(GAS_URL, {method:"POST",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body: JSON.stringify(Object.assign({action, dept:session?.dept, pin:session?.pin}, payload||{}))});
+  const json = await res.json();
+  if (!json.ok) throw new Error(json.error || "Terjadi kesalahan");
+  return json;
+}
+function demoApi(action, p){
+  let rows = JSON.parse(localStorage.getItem("nyr_demo") || "null");
+  if (!rows){
+    rows = [
+      {row:13,venue:"FOX",customer:"Contoh — Keluarga Wijaya",phone:"081234567890",status:"CONFIRM",pax:20,price:250000,pic:"Rina",dept:"FB",payment:"DP",receipt:"Kasir",note:"Dekat panggung"},
+      {row:14,venue:"BALL ROOM",customer:"Contoh — PT Maju Bersama",phone:"081298765432",status:"TENTATIVE",pax:100,price:300000,pic:"Dimas",dept:"SALES",payment:"BELUM BAYAR",receipt:"",note:"Menunggu approval"},
+      {row:15,venue:"HAMPERS",customer:"Contoh — Ibu Sari",phone:"085711112222",status:"CONFIRM",pax:10,price:200000,pic:"Rina",dept:"FB",payment:"LUNAS",receipt:"Kasir",note:"Ambil 31 Des sore"}
+    ];
+    localStorage.setItem("nyr_demo", JSON.stringify(rows));
+  }
+  const save = () => localStorage.setItem("nyr_demo", JSON.stringify(rows));
+  if (action === "login") return {ok:true};
+  if (action === "list") return {ok:true, rows};
+  if (action === "add"){
+    const row = rows.length ? Math.max(...rows.map(r=>r.row)) + 1 : 13;
+    rows.push(Object.assign({row}, p.data)); save(); return {ok:true, row};
+  }
+  if (action === "update"){
+    const i = rows.findIndex(r => r.row === p.row);
+    if (i < 0) throw new Error("Data tidak ditemukan");
+    rows[i] = Object.assign({row:p.row}, p.data); save(); return {ok:true};
+  }
+  throw new Error("Aksi tidak dikenal");
+}
+
+/* ================= HITUNGAN ================= */
+const sum = (rows, f) => rows.reduce((a,r)=>a+(Number(f(r))||0),0);
+function stats(){
+  const conf = data.filter(r=>r.status==="CONFIRM");
+  const confVenue = conf.filter(r=>r.venue!=="HAMPERS");
+  const capTotal = Object.values(VENUES).reduce((a,b)=>a+b,0);
+  return {
+    confirmPax: sum(confVenue, r=>r.pax),
+    tentativePax: sum(data.filter(r=>r.status==="TENTATIVE"&&r.venue!=="HAMPERS"), r=>r.pax),
+    cancelPax: sum(data.filter(r=>r.status==="CANCEL"&&r.venue!=="HAMPERS"), r=>r.pax),
+    sisa: capTotal - sum(confVenue, r=>r.pax),
+    gross: sum(conf, r=>r.pax*r.price),
+    nett: sum(conf, r=>r.pax*r.price)/1.21,
+    venueUsed: v => sum(conf.filter(r=>r.venue===v), r=>r.pax),
+    deptPax: d => sum(conf.filter(r=>r.dept===d), r=>r.pax)
+  };
+}
+
+/* ================= RENDER ================= */
+function render(){
+  const s = stats();
+  $("kpis").innerHTML = [
+    ["TOTAL CONFIRM", s.confirmPax+" Pax","green"],["TENTATIVE", s.tentativePax+" Pax","amber"],
+    ["CANCEL", s.cancelPax+" Pax","red"],["SISA KAPASITAS", s.sisa+" Pax",""],
+    ["GROSS", rp(s.gross),""],["NETT", rp(s.nett),""]
+  ].map(([l,v,c])=>`<div class="kpi ${c}"><div class="label">${l}</div><div class="value">${v}</div></div>`).join("");
+
+  $("venues").innerHTML = Object.entries(VENUES).map(([v,cap])=>{
+    const used = s.venueUsed(v), pct = cap? Math.min(100, used/cap*100):0;
+    return `<div class="venue"><div class="row"><span class="name">${v}</span>
+      <span class="info">Terisi <b>${used}</b> • Sisa <b>${cap-used}</b> dari ${cap} • ${Math.round(pct)}%</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  }).join("");
+
+  $("budgetTarget").textContent = BUDGET_TARGET.toLocaleString("id-ID");
+  $("budgets").innerHTML = [["FO",.05],["FB",.5],["SALES",.45]].map(([d,p])=>{
+    const target = Math.round(BUDGET_TARGET*p), got = s.deptPax(d);
+    const pct = target? Math.min(100, got/target*100):0;
+    return `<div class="venue"><div class="row"><span class="name">${d}</span>
+      <span class="info"><b>${got}</b> / ${target.toLocaleString("id-ID")} pax • ${Math.round(pct)}%</span></div>
+      <div class="bar green"><i style="width:${pct}%"></i></div></div>`;
+  }).join("");
+
+  renderList(); renderHampers(); updateFormHints();
+}
+function rsvCard(r){
+  const wa = String(r.phone||"").replace(/\D/g,"").replace(/^0/,"62");
+  return `<div class="rsv ${esc(r.status)}">
+    <div class="top"><div><span class="cust">${esc(r.customer)}</span><br>
+      <span class="badge venue-b">${esc(r.venue)}</span> <span class="badge ${esc(r.status)}">${esc(r.status)}</span>
+      <div class="meta">${r.venue==="HAMPERS" ? r.pax+" hampers" : r.pax+" pax"} × ${rp(r.price)}
+      ${r.pic ? " • PIC "+esc(r.pic):""}${r.dept ? " • "+esc(r.dept):""}
+      ${r.payment ? " • "+esc(r.payment):""}${r.receipt ? " • Receipt "+esc(r.receipt):""}
+      ${r.phone ? "<br>📱 "+esc(r.phone):""}${r.note ? "<br>📝 "+esc(r.note):""}</div></div>
+      <div class="amt">${rp(r.pax*r.price)}</div></div>
+    <div class="actions">
+      ${wa ? `<a class="btn btn-sm btn-wa" target="_blank" rel="noopener" href="https://wa.me/${wa}">💬 WhatsApp</a>`:""}
+      <button class="btn btn-sm btn-ghost" onclick="editRow(${r.row})">✏️ Edit</button>
+    </div></div>`;
+}
+function renderList(){
+  const q = $("fSearch").value.toLowerCase(), v = $("fVenue").value, st = $("fStatus").value;
+  const rows = data.filter(r =>
+    (!v || r.venue===v) && (!st || r.status===st) &&
+    (!q || [r.customer,r.pic,r.phone,r.note].join(" ").toLowerCase().includes(q)));
+  $("listCount").textContent = rows.length + " reservasi";
+  $("list").innerHTML = rows.length ? rows.map(rsvCard).join("")
+    : `<div class="card empty">Belum ada reservasi yang cocok.</div>`;
+}
+function renderHampers(){
+  const h = data.filter(r=>r.venue==="HAMPERS");
+  const conf = h.filter(r=>r.status==="CONFIRM");
+  const gross = sum(conf, r=>r.pax*r.price);
+  $("hampersKpis").innerHTML = [
+    ["TRANSAKSI CONFIRM", conf.length+" transaksi","green"],
+    ["TOTAL HAMPERS", sum(conf,r=>r.pax)+" hampers",""],
+    ["GROSS", rp(gross),""],["NETT", rp(gross/1.21),""]
+  ].map(([l,v,c])=>`<div class="kpi ${c}"><div class="label">${l}</div><div class="value">${v}</div></div>`).join("");
+  $("hampersCount").textContent = h.length + " transaksi";
+  $("hampersList").innerHTML = h.length ? h.map(rsvCard).join("")
+    : `<div class="card empty">Belum ada data hampers.</div>`;
+}
+
+/* ================= FORM ================= */
+function updateFormHints(){
+  const v = $("inVenue").value, s = stats();
+  const isH = v === "HAMPERS";
+  $("paxLabel").textContent = isH ? "Jumlah Hampers" : "Pax";
+  $("priceLabel").textContent = isH ? "Harga / Hampers (Rp)" : "Price / Pax (Rp)";
+  $("venueHint").textContent = isH
+    ? "🎁 Take away — tidak mengurangi kapasitas venue."
+    : `Kapasitas ${VENUES[v]} • terisi ${s.venueUsed(v)} • sisa ${VENUES[v]-s.venueUsed(v)} pax`;
+  const pax = Number($("inPax").value)||0, price = Number($("inPrice").value)||0;
+  $("amountPreview").textContent = "Amount: " + rp(pax*price);
+  const warn = $("capWarn");
+  if (!isH && $("inStatus").value==="CONFIRM"){
+    const editRowNo = Number($("inRow").value)||0;
+    const old = data.find(r=>r.row===editRowNo);
+    const oldPax = (old && old.venue===v && old.status==="CONFIRM") ? Number(old.pax)||0 : 0;
+    const sisa = VENUES[v] - s.venueUsed(v) + oldPax;
+    if (pax > sisa){
+      warn.style.display = "block";
+      warn.textContent = `⚠️ Pax melebihi sisa kapasitas ${v} (${sisa} pax). Tetap bisa disimpan, periksa lagi.`;
+      return;
+    }
+  }
+  warn.style.display = "none";
+}
+["inVenue","inStatus","inPax","inPrice"].forEach(id =>
+  $(id).addEventListener("input", updateFormHints));
+
+function resetForm(){
+  $("inRow").value=""; $("formTitle").textContent="➕ Reservasi Baru";
+  ["inCustomer","inPhone","inPax","inPrice","inPic","inReceipt","inNote"].forEach(id=>$(id).value="");
+  $("inVenue").value="FOX"; $("inStatus").value="CONFIRM"; $("inPayment").value="BELUM BAYAR";
+  if (session && ["FO","FB","SALES"].includes(session.dept)) $("inDept").value = session.dept;
+  $("btnCancelEdit").style.display="none"; updateFormHints();
+}
+window.editRow = function(row){
+  const r = data.find(x=>x.row===row); if (!r) return;
+  $("inRow").value=r.row; $("formTitle").textContent="✏️ Edit Reservasi";
+  $("inVenue").value=r.venue; $("inCustomer").value=r.customer||""; $("inPhone").value=r.phone||"";
+  $("inStatus").value=r.status; $("inPax").value=r.pax||""; $("inPrice").value=r.price||"";
+  $("inPic").value=r.pic||""; $("inDept").value=r.dept||"FO"; $("inPayment").value=r.payment||"BELUM BAYAR";
+  $("inReceipt").value=r.receipt||""; $("inNote").value=r.note||"";
+  $("btnCancelEdit").style.display="block"; updateFormHints(); showView("form");
+};
+$("btnCancelEdit").onclick = () => { resetForm(); showView("list"); };
+
+$("btnSave").onclick = async () => {
+  const payload = {
+    venue:$("inVenue").value, customer:$("inCustomer").value.trim(), phone:$("inPhone").value.trim(),
+    status:$("inStatus").value, pax:Number($("inPax").value)||0, price:Number($("inPrice").value)||0,
+    pic:$("inPic").value.trim(), dept:$("inDept").value, payment:$("inPayment").value,
+    receipt:$("inReceipt").value.trim(), note:$("inNote").value.trim()
+  };
+  if (!payload.customer) return toast("Nama customer wajib diisi");
+  if (payload.pax <= 0) return toast("Pax / jumlah hampers wajib diisi");
+  const btn = $("btnSave"); btn.disabled = true; btn.textContent = "Menyimpan…";
+  try {
+    const row = Number($("inRow").value)||0;
+    if (row) await api("update", {row, data:payload});
+    else await api("add", {data:payload});
+    toast("✅ Reservasi tersimpan");
+    resetForm(); await load(); showView(payload.venue==="HAMPERS" ? "hampers" : "list");
+  } catch(e){ toast("❌ " + e.message); }
+  btn.disabled = false; btn.textContent = "💾 Simpan Reservasi";
+};
+
+/* ================= NAV & LOAD ================= */
+function showView(name){
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active", v.id==="view-"+name));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active", b.dataset.view===name));
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => showView(b.dataset.view));
+["fSearch","fVenue","fStatus"].forEach(id => $(id).addEventListener("input", renderList));
+
+async function load(){
+  const res = await api("list");
+  data = (res.rows||[]).filter(r=>r.customer);
+  render();
+}
+$("btnRefresh").onclick = async () => {
+  try { await load(); toast("Data terbaru dimuat"); } catch(e){ toast("❌ "+e.message); }
+};
+$("btnLogout").onclick = () => {
+  localStorage.removeItem("nyr_session"); location.reload();
+};
+$("btnLogin").onclick = async () => {
+  session = {dept:$("loginDept").value, pin:$("loginPin").value};
+  if (!DEMO && !session.pin) return toast("PIN wajib diisi");
+  const btn = $("btnLogin"); btn.disabled = true; btn.textContent = "Memeriksa…";
+  try {
+    await api("login");
+    localStorage.setItem("nyr_session", JSON.stringify(session));
+    enterApp();
+  } catch(e){ toast("❌ "+e.message); session = null; }
+  btn.disabled = false; btn.textContent = "Masuk";
+};
+async function enterApp(){
+  $("login").style.display = "none";
+  $("app").style.display = "block";
+  $("bottomNav").style.display = "flex";
+  $("whoami").textContent = "• " + session.dept;
+  resetForm(); showView("dashboard");
+  try { await load(); } catch(e){ toast("❌ "+e.message); }
+}
+if (DEMO) $("demoBar").style.display = "block";
+if (session) enterApp();
+
+/* ================= PWA ================= */
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); installPrompt = e; $("btnInstall").style.display = "block";
+});
+$("btnInstall").onclick = async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt(); await installPrompt.userChoice;
+  installPrompt = null; $("btnInstall").style.display = "none";
+};
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
