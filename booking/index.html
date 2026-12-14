@@ -117,7 +117,17 @@
   .room-foot{margin-top:auto;padding-top:10px}
   .btn-pesan{width:100%;background:var(--navy);color:#fff;border:none;border-radius:10px;padding:12px;font:inherit;font-weight:800;font-size:.98rem;cursor:pointer}
   .btn-pesan:hover{background:var(--navy2)}
+  .btn-pesan:disabled{background:#9aa3b0;cursor:not-allowed}
+  .btn-pesan:disabled:hover{background:#9aa3b0}
   .room-note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:8px}
+  .price{margin-bottom:10px;min-height:1.4em}
+  .price .ppn{font-size:1.12rem;font-weight:800;color:var(--navy)}
+  .price .ppn small{font-size:.8rem;font-weight:600;color:var(--muted)}
+  .price .left{display:block;font-size:.85rem;font-weight:700;color:var(--gold-dark)}
+  .price .left.few{color:#b3261e}
+  .price .loading{font-size:.88rem;color:var(--muted);font-weight:600}
+  .badge-habis{display:inline-block;background:#ece7da;color:#6b6250;font-size:.8rem;font-weight:800;padding:4px 12px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
+  .live-note{font-size:.85rem;color:var(--muted);margin-top:14px;text-align:center}
 
   /* President suite */
   .president{background:var(--navy);border-radius:18px;overflow:hidden;color:#fff;display:grid;grid-template-columns:1fr;margin-top:18px}
@@ -224,11 +234,11 @@
     <div class="sec-head">
       <div class="gold-rule"></div>
       <h2>Pilihan Kamar</h2>
-      <p>Delapan tipe kamar yang dapat dipesan online. Harga dan ketersediaan real-time tampil di sistem booking resmi setelah Anda memilih tanggal.</p>
+      <p>Delapan tipe kamar yang dapat dipesan online. Harga mulai per malam dan sisa kamar tampil real-time mengikuti tanggal dan jumlah tamu pilihan Anda.</p>
     </div>
 
     <div class="rooms">
-      <article class="room">
+      <article class="room" data-code="BSST">
         <div class="room-photo">
           <img src="https://lh3.googleusercontent.com/d/18GJfV2Es1DmJ62GXT4Q0Df0JU1gZuxQb=w800" alt="Business Twin Room Lotus Garden Hotel" loading="lazy">
         </div>
@@ -236,11 +246,11 @@
           <h3>Business Twin</h3>
           <p class="bed">2 tempat tidur single</p>
           <ul class="fac"><li>AC</li><li>TV</li><li>Shower</li><li>Perlengkapan mandi</li></ul>
-          <div class="room-foot"><button type="button" class="btn-pesan">Pesan Business Twin</button></div>
+          <div class="room-foot"><div class="price" aria-live="polite" hidden></div><button type="button" class="btn-pesan">Pesan Business Twin</button></div>
         </div>
       </article>
 
-      <article class="room">
+      <article class="room" data-code="JDBR">
         <div class="room-photo">
           <img src="https://lh3.googleusercontent.com/d/1ch-JPKiWuBNhws-yhLKd7u1UcWhIdfIk=w800" alt="Business Double Room Lotus Garden Hotel" loading="lazy">
         </div>
@@ -248,11 +258,11 @@
           <h3>Business Double</h3>
           <p class="bed">1 tempat tidur double</p>
           <ul class="fac"><li>AC</li><li>TV</li><li>Shower</li><li>Perlengkapan mandi</li></ul>
-          <div class="room-foot"><button type="button" class="btn-pesan">Pesan Business Double</button></div>
+          <div class="room-foot"><div class="price" aria-live="polite" hidden></div><button type="button" class="btn-pesan">Pesan Business Double</button></div>
         </div>
       </article>
 
-      <article class="room">
+      <article class="room" data-code="SPRTR">
         <div class="room-photo">
           <img src="https://lh3.googleusercontent.com/d/12v0ZkFiOG2hNAoGFc0jnZsxavfWsMKJ5=w800" alt="Superior Twin Room Lotus Garden Hotel" loading="lazy">
           <span class="tag gold">Baru direnovasi</span>
@@ -261,11 +271,11 @@
           <h3>Superior Twin</h3>
           <p class="bed">2 tempat tidur single</p>
           <ul class="fac"><li>AC</li><li>TV</li><li>Shower</li><li>Perlengkapan mandi</li><li>Kopi &amp; teh</li></ul>
-          <div class="room-foot"><button type="button" class="btn-pesan">Pesan Superior Twin</button></div>
+          <div class="room-foot"><div class="price" aria-live="polite" hidden></div><button type="button" class="btn-pesan">Pesan Superior Twin</button></div>
         </div>
       </article>
 
-      <article class="room">
+      <article class="room" data-code="SPDR">
         <div class="room-photo">
           <img src="https://lh3.googleusercontent.com/d/1ys3RnQ7luNk0_60_-d_x-iR6HVMMdWcU=w800" alt="Superior Double Room Lotus Garden Hotel" loading="lazy">
           <span class="tag gold">Baru direnovasi &bull; Populer</span>
@@ -274,11 +284,11 @@
           <h3>Superior Double</h3>
           <p class="bed">1 tempat tidur double</p>
           <ul class="fac"><li>AC</li><li>TV</li><li>Shower</li><li>Perlengkapan mandi</li><li>Kopi &amp; teh</li></ul>
-          <div class="room-foot"><button type="button" class="btn-pesan">Pesan Superior Double</button></div>
+          <div class="room-foot"><div class="price" aria-live="polite" hidden></div><button type="button" class="btn-pesan">Pesan Superior Double</button></div>
         </div>
       </article>
 
-      <article class="room">
+      <article class="room" data-code="DLTRO">
         <div class="room-photo">
           <img src="https://lh3.googleusercontent.com/d/1o8kfCccHl35VvqsZh4IwQtECfRr5SJH7=w800" alt="Deluxe Twin Room Lotus Garden Hotel" loading="lazy">
           <span class="tag gold">Baru direnovasi</span>
@@ -287,11 +297,11 @@
           <h3>Deluxe Twin</h3>
           <p class="bed">2 tempat tidur single</p>
           <ul class="fac"><li>AC</li><li>TV</li><li>Shower</li><li>Perlengkapan mandi</li><li>Meja &amp; kursi</li></ul>
-          <div class="room-foot"><button type="button" class="btn-pesan">Pesan Deluxe Twin</button></div>
+          <div class="room-foot"><div class="price" aria-live="polite" hidden></div><button type="button" class="btn-pesan">Pesan Deluxe Twin</button></div>
         </div>
       </article>
 
-      <article class="room">
+      <article class="room" data-code="DLDRO">
         <div class="room-photo">
           <div class="room-placeholder" role="img" aria-label="Deluxe Double Room Lotus Garden Hotel">
             <span class="rp-sub">Lotus Garden Hotel</span>
@@ -302,11 +312,11 @@
           <h3>Deluxe Double</h3>
           <p class="bed">1 tempat tidur double</p>
           <ul class="fac"><li>AC</li><li>TV</li><li>Shower</li><li>Perlengkapan mandi</li><li>Meja &amp; kursi</li></ul>
-          <div class="room-foot"><button type="button" class="btn-pesan">Pesan Deluxe Double</button></div>
+          <div class="room-foot"><div class="price" aria-live="polite" hidden></div><button type="button" class="btn-pesan">Pesan Deluxe Double</button></div>
         </div>
       </article>
 
-      <article class="room">
+      <article class="room" data-code="FSDR">
         <div class="room-photo">
           <img src="https://lh3.googleusercontent.com/d/1gjG_IqcjbCnbFW_-DtcpU-_1bZdQGlbn=w800" alt="Family Suite Double Lotus Garden Hotel" loading="lazy">
           <span class="tag">Balkon</span>
@@ -315,11 +325,11 @@
           <h3>Family Suite Double</h3>
           <p class="bed">1 tempat tidur double &bull; balkon</p>
           <ul class="fac"><li>AC</li><li>TV</li><li>Shower</li><li>Perlengkapan mandi</li><li>Balkon</li></ul>
-          <div class="room-foot"><button type="button" class="btn-pesan">Pesan Family Suite</button></div>
+          <div class="room-foot"><div class="price" aria-live="polite" hidden></div><button type="button" class="btn-pesan">Pesan Family Suite</button></div>
         </div>
       </article>
 
-      <article class="room">
+      <article class="room" data-code="EXDRO">
         <div class="room-photo">
           <img src="https://lh3.googleusercontent.com/d/1dBQWI06tHN3XQMsxX3Tc6I6f7EwDnibG=w800" alt="Executive Double Room Lotus Garden Hotel" loading="lazy">
           <span class="tag">Ruang tamu &amp; balkon</span>
@@ -328,10 +338,12 @@
           <h3>Executive Double</h3>
           <p class="bed">1 tempat tidur double &bull; ruang tamu</p>
           <ul class="fac"><li>AC</li><li>TV</li><li>Shower</li><li>Perlengkapan mandi</li><li>Ruang tamu</li><li>Balkon</li><li>Brankas</li></ul>
-          <div class="room-foot"><button type="button" class="btn-pesan">Pesan Executive Double</button></div>
+          <div class="room-foot"><div class="price" aria-live="polite" hidden></div><button type="button" class="btn-pesan">Pesan Executive Double</button></div>
         </div>
       </article>
     </div>
+
+    <p class="live-note" id="liveNote" hidden>Harga &amp; ketersediaan real-time dari sistem booking resmi; harga final tampil di halaman pemesanan.</p>
 
     <div class="president">
       <img src="https://lh3.googleusercontent.com/d/1bb6s4B2VzQsknosIwbxrui4KzEdnV1yM=w1000" alt="President Suite Lotus Garden Hotel" loading="lazy">
@@ -414,6 +426,7 @@
 <script>
 (function(){
   var ENGINE = 'https://booking.waringinhospitality.com/en/offers?hotel=LGHK';
+  var AVAIL_API = 'https://lotus-booking.hospitalityid.workers.dev/avail';
   var ci = document.getElementById('checkin');
   var co = document.getElementById('checkout');
   var adults = document.getElementById('adults');
@@ -474,14 +487,96 @@
       '&children=' + encodeURIComponent(children.value);
   }
 
+  // --- Harga & sisa kamar live (tahap 2) ---
+  var cards = {};
+  document.querySelectorAll('.room[data-code]').forEach(function(card){
+    cards[card.getAttribute('data-code')] = {
+      price: card.querySelector('.price'),
+      btn: card.querySelector('.btn-pesan')
+    };
+  });
+  var liveNote = document.getElementById('liveNote');
+  var rp = new Intl.NumberFormat('id-ID');
+
+  function clearPrices(){
+    Object.keys(cards).forEach(function(code){
+      cards[code].price.hidden = true;
+      cards[code].price.innerHTML = '';
+      cards[code].btn.disabled = false;
+    });
+    liveNote.hidden = true;
+  }
+  function showLoading(){
+    Object.keys(cards).forEach(function(code){
+      cards[code].price.hidden = false;
+      cards[code].price.innerHTML = '<span class="loading">Memuat harga…</span>';
+    });
+  }
+  function renderPrices(data){
+    var byCode = {};
+    (data.rooms || []).forEach(function(r){ byCode[r.code] = r; });
+    var anyShown = false;
+    Object.keys(cards).forEach(function(code){
+      var r = byCode[code], c = cards[code];
+      if (!r) { c.price.hidden = true; c.price.innerHTML = ''; c.btn.disabled = false; return; }
+      anyShown = true;
+      c.price.hidden = false;
+      if (r.available > 0 && r.price_per_night) {
+        c.btn.disabled = false;
+        c.price.innerHTML =
+          '<span class="ppn">Mulai Rp' + rp.format(r.price_per_night) + ' <small>/ malam</small></span>' +
+          '<span class="left' + (r.available <= 2 ? ' few' : '') + '">Tersisa ' + r.available + ' kamar</span>';
+      } else {
+        c.btn.disabled = true;
+        c.price.innerHTML = '<span class="badge-habis">Habis</span>' +
+          '<span class="left">Habis untuk tanggal ini</span>';
+      }
+    });
+    liveNote.hidden = !anyShown;
+  }
+
+  var availTimer = null, availSeq = 0;
+  function fetchAvail(){
+    var v = validate();
+    var seq = ++availSeq;
+    showLoading();
+    var url = AVAIL_API +
+      '?checkin=' + fmt(v.dIn) +
+      '&checkout=' + fmt(v.dOut) +
+      '&adults=' + encodeURIComponent(adults.value) +
+      '&children=' + encodeURIComponent(children.value);
+    fetch(url)
+      .then(function(resp){
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        return resp.json();
+      })
+      .then(function(data){
+        if (seq !== availSeq) return; // hasil lama, abaikan
+        if (!data || !data.ok) throw new Error('data tidak ok');
+        renderPrices(data);
+      })
+      .catch(function(){
+        if (seq !== availSeq) return;
+        clearPrices(); // gagal diam-diam: halaman berfungsi seperti tahap 1
+      });
+  }
+  function scheduleAvail(){
+    clearTimeout(availTimer);
+    availTimer = setTimeout(fetchAvail, 600);
+  }
+
   // Default: check-in hari ini, check-out besok (waktu lokal pengunjung)
   var t0 = today();
   ci.value = fmt(t0);
   co.value = fmt(addDays(t0, 1));
   validate();
+  fetchAvail();
 
   [ci, co, adults, children].forEach(function(el){
-    el.addEventListener('change', validate);
+    el.addEventListener('change', function(){
+      validate();
+      scheduleAvail();
+    });
   });
 
   document.getElementById('formBooking').addEventListener('submit', function(e){
