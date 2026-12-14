@@ -56,12 +56,12 @@ function doPost(e) {
     var req = JSON.parse(e.postData.contents || '{}');
     if (!checkPin_(req.dept, req.pin)) return json_({ ok: false, error: 'PIN salah' });
     if (req.action === 'login') return json_({ ok: true });
-    if (req.action === 'list') return json_({ ok: true, rows: listRows_() });
+    if (req.action === 'list') return json_({ ok: true, rows: listRows_(req.year) });
     if (req.action === 'add' || req.action === 'update') {
       var lock = LockService.getScriptLock();
       lock.waitLock(15000);
       try {
-        var row = req.action === 'add' ? addRow_(req.data) : updateRow_(req.row, req.data);
+        var row = req.action === 'add' ? addRow_(req.data, req.year) : updateRow_(req.row, req.data, req.year);
         return json_({ ok: true, row: row });
       } finally {
         lock.releaseLock();
@@ -73,14 +73,25 @@ function doPost(e) {
   }
 }
 
-function sheet_() {
-  var sh = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET_NAME);
-  if (!sh) throw new Error('Sheet ' + SHEET_NAME + ' tidak ditemukan');
+function sheet_(year) {
+  var y = Number(year) || 2026;
+  if (y < 2020 || y > 2040) throw new Error('Tahun tidak valid');
+  var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  var name = y === 2026 ? SHEET_NAME : SHEET_NAME + '-' + y;
+  var sh = ss.getSheetByName(name);
+  if (sh) return sh;
+  // Tahun baru: salin sheet RESERVASI (dashboard+formula ikut), kosongkan data
+  var tpl = ss.getSheetByName(SHEET_NAME);
+  if (!tpl) throw new Error('Sheet ' + SHEET_NAME + ' tidak ditemukan');
+  sh = tpl.copyTo(ss).setName(name);
+  sh.getRange(FIRST_ROW, 2, LAST_ROW - FIRST_ROW + 1, 1).clearContent();
+  sh.getRange(FIRST_ROW, 4, LAST_ROW - FIRST_ROW + 1, 8).clearContent();
+  sh.getRange(FIRST_ROW, 13, LAST_ROW - FIRST_ROW + 1, 2).clearContent();
   return sh;
 }
 
-function listRows_() {
-  var values = sheet_().getRange(FIRST_ROW, 1, LAST_ROW - FIRST_ROW + 1, 14).getValues();
+function listRows_(year) {
+  var values = sheet_(year).getRange(FIRST_ROW, 1, LAST_ROW - FIRST_ROW + 1, 14).getValues();
   var rows = [];
   values.forEach(function (v, i) {
     if (!String(v[3] || '').trim()) return;
@@ -126,8 +137,8 @@ function writeRow_(sh, row, d) {
   SpreadsheetApp.flush();
 }
 
-function addRow_(d) {
-  var sh = sheet_();
+function addRow_(d, year) {
+  var sh = sheet_(year);
   var customers = sh.getRange(FIRST_ROW, 4, LAST_ROW - FIRST_ROW + 1, 1).getValues();
   for (var i = 0; i < customers.length; i++) {
     if (!String(customers[i][0] || '').trim()) {
@@ -139,10 +150,10 @@ function addRow_(d) {
   throw new Error('Tabel reservasi penuh (60 baris). Hubungi owner.');
 }
 
-function updateRow_(row, d) {
+function updateRow_(row, d, year) {
   row = Number(row);
   if (!(row >= FIRST_ROW && row <= LAST_ROW)) throw new Error('Baris tidak valid');
-  writeRow_(sheet_(), row, d);
+  writeRow_(sheet_(year), row, d);
   return row;
 }
 
