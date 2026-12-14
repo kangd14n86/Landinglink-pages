@@ -141,6 +141,7 @@ padding:12px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px
       <div style="font-weight:800;color:var(--navy)">📲 Pasang Aplikasi di HP</div>
       <p class="small" style="margin:5px 0 11px">Sekali ketuk, langsung jadi aplikasi di layar utama — tanpa buka pengaturan Chrome.</p>
       <button class="btn btn-navy" id="btnInstallLogin" style="width:100%">Install Aplikasi</button>
+      <p class="small" id="installHint" style="margin:8px 0 0">Membuka dari Chrome ya — kalau dialog belum muncul, tunggu sebentar lalu ketuk lagi.</p>
     </div>
     <p class="small" style="text-align:center;margin-top:12px">PIN diatur owner di backend. Sesi tersimpan di perangkat ini.</p>
   </section>
@@ -491,7 +492,7 @@ if (isInstalled) $("installBox").style.display = "none";
 window.addEventListener("beforeinstallprompt", e => {
   e.preventDefault(); installPrompt = e;
   $("btnInstall").style.display = "block";
-  if (!isInstalled) $("installBox").style.display = "block";
+  if (!isInstalled) $("installBox").style.display = "block"; $("installHint").textContent = "Siap install — ketuk tombolnya.";
 });
 async function doInstall(){
   if (installPrompt){
