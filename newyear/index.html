@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f2040">
 <title>Hampers &amp; New Year Reservation 2026–2027 — Lotus Garden Hotel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -12,36 +15,36 @@
 --ink:#16233c;--muted:#5a6b84;--green:#1f7a4d;--greenbg:#ddf0e4;--amber:#8a6400;--amberbg:#fff3c4;
 --red:#a93226;--redbg:#fadbd8;--line:#d5dce8;--radius:16px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:18px 16px 14px;
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.1px;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:16px 18px 13px;
 position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(15,32,64,.35)}
-header h1{margin:0;font-size:19px;color:var(--gold);letter-spacing:.3px}
-header p{margin:3px 0 0;font-size:12.5px;opacity:.88}
+header h1{margin:0;font-size:clamp(16px,4.6vw,21px);line-height:1.28;font-weight:800;color:var(--gold);letter-spacing:.4px}
+header p{margin:4px 0 0;font-size:12.5px;font-weight:500;opacity:.88}
 #demoBar{display:none;background:var(--amberbg);color:var(--amber);font-size:12.5px;font-weight:600;
 padding:8px 16px;text-align:center}
-main{max-width:980px;margin:0 auto;padding:14px 14px 96px}
+main{max-width:980px;margin:0 auto;padding:16px 14px 98px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(15,32,64,.06)}
-h2{font-size:15px;margin:0 0 12px;color:var(--navy)}
+padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(15,32,64,.07)}
+h2{font-size:16px;font-weight:800;letter-spacing:.2px;margin:0 0 14px;color:var(--navy)}
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:700px){.kpis{grid-template-columns:repeat(3,1fr)}}
 .kpi{background:var(--cream);border:1px solid #ead9a0;border-radius:14px;padding:12px;text-align:center}
-.kpi .label{font-size:10.5px;font-weight:700;letter-spacing:.6px;color:var(--muted)}
-.kpi .value{font-size:21px;font-weight:800;color:var(--navy);margin-top:3px}
+.kpi .label{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted)}
+.kpi .value{font-size:20px;font-weight:800;letter-spacing:-.3px;color:var(--navy);margin-top:4px}
 .kpi.green .value{color:var(--green)} .kpi.red .value{color:var(--red)} .kpi.amber .value{color:var(--amber)}
 .venue{margin-bottom:12px}.venue:last-child{margin-bottom:0}
-.venue .row{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px}
+.venue .row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;margin-bottom:6px}
 .venue .name{font-weight:700}.venue .info{color:var(--muted)}
 .bar{height:12px;background:#e8edf5;border-radius:99px;overflow:hidden}
 .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#e3c558);border-radius:99px;transition:width .4s}
 .bar.green>i{background:linear-gradient(90deg,var(--green),#35a86b)}
-label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:12px 0 5px}
-input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;
-font-size:15px;background:#fff;color:var(--ink);font-family:inherit}
+label{display:block;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:13px;
+font-size:15px;font-weight:500;background:#fff;color:var(--ink);font-family:inherit}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;cursor:pointer;
-border-radius:12px;padding:13px 18px;font-size:15px;font-weight:700;font-family:inherit}
+border-radius:13px;padding:14px 18px;font-size:15px;font-weight:800;letter-spacing:.2px;font-family:inherit}
 .btn-gold{background:var(--gold);color:var(--navy);width:100%}
 .btn-navy{background:var(--navy);color:#fff}
 .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
@@ -50,7 +53,7 @@ border-radius:12px;padding:13px 18px;font-size:15px;font-weight:700;font-family:
 .btn:disabled{opacity:.55;cursor:wait}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
 display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;border:none;padding:9px 2px 8px;font-size:11.5px;font-weight:700;
+nav button{flex:1;background:none;border:none;padding:9px 2px 8px;font-size:11px;font-weight:800;letter-spacing:.3px;
 color:var(--muted);cursor:pointer;font-family:inherit}
 nav button .ic{display:block;font-size:20px;margin-bottom:2px}
 nav button.active{color:var(--navy)} nav button.active .ic{transform:scale(1.12)}
@@ -61,8 +64,8 @@ padding:13px 14px;margin-bottom:10px;background:#fff}
 .rsv.TENTATIVE{border-left-color:var(--gold);background:#fffdf2}
 .rsv.CANCEL{border-left-color:var(--red);background:#fdf4f3;opacity:.75}
 .rsv .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.rsv .cust{font-weight:800;font-size:15.5px}
-.rsv .meta{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+.rsv .cust{font-weight:800;font-size:15.5px;letter-spacing:-.2px;line-height:1.35}
+.rsv .meta{font-size:12.5px;font-weight:500;color:var(--muted);margin-top:5px;line-height:1.65}
 .rsv .amt{font-weight:800;color:var(--navy);white-space:nowrap}
 .badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.4px;padding:3px 9px;border-radius:99px}
 .badge.CONFIRM{background:var(--greenbg);color:var(--green)}
