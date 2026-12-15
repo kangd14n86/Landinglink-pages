@@ -360,7 +360,7 @@ function renderList(){
     : `<div class="card empty">Belum ada reservasi yang cocok.</div>`;
 }
 function renderHampers(){
-  const h = data.filter(r=>r.venue==="HAMPERS");
+  const h = rows.filter(r=>r.venue==="HAMPERS");
   const conf = h.filter(r=>r.status==="CONFIRM");
   const gross = sum(conf, r=>r.pax*r.price);
   $("hampersKpis").innerHTML = [
