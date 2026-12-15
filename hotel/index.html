@@ -55,6 +55,10 @@ h1{font-family:"Playfair Display",serif;font-size:clamp(30px,8vw,44px);font-weig
 .btn:active{transform:scale(.97)}
 @keyframes btnPulse{0%,100%{box-shadow:0 0 0 rgba(34,197,94,0)}50%{box-shadow:0 0 20px rgba(34,197,94,.5)}}
 .bnote{font-size:12px;color:var(--mut);text-align:center;margin-top:10px}
+.bor{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px;margin:14px 0 0}
+.bor::before,.bor::after{content:"";flex:1;height:1px;background:var(--line)}
+.btn-online{display:block;width:100%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a02;font-weight:800;padding:15px;border-radius:16px;font-size:16px;text-align:center;text-decoration:none;margin-top:12px;transition:transform .15s}
+.btn-online:active{transform:scale(.97)}
 section{padding:34px 0 8px;scroll-margin-top:64px}
 .sechead{display:flex;align-items:baseline;gap:10px;padding:0 18px;margin-bottom:14px}
 .sechead h2{font-family:"Playfair Display",serif;font-size:23px;color:var(--gold2)}
@@ -217,6 +221,8 @@ body:not(.loaded) .hin{opacity:0;transform:translateY(20px)}
         <div style="grid-column:1/-1"><label for="nama">Nama (opsional)</label><input type="text" id="nama" placeholder="Nama pemesan"></div>
       </div>
       <button class="btn" id="btnBook">💬 Cek Ketersediaan via WhatsApp</button>
+      <div class="bor">atau pesan langsung online</div>
+      <a class="btn-online" href="https://is.gd/lotusbooking">🏷️ Cek Harga &amp; Pesan Online</a>
       <div class="bnote" id="bnote">Check-in mulai 14.00 · Check-out 12.00 · Konfirmasi cepat dari resepsionis</div>
     </div>
   </div>
