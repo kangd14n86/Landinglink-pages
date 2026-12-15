@@ -151,6 +151,8 @@ padding:12px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px
     <section class="view" id="view-dashboard">
       <div class="card"><h2>📊 Ringkasan</h2><div class="kpis" id="kpis"></div></div>
       <div class="card"><h2>🏨 Kapasitas Venue</h2><div id="venues"></div></div>
+      <div class="card"><h2>💳 Status Pembayaran</h2><div id="payStats"></div>
+        <p class="small">Dari reservasi CONFIRM tahun terpilih.</p></div>
       <div class="card"><h2>🏆 Pencapaian Departemen</h2><div id="deptStats"></div>
         <p class="small">Dihitung dari reservasi CONFIRM tahun terpilih.</p></div>
       <button class="btn btn-ghost" id="btnRefresh" style="width:100%">↻ Muat Ulang Data</button>
@@ -320,6 +322,14 @@ function render(){
       <div class="bar"><i style="width:${pct}%"></i></div></div>`;
   }).join("");
 
+  $("payStats").innerHTML = [["BELUM BAYAR","#dc2626"],["DP","#d97706"],["LUNAS","#16a34a"]].map(([pay,col])=>{
+    const rs = data.filter(r=>r.status==="CONFIRM" && r.payment===pay);
+    const gross = rs.reduce((a,r)=>a+ r.pax*r.price,0);
+    const share = s.gross? Math.round(gross/s.gross*100):0;
+    return `<div class="venue"><div class="row"><span class="name" style="color:${col}">${pay}</span>
+      <span class="info">${rs.length} transaksi • Gross <b>${rp(gross)}</b> • ${share}%</span></div>
+      <div class="bar"><i style="width:${share}%;background:${col}"></i></div></div>`;
+  }).join("");
   $("deptStats").innerHTML = ["FO","FB","SALES"].map(d=>{
     const rs = data.filter(r=>r.dept===d && r.status==="CONFIRM");
     const pax = rs.filter(r=>r.venue!=="HAMPERS").reduce((a,r)=>a+ +r.pax,0);
