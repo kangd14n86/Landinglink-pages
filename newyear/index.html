@@ -344,6 +344,28 @@ function render(){
 
   renderList(); renderHampers(); updateFormHints();
 }
+function waBill(r){
+  const y = currentYear();
+  const lines = [
+    "Halo Bapak/Ibu *" + r.customer + "* 🙏",
+    "",
+    "Terima kasih sudah reservasi di *Lotus Garden Hotel Kediri*.",
+    "Berikut bill pemesanan Bapak/Ibu:",
+    "━━━━━━━━━━━━━━",
+    (r.venue==="HAMPERS" ? "🎁 Hampers" : "🏨 Venue: " + r.venue),
+    "📅 " + (r.venue==="HAMPERS" ? "Hampers & New Year " + y + "–" + (y+1) : "Kamis, 31 Desember " + y),
+    (r.venue==="HAMPERS" ? "Jumlah: " + r.pax + " hampers" : "Pax: " + r.pax + " pax"),
+    "Harga: " + rp(r.price) + (r.venue==="HAMPERS" ? " / hampers" : " / pax"),
+    "*Total: " + rp(r.pax*r.price) + "*",
+    "Status: " + r.status,
+    "Pembayaran: " + (r.payment||"-"),
+    (r.note ? "Keterangan: " + r.note : ""),
+    "━━━━━━━━━━━━━━",
+    "",
+    "Mohon konfirmasinya ya Bapak/Ibu. Terima kasih banyak, sampai jumpa di Lotus Garden Hotel 🙏✨"
+  ].filter(x=>x!=="");
+  return encodeURIComponent(lines.join("\n"));
+}
 function rsvCard(r){
   const wa = String(r.phone||"").replace(/\D/g,"").replace(/^0/,"62");
   return `<div class="rsv ${esc(r.status)}">
@@ -355,7 +377,7 @@ function rsvCard(r){
       ${r.phone ? "<br>📱 "+esc(r.phone):""}${r.note ? "<br>📝 "+esc(r.note):""}</div></div>
       <div class="amt">${rp(r.pax*r.price)}</div></div>
     <div class="actions">
-      ${wa ? `<a class="btn btn-sm btn-wa" target="_blank" rel="noopener" href="https://wa.me/${wa}">💬 WhatsApp</a>`:""}
+      ${wa ? `<a class="btn btn-sm btn-wa" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${waBill(r)}">💬 WhatsApp</a>`:""}
       <button class="btn btn-sm btn-ghost" onclick="editRow(${r.row})">✏️ Edit</button>
       <button class="btn btn-sm btn-danger" onclick="deleteRow(${r.row})">🗑 Hapus</button>
     </div></div>`;
