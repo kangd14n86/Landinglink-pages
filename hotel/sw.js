@@ -1,5 +1,5 @@
 /* Lotus Garden Hotel web — service worker v1 */
-const CACHE = "lotushotel-v14";
+const CACHE = "lotushotel-v15";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./favicon.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
