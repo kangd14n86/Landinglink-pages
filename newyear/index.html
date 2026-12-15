@@ -321,7 +321,7 @@ function render(){
   }).join("");
 
   $("deptStats").innerHTML = ["FO","FB","SALES"].map(d=>{
-    const rs = rows.filter(r=>r.dept===d && r.status==="CONFIRM");
+    const rs = data.filter(r=>r.dept===d && r.status==="CONFIRM");
     const pax = rs.filter(r=>r.venue!=="HAMPERS").reduce((a,r)=>a+ +r.pax,0);
     const hamp = rs.filter(r=>r.venue==="HAMPERS").reduce((a,r)=>a+ +r.pax,0);
     const gross = rs.reduce((a,r)=>a+ r.pax*r.price,0);
@@ -360,7 +360,7 @@ function renderList(){
     : `<div class="card empty">Belum ada reservasi yang cocok.</div>`;
 }
 function renderHampers(){
-  const h = rows.filter(r=>r.venue==="HAMPERS");
+  const h = data.filter(r=>r.venue==="HAMPERS");
   const conf = h.filter(r=>r.status==="CONFIRM");
   const gross = sum(conf, r=>r.pax*r.price);
   $("hampersKpis").innerHTML = [
