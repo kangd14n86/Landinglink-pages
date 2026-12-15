@@ -2,11 +2,14 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#00274D">
 <title>Booking Lotus Garden Hotel Kediri — Pesan Kamar Langsung</title>
 <meta name="description" content="Pesan kamar Lotus Garden Hotel by WH Kediri langsung dari web resmi hotel. Cek ketersediaan & harga real-time di sistem booking resmi, atau hubungi WhatsApp hotel.">
-<link rel="icon" type="image/svg+xml" href="../hotel/favicon.svg">
-<link rel="apple-touch-icon" href="../hotel/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lotusgardenkediri.pages.dev/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="https://lotusgardenkediri.pages.dev/favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://lotusgardenkediri.pages.dev/apple-touch-icon.png">
+<link rel="manifest" href="https://lotusgardenkediri.pages.dev/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Booking Lotus Garden Hotel Kediri">
 <meta property="og:description" content="Pesan kamar langsung dari web resmi Lotus Garden Hotel by WH, Kediri. Cek ketersediaan & harga real-time.">
@@ -57,21 +60,21 @@
   .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
   .brand{font-family:'Playfair Display',serif;font-weight:700;font-size:1.05rem;color:#fff;line-height:1.2}
   .brand small{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-  .top-wa{background:var(--gold);color:var(--navy);text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 14px;border-radius:999px;white-space:nowrap}
+  .top-wa{background:var(--gold);color:var(--navy);text-decoration:none;font-weight:700;font-size:.85rem;padding:11px 16px;border-radius:999px;white-space:nowrap}
   .top-wa:hover{background:#b08d1e}
 
   /* Hero */
   .hero{position:relative;color:#fff;background:var(--navy)}
   .hero-img{width:100%;height:340px;object-fit:cover;opacity:.92}
-  .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,39,77,.25) 0%,rgba(0,39,77,.55) 55%,rgba(0,39,77,.92) 100%)}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,39,77,.38) 0%,rgba(0,39,77,.68) 45%,rgba(0,39,77,.95) 100%)}
   .hero-body{position:absolute;left:0;right:0;bottom:0;padding-bottom:64px}
-  .hero h1{color:#fff;font-size:2rem;line-height:1.15;margin-bottom:6px}
-  .hero .addr{color:#e8edf5;font-size:.92rem;margin-bottom:12px}
+  .hero h1{color:#fff;font-size:clamp(1.8rem,7vw,2.7rem);line-height:1.15;margin-bottom:6px;text-shadow:0 2px 16px rgba(0,18,38,.65)}
+  .hero .addr{color:#e8edf5;font-size:.92rem;margin-bottom:12px;text-shadow:0 1px 10px rgba(0,18,38,.7)}
   .ratings{display:flex;flex-wrap:wrap;gap:8px}
   .rating{background:rgba(255,255,255,.96);color:var(--ink);border-radius:10px;padding:6px 12px;font-size:.82rem;font-weight:600}
   .rating b{color:var(--navy);font-size:.95rem}
   .rating span{color:var(--muted);font-weight:500}
-  @media(min-width:720px){.hero-img{height:430px}.hero h1{font-size:2.7rem}}
+  @media(min-width:720px){.hero-img{height:430px}}
 
   /* Booking form */
   .book-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 34px rgba(0,39,77,.16);padding:20px;margin-top:-46px;position:relative;z-index:5}
@@ -88,6 +91,7 @@
   .btn-cek:hover{background:#b8931f}
   .btn-cek:active{transform:translateY(1px)}
   .form-note{grid-column:1/-1;font-size:.82rem;color:var(--muted);text-align:center}
+  @media(max-width:640px){.book-card{padding-bottom:64px}.wa-float{padding:12px 16px;font-size:.88rem}}
   @media(min-width:820px){.form-grid{grid-template-columns:1.3fr 1.3fr .8fr .8fr}.nights{grid-column:auto;align-self:end;padding-bottom:12px}}
 
   /* Sections */
@@ -153,17 +157,49 @@
   .info h3{font-size:1.15rem;margin-bottom:10px}
   .info ul{list-style:none;display:grid;gap:9px;font-size:.95rem}
   .info li b{color:var(--navy)}
-  .info a{font-weight:700;text-decoration:none}
+  .info a{font-weight:700;text-decoration:none;display:inline-block;padding:2px 0}
   .info a:hover{text-decoration:underline}
 
-  footer{background:var(--navy);color:#cdd9e8;margin-top:44px;padding:28px 0 96px;font-size:.88rem}
+  footer{background:var(--navy);color:#cdd9e8;margin-top:44px;padding:28px 0 calc(96px + env(safe-area-inset-bottom,0px));font-size:.88rem}
   footer .fname{font-family:'Playfair Display',serif;color:#fff;font-size:1.1rem;font-weight:700;margin-bottom:4px}
   footer a{color:var(--gold)}
 
   /* Floating WA */
-  .wa-float{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:.92rem;padding:13px 18px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.28);display:flex;align-items:center;gap:8px}
+  .wa-float{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:.92rem;padding:13px 18px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.28);display:flex;align-items:center;gap:8px}
   .wa-float:hover{background:#0e7a3e}
   .wa-float svg{width:20px;height:20px;fill:#fff;flex:none}
+
+  /* Animasi & transisi halus (15 Des 2026) */
+  .top-wa,.btn-cek,.btn-pesan,.btn-wa,.wa-float{transition:background-color .2s ease,transform .15s ease,box-shadow .2s ease}
+  .btn-cek:active,.btn-pesan:active,.btn-wa:active,.top-wa:active{transform:scale(.98)}
+  .wa-float:active{transform:scale(.96)}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .room-photo{overflow:hidden}
+  .room-photo img{transition:transform .5s ease}
+  @media(hover:hover){
+    .room-photo:hover img{transform:scale(1.04)}
+    .anim .room.reveal.in:hover{transform:translateY(-3px)}
+    .room:hover{box-shadow:0 10px 26px rgba(0,39,77,.13)}
+  }
+  .price.price-in{animation:priceIn .45s ease both}
+  @keyframes priceIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .price .loading{animation:pricePulse 1.2s ease-in-out infinite}
+  @keyframes pricePulse{0%,100%{opacity:.55}50%{opacity:1}}
+  /* Reveal saat scroll: hanya aktif bila JS menambah kelas .anim di <html>;
+     tanpa JS / tanpa IntersectionObserver konten tetap terlihat penuh. */
+  .anim .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease,box-shadow .25s ease}
+  .anim .reveal.in{opacity:1;transform:none}
+  .anim .hero-body{animation:heroUp .8s ease both}
+  .anim .topbar{animation:barDown .6s ease both}
+  .anim .wa-float{animation:waUp .6s ease .7s both}
+  @keyframes heroUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes barDown{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+  @keyframes waUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .anim .reveal{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
@@ -466,7 +502,10 @@
     ci.min = fmt(t);
     co.min = fmt(addDays(dIn, 1));
     var nights = Math.round((dOut - dIn) / 86400000);
-    nightsInfo.innerHTML = 'Durasi menginap: <b>' + nights + ' malam</b>';
+    var hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+    var bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    function tglID(d){ return hari[d.getDay()] + ', ' + d.getDate() + ' ' + bln[d.getMonth()] + ' ' + d.getFullYear(); }
+    nightsInfo.innerHTML = tglID(dIn) + ' &rarr; ' + tglID(dOut) + ' &bull; Durasi menginap: <b>' + nights + ' malam</b>';
     updatePresident(dIn, dOut);
     return { dIn: dIn, dOut: dOut };
   }
@@ -523,6 +562,7 @@
       if (!r) { c.price.hidden = true; c.price.innerHTML = ''; c.btn.disabled = false; return; }
       anyShown = true;
       c.price.hidden = false;
+      c.price.classList.remove('price-in'); void c.price.offsetWidth; c.price.classList.add('price-in');
       if (r.available > 0 && r.price_per_night) {
         c.btn.disabled = false;
         c.price.innerHTML =
@@ -593,6 +633,23 @@
   });
 
   document.getElementById('year').textContent = new Date().getFullYear();
+  // Reveal halus saat scroll (sekali jalan); konten tetap terlihat tanpa JS.
+  (function(){
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('anim');
+    var targets = document.querySelectorAll('.book-card,.sec-head,.room,.why-item,.info,.president');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    targets.forEach(function(el, i){
+      el.classList.add('reveal');
+      if (el.classList.contains('room')) el.style.transitionDelay = ((i % 3) * 70) + 'ms';
+      io.observe(el);
+    });
+  })();
 })();
 </script>
 </body>
