@@ -187,7 +187,7 @@ padding:12px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px
         <label>Customer *</label>
         <input id="inCustomer" placeholder="Nama customer / perusahaan">
         <div class="grid2">
-          <div><label>No. Telp / WA</label><input id="inPhone" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+          <div><label>No. Telp / WA *</label><input id="inPhone" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
           <div><label>Status</label><select id="inStatus"><option>CONFIRM</option>
             <option>TENTATIVE</option><option>CANCEL</option></select></div>
           <div><label id="paxLabel">Pax</label><input id="inPax" type="number" min="0" inputmode="numeric" placeholder="0"></div>
@@ -196,6 +196,14 @@ padding:12px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px
           <div><label>Departemen</label><select id="inDept"><option>FO</option><option>FB</option><option>SALES</option></select></div>
           <div><label>Payment</label><select id="inPayment"><option>BELUM BAYAR</option><option>DP</option><option>LUNAS</option></select></div>
           <div><label>Receipt By</label><input id="inReceipt" placeholder="Diterima oleh"></div>
+        </div>
+        <div id="hampersExtra" style="display:none">
+          <div class="grid2">
+            <div><label>Harga Paket Hampers</label><select id="inPaket">
+              <option value="99000">Paket Rp99.000</option><option value="110000">Paket Rp110.000</option>
+              <option value="">Lainnya (isi manual)</option></select></div>
+            <div><label>Tanggal Ambil *</label><input id="inPickup" type="date"></div>
+          </div>
         </div>
         <label>Keterangan</label>
         <textarea id="inNote" rows="2" placeholder="Catatan tambahan…"></textarea>
@@ -392,7 +400,10 @@ function renderList(){
     : `<div class="card empty">Belum ada reservasi yang cocok.</div>`;
 }
 function renderHampers(){
-  const h = data.filter(r=>r.venue==="HAMPERS");
+  const h = data.filter(r=>r.venue==="HAMPERS").sort((a,b)=>{
+    const pa=(String(a.note||"").match(/^Ambil: ([\d-]+)/)||[])[1]||"9999";
+    const pb=(String(b.note||"").match(/^Ambil: ([\d-]+)/)||[])[1]||"9999";
+    return pa<pb?-1:pa>pb?1:0; });
   const conf = h.filter(r=>r.status==="CONFIRM");
   const gross = sum(conf, r=>r.pax*r.price);
   $("hampersKpis").innerHTML = [
@@ -409,6 +420,7 @@ function renderHampers(){
 function updateFormHints(){
   const v = $("inVenue").value, s = stats();
   const isH = v === "HAMPERS";
+  $("hampersExtra").style.display = isH ? "block" : "none";
   $("paxLabel").textContent = isH ? "Jumlah Hampers" : "Pax";
   $("priceLabel").textContent = isH ? "Harga / Hampers (Rp)" : "Price / Pax (Rp)";
   $("venueHint").textContent = isH
@@ -430,12 +442,13 @@ function updateFormHints(){
   }
   warn.style.display = "none";
 }
+$("inPaket").addEventListener("change", () => { if ($("inPaket").value) { $("inPrice").value = $("inPaket").value; updateFormHints(); } });
 ["inVenue","inStatus","inPax","inPrice"].forEach(id =>
   $(id).addEventListener("input", updateFormHints));
 
 function resetForm(){
   $("inRow").value=""; $("formTitle").textContent="➕ Reservasi Baru";
-  ["inCustomer","inPhone","inPax","inPrice","inPic","inReceipt","inNote"].forEach(id=>$(id).value="");
+  ["inCustomer","inPhone","inPax","inPrice","inPic","inReceipt","inNote","inPickup"].forEach(id=>$(id).value="");
   $("inVenue").value="FOX"; $("inStatus").value="CONFIRM"; $("inPayment").value="BELUM BAYAR";
   if (session && ["FO","FB","SALES"].includes(session.dept)) $("inDept").value = session.dept;
   $("btnCancelEdit").style.display="none"; $("btnDelete").style.display="none"; updateFormHints();
@@ -446,7 +459,11 @@ window.editRow = function(row){
   $("inVenue").value=r.venue; $("inCustomer").value=r.customer||""; $("inPhone").value=r.phone||"";
   $("inStatus").value=r.status; $("inPax").value=r.pax||""; $("inPrice").value=r.price||"";
   $("inPic").value=r.pic||""; $("inDept").value=r.dept||"FO"; $("inPayment").value=r.payment||"BELUM BAYAR";
-  $("inReceipt").value=r.receipt||""; $("inNote").value=r.note||"";
+  $("inReceipt").value=r.receipt||"";
+  const pm = String(r.note||"").match(/^Ambil: (\d{4}-\d{2}-\d{2}) ?\|? ?/);
+  $("inPickup").value = pm ? pm[1] : "";
+  $("inNote").value = pm ? String(r.note).slice(pm[0].length) : (r.note||"");
+  $("inPaket").value = [99000,110000].includes(+r.price) ? String(r.price) : "";
   $("btnCancelEdit").style.display="block"; $("btnDelete").style.display="block"; updateFormHints(); showView("form");
 };
 $("btnCancelEdit").onclick = () => { resetForm(); showView("list"); };
@@ -466,6 +483,12 @@ $("btnSave").onclick = async () => {
     receipt:$("inReceipt").value.trim(), note:$("inNote").value.trim()
   };
   if (!payload.customer) return toast("Nama customer wajib diisi");
+  if (payload.phone.replace(/\D/g,"").length < 9) return toast("No. Telp / WA wajib diisi dengan benar");
+  if (payload.payment === "LUNAS" && !payload.receipt) return toast("Receipt By wajib diisi untuk pembayaran LUNAS");
+  if (payload.venue === "HAMPERS") {
+    if (!$("inPickup").value) return toast("Tanggal Ambil hampers wajib diisi");
+    payload.note = "Ambil: " + $("inPickup").value + (payload.note ? " | " + payload.note : "");
+  }
   if (payload.pax <= 0) return toast("Pax / jumlah hampers wajib diisi");
   const btn = $("btnSave"); btn.disabled = true; btn.textContent = "Menyimpan…";
   try {
