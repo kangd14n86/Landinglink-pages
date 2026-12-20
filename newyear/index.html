@@ -6,11 +6,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#0f2040">
-<title>Hampers dan Dinner New Year 2026–2027 — Lotus Garden Hotel</title>
+<title>Hampers &amp; Dinner New Year 2026–2027 — Lotus Garden Hotel</title>
 <meta name="description" content="Aplikasi reservasi hampers & malam tahun baru Lotus Garden Hotel Kediri — Kamis, 31 Desember 2026.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lotus Garden Hotel">
-<meta property="og:title" content="🎁 Hampers dan Dinner New Year 2026–2027">
+<meta property="og:title" content="🎁 Hampers &amp; Dinner New Year 2026–2027">
 <meta property="og:description" content="Web App Reservasi hampers & malam tahun baru Lotus Garden Hotel Kediri — Kamis, 31 Desember 2026.">
 <meta property="og:image" content="https://lh3.googleusercontent.com/d/1ZrDYoHI2lbOYXQEwo-O1-J3V-UWWSf1w=w1200">
 <meta name="twitter:card" content="summary_large_image">
@@ -116,7 +116,7 @@ padding:12px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px
     <div class="head-ic">🎁</div>
     <div class="head-tx">
       <div class="eyebrow">Lotus Garden Hotel</div>
-      <h1>Hampers dan Dinner New Year <span class="yr" id="yrLabel" title="Ketuk untuk ganti tahun">2026–2027 ▾</span></h1>
+      <h1>Hampers &amp; Dinner New Year <span class="yr" id="yrLabel" title="Ketuk untuk ganti tahun">2026–2027 ▾</span></h1>
       <p id="eventDate">Reservation • Kamis, 31 Desember 2026</p>
     </div>
     <span id="whoami"></span>
@@ -128,7 +128,7 @@ padding:12px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px
   <!-- LOGIN -->
   <section id="login" class="card">
     <h2>🔐 Masuk Tim Reservasi</h2>
-    <p class="small" style="margin:-6px 0 4px">Web App Reservasi hampers dan dinner malam tahun baru Lotus Garden Hotel Kediri — Kamis, 31 Desember 2026. Data langsung masuk spreadsheet, terpisah per tahun.</p>
+    <p class="small" style="margin:-6px 0 4px">Web App Reservasi hampers & dinner malam tahun baru Lotus Garden Hotel Kediri — Kamis, 31 Desember 2026. Data langsung masuk spreadsheet, terpisah per tahun.</p>
     <label>Departemen</label>
     <select id="loginDept">
       <option>FO</option><option>FB</option><option>SALES</option><option>FOX</option>
@@ -236,7 +236,7 @@ padding:12px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px
   <button data-view="dashboard" class="active"><span class="ic">📊</span>Dashboard</button>
   <button data-view="list"><span class="ic">📋</span>Reservasi</button>
   <button data-view="form"><span class="ic">➕</span>Baru</button>
-  <button data-view="hampers"><span class="ic">🎁</span>Hampers</button>
+  <button data-view="hampers"><span class="ic">📈</span>Laporan</button>
 </nav>
 <div id="toast"></div>
 
@@ -368,7 +368,7 @@ function waBill(r){
     "Berikut bill pemesanan Bapak/Ibu:",
     "━━━━━━━━━━━━━━",
     (r.venue==="HAMPERS" ? "🎁 Hampers" : "🏨 Venue: " + r.venue),
-    "📅 " + (r.venue==="HAMPERS" ? "Hampers dan Dinner New Year " + y + "–" + (y+1) : "Kamis, 31 Desember " + y),
+    "📅 " + (r.venue==="HAMPERS" ? "Hampers & Dinner New Year " + y + "–" + (y+1) : "Kamis, 31 Desember " + y),
     (r.venue==="HAMPERS" ? "Jumlah: " + r.pax + " hampers" : "Pax: " + r.pax + " pax"),
     "Harga: " + rp(r.price) + (r.venue==="HAMPERS" ? " / hampers" : " / pax"),
     "*Total: " + rp(r.pax*r.price) + "*",
@@ -638,7 +638,7 @@ function applyYear(y){
   const d=new Date(y,11,31);
   $("yrLabel").textContent=y+"–"+(y+1)+" ▾";
   $("eventDate").textContent="Reservation • "+hari[d.getDay()]+", 31 Desember "+y;
-  document.title="Hampers dan Dinner New Year "+y+"–"+(y+1)+" — Lotus Garden Hotel";
+  document.title="Hampers & Dinner New Year "+y+"–"+(y+1)+" — Lotus Garden Hotel";
   localStorage.setItem("nyYear",String(y));
 }
 applyYear(parseInt(localStorage.getItem("nyYear")||"2026",10)||2026);
