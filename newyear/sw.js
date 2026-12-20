@@ -1,4 +1,4 @@
-const CACHE = "ny-reservation-v23";
+const CACHE = "ny-reservation-v24";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "icon.svg"];
 
 self.addEventListener("install", e => {
