@@ -6,11 +6,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#0f2040">
-<title>Web App Reservation Hampers &amp; New Year 2026–2027 — Lotus Garden Hotel</title>
+<title>Hampers dan Dinner New Year 2026–2027 — Lotus Garden Hotel</title>
 <meta name="description" content="Aplikasi reservasi hampers & malam tahun baru Lotus Garden Hotel Kediri — Kamis, 31 Desember 2026.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lotus Garden Hotel">
-<meta property="og:title" content="🎁 Web App Reservation Hampers &amp; New Year 2026–2027">
+<meta property="og:title" content="🎁 Hampers dan Dinner New Year 2026–2027">
 <meta property="og:description" content="Web App Reservasi hampers & malam tahun baru Lotus Garden Hotel Kediri — Kamis, 31 Desember 2026.">
 <meta property="og:image" content="https://lh3.googleusercontent.com/d/1ZrDYoHI2lbOYXQEwo-O1-J3V-UWWSf1w=w1200">
 <meta name="twitter:card" content="summary_large_image">
@@ -116,7 +116,7 @@ padding:12px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px
     <div class="head-ic">🎁</div>
     <div class="head-tx">
       <div class="eyebrow">Lotus Garden Hotel</div>
-      <h1>Hampers &amp; New Year <span class="yr" id="yrLabel" title="Ketuk untuk ganti tahun">2026–2027 ▾</span></h1>
+      <h1>Hampers dan Dinner New Year <span class="yr" id="yrLabel" title="Ketuk untuk ganti tahun">2026–2027 ▾</span></h1>
       <p id="eventDate">Reservation • Kamis, 31 Desember 2026</p>
     </div>
     <span id="whoami"></span>
@@ -128,7 +128,7 @@ padding:12px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px
   <!-- LOGIN -->
   <section id="login" class="card">
     <h2>🔐 Masuk Tim Reservasi</h2>
-    <p class="small" style="margin:-6px 0 4px">Web App Reservasi hampers &amp; malam tahun baru Lotus Garden Hotel Kediri — Kamis, 31 Desember 2026. Data langsung masuk spreadsheet, terpisah per tahun.</p>
+    <p class="small" style="margin:-6px 0 4px">Web App Reservasi hampers dan dinner malam tahun baru Lotus Garden Hotel Kediri — Kamis, 31 Desember 2026. Data langsung masuk spreadsheet, terpisah per tahun.</p>
     <label>Departemen</label>
     <select id="loginDept">
       <option>FO</option><option>FB</option><option>SALES</option><option>FOX</option>
@@ -165,10 +165,11 @@ padding:12px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px
     <!-- LIST -->
     <section class="view" id="view-list">
       <div class="topbar"><h2>📋 Reservasi</h2><span class="small" id="listCount"></span></div>
+      <div id="venueChips" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"></div>
       <div class="filters">
         <input class="full" id="fSearch" type="search" placeholder="🔎 Cari customer / PIC / WA…">
         <select id="fVenue"><option value="">Semua Venue &amp; Product</option><option>FOX</option><option>BALL ROOM</option>
-          <option>VIP</option><option>TERATAI</option><option>HAMPERS</option></select>
+          <option>TERATAI</option><option>HAMPERS</option></select>
         <select id="fStatus"><option value="">Semua Status</option><option>CONFIRM</option>
           <option>TENTATIVE</option><option>CANCEL</option></select>
       </div>
@@ -181,7 +182,7 @@ padding:12px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px
         <h2 id="formTitle">➕ Reservasi Baru</h2>
         <input type="hidden" id="inRow">
         <label>Venue &amp; Product</label>
-        <select id="inVenue"><option>FOX</option><option>BALL ROOM</option><option>VIP</option>
+        <select id="inVenue"><option>FOX</option><option>BALL ROOM</option>
           <option>TERATAI</option><option>HAMPERS</option></select>
         <p class="small" id="venueHint"></p>
         <label>Customer *</label>
@@ -241,7 +242,9 @@ padding:12px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px
    Selama masih "GANTI_...", aplikasi berjalan MODE DEMO. */
 const GAS_URL = "https://script.google.com/macros/s/AKfycbyhQ2fD2-qfbSHikynbaftsqo73n85FfL21Ao_UvicykQBgPRBKGGC-c_dPSCTXZAhJaA/exec";
 const BUDGET_TARGET = 3500;
-const VENUES = {"FOX":60,"BALL ROOM":150,"VIP":50,"TERATAI":50};
+const VENUES_ALL = {"FOX":60,"BALL ROOM":150,"VIP":50,"TERATAI":50};
+const HIDDEN_VENUES = ["VIP"];
+const VENUES = Object.fromEntries(Object.entries(VENUES_ALL).filter(([v])=>!HIDDEN_VENUES.includes(v)));
 const DEMO = GAS_URL.indexOf("GANTI") === 0;
 
 /* ================= STATE ================= */
@@ -297,7 +300,7 @@ function demoApi(action, p){
 const sum = (rows, f) => rows.reduce((a,r)=>a+(Number(f(r))||0),0);
 function stats(){
   const conf = data.filter(r=>r.status==="CONFIRM");
-  const confVenue = conf.filter(r=>r.venue!=="HAMPERS");
+  const confVenue = conf.filter(r=>r.venue!=="HAMPERS" && !HIDDEN_VENUES.includes(r.venue));
   const capTotal = Object.values(VENUES).reduce((a,b)=>a+b,0);
   return {
     confirmPax: sum(confVenue, r=>r.pax),
@@ -350,7 +353,7 @@ function render(){
       <div class="bar green"><i style="width:${share}%"></i></div></div>`;
   }).join("");
 
-  renderList(); renderHampers(); updateFormHints();
+  renderChips(); renderList(); renderHampers(); updateFormHints();
 }
 function waBill(r){
   const y = currentYear();
@@ -361,7 +364,7 @@ function waBill(r){
     "Berikut bill pemesanan Bapak/Ibu:",
     "━━━━━━━━━━━━━━",
     (r.venue==="HAMPERS" ? "🎁 Hampers" : "🏨 Venue: " + r.venue),
-    "📅 " + (r.venue==="HAMPERS" ? "Hampers & New Year " + y + "–" + (y+1) : "Kamis, 31 Desember " + y),
+    "📅 " + (r.venue==="HAMPERS" ? "Hampers dan Dinner New Year " + y + "–" + (y+1) : "Kamis, 31 Desember " + y),
     (r.venue==="HAMPERS" ? "Jumlah: " + r.pax + " hampers" : "Pax: " + r.pax + " pax"),
     "Harga: " + rp(r.price) + (r.venue==="HAMPERS" ? " / hampers" : " / pax"),
     "*Total: " + rp(r.pax*r.price) + "*",
@@ -521,6 +524,13 @@ function showView(name){
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => showView(b.dataset.view));
 ["fSearch","fVenue","fStatus"].forEach(id => $(id).addEventListener("input", renderList));
+function renderChips(){
+  const cur = $("fVenue").value;
+  $("venueChips").innerHTML = ["",...Object.keys(VENUES),"HAMPERS"].map(v=>
+    `<button class="btn btn-sm ${v===cur?"btn-gold":"btn-ghost"}" onclick="chipVenue('${v}')">${v||"Semua"}</button>`).join("");
+}
+window.chipVenue = function(v){ $("fVenue").value=v; renderChips(); renderList(); };
+$("fVenue").addEventListener("input", renderChips);
 
 async function load(){
   const res = await api("list");
@@ -584,7 +594,7 @@ function applyYear(y){
   const d=new Date(y,11,31);
   $("yrLabel").textContent=y+"–"+(y+1)+" ▾";
   $("eventDate").textContent="Reservation • "+hari[d.getDay()]+", 31 Desember "+y;
-  document.title="Web App Reservation Hampers & New Year "+y+"–"+(y+1)+" — Lotus Garden Hotel";
+  document.title="Hampers dan Dinner New Year "+y+"–"+(y+1)+" — Lotus Garden Hotel";
   localStorage.setItem("nyYear",String(y));
 }
 applyYear(parseInt(localStorage.getItem("nyYear")||"2026",10)||2026);
