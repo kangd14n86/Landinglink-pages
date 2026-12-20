@@ -222,6 +222,9 @@ padding:12px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px
 
     <!-- HAMPERS -->
     <section class="view" id="view-hampers">
+      <div class="card"><h2>🍽️ Laporan Dinner</h2><div class="kpis" id="dinnerKpis"></div><div id="dinnerVenues"></div></div>
+      <div class="topbar"><h2>Daftar Transaksi Dinner</h2><span class="small" id="dinnerCount"></span></div>
+      <div id="dinnerList"></div>
       <div class="card"><h2>🎁 Laporan Hampers</h2><div class="kpis" id="hampersKpis"></div></div>
       <div class="topbar"><h2>Daftar Transaksi Hampers</h2><span class="small" id="hampersCount"></span></div>
       <div id="hampersList"></div>
@@ -420,6 +423,24 @@ function renderList(){
     : `<div class="card empty">Belum ada reservasi yang cocok.</div>`;
 }
 function renderHampers(){
+  const dn = data.filter(r=>r.venue!=="HAMPERS" && !HIDDEN_VENUES.includes(r.venue));
+  const dconf = dn.filter(r=>r.status==="CONFIRM");
+  const dgross = sum(dconf, r=>r.pax*r.price);
+  $("dinnerKpis").innerHTML = [
+    ["TRANSAKSI CONFIRM", dconf.length+" transaksi","green"],
+    ["TOTAL PAX", sum(dconf,r=>r.pax)+" pax",""],
+    ["GROSS", rp(dgross),""],["NETT", rp(dgross/1.21),""]
+  ].map(([l,v,c])=>`<div class="kpi ${c}"><div class="label">${l}</div><div class="value">${v}</div></div>`).join("");
+  $("dinnerVenues").innerHTML = Object.entries(VENUES).map(([v,cap])=>{
+    const rs = dconf.filter(r=>r.venue===v), used = sum(rs,r=>r.pax);
+    const pct = cap? Math.min(100, used/cap*100):0;
+    return `<div class="venue"><div class="row"><span class="name">🍽️ ${v}</span>
+      <span class="info"><b>${used}</b>/${cap} pax • ${rs.length} transaksi • ${rp(sum(rs,r=>r.pax*r.price))}</span></div>
+      <div class="bar green"><i style="width:${pct}%"></i></div></div>`;
+  }).join("");
+  $("dinnerCount").textContent = dn.length + " transaksi";
+  $("dinnerList").innerHTML = dn.length ? dn.map(rsvCard).join("")
+    : `<div class="card empty">Belum ada data dinner.</div>`;
   const h = data.filter(r=>r.venue==="HAMPERS").sort((a,b)=>{
     const pa=(String(a.note||"").match(/^Ambil: ([\d-]+)/)||[])[1]||"9999";
     const pb=(String(b.note||"").match(/^Ambil: ([\d-]+)/)||[])[1]||"9999";
