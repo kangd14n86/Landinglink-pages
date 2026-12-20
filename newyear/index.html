@@ -570,9 +570,16 @@ window.chipVenue = function(v){ $("fVenue").value=v; renderChips(); renderList()
 $("fVenue").addEventListener("input", renderChips);
 
 async function load(){
-  const res = await api("list");
-  data = (res.rows||[]).filter(r=>r.customer);
+  let lastErr;
+  for (let i=0;i<3;i++){
+    try {
+      const res = await api("list");
+      data = (res.rows||[]).filter(r=>r.customer);
+      render(); return;
+    } catch(e){ lastErr=e; await new Promise(r=>setTimeout(r,1500)); }
+  }
   render();
+  throw lastErr || new Error("Gagal memuat data");
 }
 $("btnRefresh").onclick = async () => {
   try { await load(); toast("Data terbaru dimuat"); } catch(e){ toast("❌ "+e.message); }
