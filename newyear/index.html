@@ -201,8 +201,8 @@ padding:12px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px
         </div>
         <div id="hampersExtra" style="display:none">
           <div class="grid2">
-            <div><label>Harga Paket Hampers</label><select id="inPaket">
-              <option value="99000">Paket Rp99.000</option><option value="110000">Paket Rp110.000</option>
+            <div><label>Produk Hampers</label><select id="inPaket">
+              <option value="110000">Chicken Wellington — Rp110.000</option><option value="99000">Hampers Rollcake — Rp99.000</option>
               <option value="">Lainnya (isi manual)</option></select></div>
             <div><label>Tanggal Ambil *</label><input id="inPickup" type="date"></div>
           </div>
@@ -503,7 +503,7 @@ window.editRow = function(row){
   $("inReceipt").value=r.receipt||"";
   const pm = String(r.note||"").match(/^Ambil: (\d{4}-\d{2}-\d{2}) ?\|? ?/);
   $("inPickup").value = pm ? pm[1] : "";
-  $("inNote").value = pm ? String(r.note).slice(pm[0].length) : (r.note||"");
+  $("inNote").value = (pm ? String(r.note).slice(pm[0].length) : (r.note||"")).replace(/^(Chicken Wellington|Hampers Rollcake) ?\|? ?/,"");
   $("inPaket").value = [99000,110000].includes(+r.price) ? String(r.price) : "";
   $("btnCancelEdit").style.display="block"; $("btnDelete").style.display="block"; updateFormHints(); showView("form");
 };
@@ -539,7 +539,8 @@ $("btnSave").onclick = async () => {
   if (payload.payment === "LUNAS" && !payload.receipt) return toast("Receipt By wajib diisi untuk pembayaran LUNAS");
   if (payload.venue === "HAMPERS") {
     if (!$("inPickup").value) return toast("Tanggal Ambil hampers wajib diisi");
-    payload.note = "Ambil: " + $("inPickup").value + (payload.note ? " | " + payload.note : "");
+    const produk = $("inPaket").value==="110000" ? "Chicken Wellington" : $("inPaket").value==="99000" ? "Hampers Rollcake" : "";
+    payload.note = "Ambil: " + $("inPickup").value + (produk ? " | " + produk : "") + (payload.note ? " | " + payload.note : "");
   }
   if (payload.pax <= 0) return toast("Pax / jumlah hampers wajib diisi");
   const btn = $("btnSave"); btn.disabled = true; btn.textContent = "Menyimpan…";
