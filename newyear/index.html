@@ -225,7 +225,7 @@ padding:12px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px
       <div class="card"><h2>🍽️ Laporan Dinner</h2><div class="kpis" id="dinnerKpis"></div><div id="dinnerVenues"></div></div>
       <div class="topbar"><h2>Daftar Transaksi Dinner</h2><span class="small" id="dinnerCount"></span></div>
       <div id="dinnerList"></div>
-      <div class="card"><h2>🎁 Laporan Hampers</h2><div class="kpis" id="hampersKpis"></div></div>
+      <div class="card"><h2>🎁 Laporan Hampers</h2><div class="kpis" id="hampersKpis"></div><div id="hampersProduk"></div></div>
       <div class="topbar"><h2>Daftar Transaksi Hampers</h2><span class="small" id="hampersCount"></span></div>
       <div id="hampersList"></div>
     </section>
@@ -452,6 +452,13 @@ function renderHampers(){
     ["TOTAL HAMPERS", sum(conf,r=>r.pax)+" hampers",""],
     ["GROSS", rp(gross),""],["NETT", rp(gross/1.21),""]
   ].map(([l,v,c])=>`<div class="kpi ${c}"><div class="label">${l}</div><div class="value">${v}</div></div>`).join("");
+  const produkOf = r => /Chicken Wellington/.test(r.note||"")||+r.price===110000 ? "🍗 Chicken Wellington"
+    : /Hampers Rollcake/.test(r.note||"")||+r.price===99000 ? "🍰 Hampers Rollcake" : "🎁 Lainnya";
+  $("hampersProduk").innerHTML = ["🍗 Chicken Wellington","🍰 Hampers Rollcake","🎁 Lainnya"].map(nm=>{
+    const rs = hconf.filter(r=>produkOf(r)===nm);
+    return `<div class="venue"><div class="row"><span class="name">${nm}</span>
+      <span class="info"><b>${sum(rs,r=>r.pax)}</b> hampers • ${rs.length} transaksi • ${rp(sum(rs,r=>r.pax*r.price))}</span></div></div>`;
+  }).join("");
   $("hampersCount").textContent = h.length + " transaksi";
   $("hampersList").innerHTML = h.length ? h.map(rsvCard).join("")
     : `<div class="card empty">Belum ada data hampers.</div>`;
