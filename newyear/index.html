@@ -455,7 +455,7 @@ function renderHampers(){
   const produkOf = r => /Chicken Wellington/.test(r.note||"")||+r.price===110000 ? "🍗 Chicken Wellington"
     : /Hampers Rollcake/.test(r.note||"")||+r.price===99000 ? "🍰 Hampers Rollcake" : "🎁 Lainnya";
   $("hampersProduk").innerHTML = ["🍗 Chicken Wellington","🍰 Hampers Rollcake","🎁 Lainnya"].map(nm=>{
-    const rs = hconf.filter(r=>produkOf(r)===nm);
+    const rs = conf.filter(r=>produkOf(r)===nm);
     return `<div class="venue"><div class="row"><span class="name">${nm}</span>
       <span class="info"><b>${sum(rs,r=>r.pax)}</b> hampers • ${rs.length} transaksi • ${rp(sum(rs,r=>r.pax*r.price))}</span></div></div>`;
   }).join("");
