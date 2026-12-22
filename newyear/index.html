@@ -385,10 +385,10 @@ function rsvCard(r){
   const wa = String(r.phone||"").replace(/\D/g,"").replace(/^0/,"62");
   return `<div class="rsv ${esc(r.status)}">
     <div class="top"><div><span class="cust">${esc(r.customer)}</span><br>
-      <span class="badge venue-b">${esc(r.venue)}</span> <span class="badge ${esc(r.status)}">${esc(r.status)}</span>${r.venue==="HAMPERS" ? ` <span class="badge" style="background:#fdf3d7;color:#8a6d1a">${/Chicken Wellington/.test(r.note||"")||+r.price===110000 ? "🍗 Chicken Wellington" : /Hampers Rollcake/.test(r.note||"")||+r.price===99000 ? "🍰 Hampers Rollcake" : "🎁 Lainnya"}</span>` : ""}
+      <span class="badge venue-b">${esc(r.venue)}</span> <span class="badge ${esc(r.status)}">${esc(r.status)}</span> <span class="badge" style="background:${r.payment==="LUNAS"?"#16a34a":r.payment==="DP"?"#f59e0b":"#dc2626"};color:#fff">${r.payment==="LUNAS"?"✅ LUNAS":r.payment==="DP"?"🟡 DP":"🔴 BELUM BAYAR"}</span>${r.venue==="HAMPERS" ? ` <span class="badge" style="background:#fdf3d7;color:#8a6d1a">${/Chicken Wellington/.test(r.note||"")||+r.price===110000 ? "🍗 Chicken Wellington" : /Hampers Rollcake/.test(r.note||"")||+r.price===99000 ? "🍰 Hampers Rollcake" : "🎁 Lainnya"}</span>` : ""}
       <div class="meta">${r.venue==="HAMPERS" ? r.pax+" hampers" : r.pax+" pax"} × ${rp(r.price)}
       ${r.pic ? " • PIC "+esc(r.pic):""}${r.dept ? " • "+esc(r.dept):""}
-      ${r.payment ? " • "+esc(r.payment):""}${r.receipt ? " • Receipt "+esc(r.receipt):""}
+      ${r.receipt ? " • Receipt "+esc(r.receipt):""}
       ${r.phone ? "<br>📱 "+esc(r.phone):""}${r.note ? "<br>📝 "+esc(r.note):""}</div></div>
       <div class="amt">${rp(r.pax*r.price)}</div></div>
     <div class="actions">
