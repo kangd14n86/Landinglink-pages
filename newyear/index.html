@@ -210,6 +210,10 @@ padding:12px;text-align:center;font-weight:800;color:var(--navy);margin-top:14px
         <label>Keterangan</label>
         <textarea id="inNote" rows="2" placeholder="Catatan tambahan…"></textarea>
         <div class="warn" id="capWarn"></div>
+        <div class="grid2" id="anakExtra">
+          <div><label>Tambahan Anak</label><input id="inAnak" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+          <div><label>Harga / Anak (Rp)</label><input id="inAnakPrice" type="number" min="0" inputmode="numeric" value="45000"></div>
+        </div>
         <div class="amount-preview" id="amountPreview">Amount: Rp0</div>
         <div style="height:14px"></div>
         <button class="btn btn-gold" id="btnSave">💾 Simpan Reservasi</button>
@@ -302,6 +306,8 @@ function demoApi(action, p){
 
 /* ================= HITUNGAN ================= */
 const sum = (rows, f) => rows.reduce((a,r)=>a+(Number(f(r))||0),0);
+const anakOf = r => { const m = String(r.note||"").match(/Add anak: (\d+) x (\d+)/); return m ? {n:+m[1], price:+m[2]} : {n:0, price:45000}; };
+const amt = r => (Number(r.pax)||0)*(Number(r.price)||0) + anakOf(r).n*anakOf(r).price;
 function stats(){
   const conf = data.filter(r=>r.status==="CONFIRM");
   const confVenue = conf.filter(r=>r.venue!=="HAMPERS" && !HIDDEN_VENUES.includes(r.venue));
@@ -312,9 +318,9 @@ function stats(){
     cancelPax: sum(data.filter(r=>r.status==="CANCEL"&&r.venue!=="HAMPERS"), r=>r.pax),
     sisa: capTotal - sum(confVenue, r=>r.pax),
     hampersQty: sum(conf.filter(r=>r.venue==="HAMPERS"), r=>r.pax),
-    hampersGross: sum(conf.filter(r=>r.venue==="HAMPERS"), r=>r.pax*r.price),
-    gross: sum(conf, r=>r.pax*r.price),
-    nett: sum(conf, r=>r.pax*r.price)/1.21,
+    hampersGross: sum(conf.filter(r=>r.venue==="HAMPERS"), r=>amt(r)),
+    gross: sum(conf, r=>amt(r)),
+    nett: sum(conf, r=>amt(r))/1.21,
     venueUsed: v => sum(conf.filter(r=>r.venue===v), r=>r.pax),
     deptPax: d => sum(conf.filter(r=>r.dept===d), r=>r.pax)
   };
@@ -339,7 +345,7 @@ function render(){
 
   $("payStats").innerHTML = [["BELUM BAYAR","#dc2626"],["DP","#d97706"],["LUNAS","#16a34a"]].map(([pay,col])=>{
     const rs = data.filter(r=>r.status==="CONFIRM" && r.payment===pay);
-    const gross = rs.reduce((a,r)=>a+ r.pax*r.price,0);
+    const gross = rs.reduce((a,r)=>a+ amt(r),0);
     const share = s.gross? Math.round(gross/s.gross*100):0;
     return `<div class="venue"><div class="row"><span class="name" style="color:${col}">${pay}</span>
       <span class="info">${rs.length} transaksi • Gross <b>${rp(gross)}</b> • ${share}%</span></div>
@@ -349,7 +355,7 @@ function render(){
     const rs = data.filter(r=>r.dept===d && r.status==="CONFIRM");
     const pax = rs.filter(r=>r.venue!=="HAMPERS").reduce((a,r)=>a+ +r.pax,0);
     const hamp = rs.filter(r=>r.venue==="HAMPERS").reduce((a,r)=>a+ +r.pax,0);
-    const gross = rs.reduce((a,r)=>a+ r.pax*r.price,0);
+    const gross = rs.reduce((a,r)=>a+ amt(r),0);
     const share = s.gross? Math.round(gross/s.gross*100):0;
     return `<div class="venue"><div class="row"><span class="name">${d}</span>
       <span class="info"><b>${pax}</b> pax • <b>${hamp}</b> hampers • ${rs.length} transaksi</span></div>
@@ -371,7 +377,7 @@ function waBill(r){
     "📅 " + (r.venue==="HAMPERS" ? "Hampers & Dinner New Year " + y + "–" + (y+1) : "Kamis, 31 Desember " + y),
     (r.venue==="HAMPERS" ? "Jumlah: " + r.pax + " hampers" : "Pax: " + r.pax + " pax"),
     "Harga: " + rp(r.price) + (r.venue==="HAMPERS" ? " / hampers" : " / pax"),
-    "*Total: " + rp(r.pax*r.price) + "*",
+    "*Total: " + rp(amt(r)) + "*",
     "Status: " + r.status,
     "Pembayaran: " + (r.payment||"-"),
     (r.note ? "Keterangan: " + r.note : ""),
@@ -389,8 +395,8 @@ function rsvCard(r){
       <div class="meta">${r.venue==="HAMPERS" ? r.pax+" hampers" : r.pax+" pax"} × ${rp(r.price)}
       ${r.pic ? " • PIC "+esc(r.pic):""}${r.dept ? " • "+esc(r.dept):""}
       ${r.receipt ? " • Receipt "+esc(r.receipt):""}
-      ${r.phone ? "<br>📱 "+esc(r.phone):""}${r.note ? "<br>📝 "+esc(r.note):""}</div></div>
-      <div class="amt">${rp(r.pax*r.price)}</div></div>
+      ${anakOf(r).n ? "<br>🧒 +"+anakOf(r).n+" anak × "+rp(anakOf(r).price):""}${r.phone ? "<br>📱 "+esc(r.phone):""}${r.note ? "<br>📝 "+esc(r.note):""}</div></div>
+      <div class="amt">${rp(amt(r))}</div></div>
     <div class="actions">
       ${wa ? `<a class="btn btn-sm btn-wa" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${waBill(r)}">💬 WhatsApp</a>`
            : `<button class="btn btn-sm btn-wa" onclick="isiWa(${r.row})">💬 Isi No WA</button>`}
@@ -425,7 +431,7 @@ function renderList(){
 function renderHampers(){
   const dn = data.filter(r=>r.venue!=="HAMPERS" && !HIDDEN_VENUES.includes(r.venue));
   const dconf = dn.filter(r=>r.status==="CONFIRM");
-  const dgross = sum(dconf, r=>r.pax*r.price);
+  const dgross = sum(dconf, r=>amt(r));
   $("dinnerKpis").innerHTML = [
     ["TRANSAKSI CONFIRM", dconf.length+" transaksi","green"],
     ["TOTAL PAX", sum(dconf,r=>r.pax)+" pax",""],
@@ -435,7 +441,7 @@ function renderHampers(){
     const rs = dconf.filter(r=>r.venue===v), used = sum(rs,r=>r.pax);
     const pct = cap? Math.min(100, used/cap*100):0;
     return `<div class="venue"><div class="row"><span class="name">🍽️ ${v}</span>
-      <span class="info"><b>${used}</b>/${cap} pax • ${rs.length} transaksi • ${rp(sum(rs,r=>r.pax*r.price))}</span></div>
+      <span class="info"><b>${used}</b>/${cap} pax • ${rs.length} transaksi • ${rp(sum(rs,r=>amt(r)))}</span></div>
       <div class="bar green"><i style="width:${pct}%"></i></div></div>`;
   }).join("");
   $("dinnerCount").textContent = dn.length + " transaksi";
@@ -446,7 +452,7 @@ function renderHampers(){
     const pb=(String(b.note||"").match(/^Ambil: ([\d-]+)/)||[])[1]||"9999";
     return pa<pb?-1:pa>pb?1:0; });
   const conf = h.filter(r=>r.status==="CONFIRM");
-  const gross = sum(conf, r=>r.pax*r.price);
+  const gross = sum(conf, r=>amt(r));
   $("hampersKpis").innerHTML = [
     ["TRANSAKSI CONFIRM", conf.length+" transaksi","green"],
     ["TOTAL HAMPERS", sum(conf,r=>r.pax)+" hampers",""],
@@ -457,7 +463,7 @@ function renderHampers(){
   $("hampersProduk").innerHTML = ["🍗 Chicken Wellington","🍰 Hampers Rollcake","🎁 Lainnya"].map(nm=>{
     const rs = conf.filter(r=>produkOf(r)===nm);
     return `<div class="venue"><div class="row"><span class="name">${nm}</span>
-      <span class="info"><b>${sum(rs,r=>r.pax)}</b> hampers • ${rs.length} transaksi • ${rp(sum(rs,r=>r.pax*r.price))}</span></div></div>`;
+      <span class="info"><b>${sum(rs,r=>r.pax)}</b> hampers • ${rs.length} transaksi • ${rp(sum(rs,r=>amt(r)))}</span></div></div>`;
   }).join("");
   $("hampersCount").textContent = h.length + " transaksi";
   $("hampersList").innerHTML = h.length ? h.map(rsvCard).join("")
@@ -469,13 +475,15 @@ function updateFormHints(){
   const v = $("inVenue").value, s = stats();
   const isH = v === "HAMPERS";
   $("hampersExtra").style.display = isH ? "block" : "none";
+  $("anakExtra").style.display = isH ? "none" : "grid";
   $("paxLabel").textContent = isH ? "Jumlah Hampers" : "Pax";
   $("priceLabel").textContent = isH ? "Harga / Hampers (Rp)" : "Price / Pax (Rp)";
   $("venueHint").textContent = isH
     ? "🎁 Take away — tidak mengurangi kapasitas venue."
     : `Kapasitas ${VENUES[v]} • terisi ${s.venueUsed(v)} • sisa ${VENUES[v]-s.venueUsed(v)} pax`;
   const pax = Number($("inPax").value)||0, price = Number($("inPrice").value)||0;
-  $("amountPreview").textContent = "Amount: " + rp(pax*price);
+  const anak = isH ? 0 : (Number($("inAnak").value)||0), anakPrice = Number($("inAnakPrice").value)||0;
+  $("amountPreview").textContent = "Amount: " + rp(pax*price + anak*anakPrice) + (anak ? ` (termasuk ${anak} anak × ${rp(anakPrice)})` : "");
   const warn = $("capWarn");
   if (!isH && $("inStatus").value==="CONFIRM"){
     const editRowNo = Number($("inRow").value)||0;
@@ -491,12 +499,13 @@ function updateFormHints(){
   warn.style.display = "none";
 }
 $("inPaket").addEventListener("change", () => { if ($("inPaket").value) { $("inPrice").value = $("inPaket").value; updateFormHints(); } });
-["inVenue","inStatus","inPax","inPrice"].forEach(id =>
+["inVenue","inStatus","inPax","inPrice","inAnak","inAnakPrice"].forEach(id =>
   $(id).addEventListener("input", updateFormHints));
 
 function resetForm(){
   $("inRow").value=""; $("formTitle").textContent="➕ Reservasi Baru";
-  ["inCustomer","inPhone","inPax","inPrice","inPic","inReceipt","inNote","inPickup"].forEach(id=>$(id).value="");
+  ["inCustomer","inPhone","inPax","inPrice","inPic","inReceipt","inNote","inPickup","inAnak"].forEach(id=>$(id).value="");
+  $("inAnakPrice").value = 45000;
   $("inVenue").value="FOX"; $("inStatus").value="CONFIRM"; $("inPayment").value="BELUM BAYAR";
   if (session && ["FO","FB","SALES"].includes(session.dept)) $("inDept").value = session.dept;
   $("btnCancelEdit").style.display="none"; $("btnDelete").style.display="none"; updateFormHints();
@@ -510,7 +519,8 @@ window.editRow = function(row){
   $("inReceipt").value=r.receipt||"";
   const pm = String(r.note||"").match(/^Ambil: (\d{4}-\d{2}-\d{2}) ?\|? ?/);
   $("inPickup").value = pm ? pm[1] : "";
-  $("inNote").value = (pm ? String(r.note).slice(pm[0].length) : (r.note||"")).replace(/^(Chicken Wellington|Hampers Rollcake) ?\|? ?/,"");
+  $("inNote").value = (pm ? String(r.note).slice(pm[0].length) : (r.note||"")).replace(/^(Chicken Wellington|Hampers Rollcake) ?\|? ?/,"").replace(/Add anak: \d+ x \d+ ?\|? ?/,"");
+  const ak = anakOf(r); $("inAnak").value = ak.n || ""; $("inAnakPrice").value = ak.price;
   $("inPaket").value = [99000,110000].includes(+r.price) ? String(r.price) : "";
   $("btnCancelEdit").style.display="block"; $("btnDelete").style.display="block"; updateFormHints(); showView("form");
 };
@@ -548,6 +558,10 @@ $("btnSave").onclick = async () => {
     if (!$("inPickup").value) return toast("Tanggal Ambil hampers wajib diisi");
     const produk = $("inPaket").value==="110000" ? "Chicken Wellington" : $("inPaket").value==="99000" ? "Hampers Rollcake" : "";
     payload.note = "Ambil: " + $("inPickup").value + (produk ? " | " + produk : "") + (payload.note ? " | " + payload.note : "");
+  }
+  if (payload.venue !== "HAMPERS") {
+    const anak = Number($("inAnak").value)||0, anakPrice = Number($("inAnakPrice").value)||0;
+    if (anak > 0) payload.note = "Add anak: " + anak + " x " + anakPrice + (payload.note ? " | " + payload.note : "");
   }
   if (payload.pax <= 0) return toast("Pax / jumlah hampers wajib diisi");
   const btn = $("btnSave"); btn.disabled = true; btn.textContent = "Menyimpan…";
